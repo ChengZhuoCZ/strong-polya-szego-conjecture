@@ -1,10 +1,10 @@
 # The strong Pólya–Szegő conjecture for polygons
 
-[Read the paper (PDF, 34 pages)](./proof.pdf) · [LaTeX source](./proof.tex) · [中文摘要](#中文摘要)
+[Read the paper (PDF, 35 pages)](./proof.pdf) · [LaTeX source](./proof.tex) · [中文摘要](#中文摘要)
 
-Among simple planar polygons of a given area with at most $N$ strictly convex vertices, which shape maximizes torsional rigidity? Which minimizes the first Dirichlet eigenvalue?
+Among simple polygons of fixed area with at most $N$ strictly convex vertices, which polygon minimizes the Dirichlet energy of a function with unit $L^q$ norm and zero boundary values?
 
-This preprint proposes a joint proof that the **regular $N$-gon** is the unique answer to both questions, up to congruence. The manuscript has not been peer reviewed.
+This preprint presents a candidate proof that the **regular $N$-gon** is the unique minimizer up to congruence for every $1\leq q\leq 2$. It extends the [earlier manuscript on the two endpoints](https://github.com/ChengZhuoCZ/strong-polya-szego-conjecture/blob/2d3e1c522556dc0b2ce440597e9e4b242d34d1ea/proof.pdf). The manuscript has not been peer reviewed.
 
 ## What makes the conjecture strong?
 
@@ -12,34 +12,43 @@ Only vertices with interior angle less than $\pi$ count toward the bound. The po
 
 For example, cut a small rectangle from one corner of a larger rectangle. The resulting L-shaped hexagon has five strictly convex vertices and one reflex vertex. It therefore qualifies for comparison with a **regular pentagon** of the same area.
 
-## Statement at fixed area
+## Statement
 
-Let $N \geq 3$ be an integer. Let $P$ be a simple planar polygon with at most $N$ strictly convex vertices, and let $R_N$ be a regular $N$-gon of the same area. The [main theorem](./proof.tex#L73-L104) asserts
+For a simple planar polygon $P$, define
 
 $$
-T(P) \leq T(R_N), \qquad \lambda_1(P) \geq \lambda_1(R_N).
+\Lambda_q(P)=\inf_{0\ne u\in H^1_0(P)}
+\frac{\int_P |\nabla u|^2\,dx}{\left(\int_P |u|^q\,dx\right)^{2/q}},
+\qquad J_q(P)=|P|^{2/q}\Lambda_q(P).
 $$
 
-Equality in **either** inequality holds if and only if $P$ and $R_N$ are congruent.
+Let $N\geq 3$ be an integer and let $R_N$ be a regular $N$-gon. If $P$ has at most $N$ strictly convex vertices, the [main theorem](./proof.tex#L74-L96) asserts
 
-- For $q=1$, the paper defines torsional rigidity by $T(P)=\int_P u_P\,dx$, where $-\Delta u_P=1$ in $P$ and $u_P=0$ on the boundary.
-- For $q=2$, $\lambda_1(P)$ is the first eigenvalue of the Dirichlet Laplacian on $P$.
+$$
+J_q(P)\geq J_q(R_N) \qquad (1\leq q\leq 2).
+$$
+
+For each fixed $q$, equality holds exactly when $P$ is similar to $R_N$. At fixed area this means congruence.
+
+- At $q=1$, $\Lambda_1(P)=1/T(P)$, where $T(P)$ is torsional rigidity. The regular polygon maximizes $T$ at fixed area.
+- At $q=2$, $\Lambda_2(P)=\lambda_1(P)$, the first Dirichlet eigenvalue. The regular polygon minimizes $\lambda_1$ at fixed area.
 
 ## Reading the proof
 
-Start with [§1.3](./proof.tex#L198-L232). It shows how two estimates, **(L)** and **(G)**, turn a bound in terms of angles into a bound in terms of area. The [partition inequality (S)](./proof.tex#L140-L157) then gives the result for the whole polygon.
+[Section 1.3](./proof.tex#L214-L247) outlines how the local comparison **(L)**, the geometric partition **(G)** and the [partition inequality **(S)**](./proof.tex#L152-L174) give the global bound.
 
-- **Local comparison (L), [§§2–5](./proof.tex#L1080-L1095).** The argument uses isosceles triangles to bound each cell’s variational quotient in terms of its opening. The opening is $\pi$ minus the sum of the positive turns along the interior of the cell’s Neumann boundary chain.
-- **Geodesic partition (G), [§6](./proof.tex#L1189-L1203).** The construction cuts the polygon into cells so that each opening has a lower bound determined by the cell’s share of the total area.
-- **Equality, [§7](./proof.tex#L1387-L1498).** The argument first excludes reflex vertices, then recovers the regular polygon from $N$ congruent isosceles triangles.
+1. [Section 1.2](./proof.tex#L177-L211) uses the strict convexity of the isosceles triangle profile from [Hedong Wang, Theorem A](https://arxiv.org/pdf/2611.22305v2#page=3). For $N\geq 5$, the problem is [Question 20.1](https://arxiv.org/pdf/2611.22305v2#page=114) in that paper.
+2. [Section 2](./proof.tex#L250-L473) proves radial monotonicity for mixed boundary conditions on a wedge. [Sections 3–5](./proof.tex#L476-L1222) use a positive measure representation, rearrangement and a one-sided energy estimate to compare each cell with an isosceles triangle.
+3. [Section 6](./proof.tex#L1225-L1420) constructs a partition by geodesics. The opening of each cell has a lower bound determined by its share of the area.
+4. [Section 7](./proof.tex#L1423-L1531) rules out equality at reflex vertices and recovers the regular polygon from congruent isosceles triangles.
 
 ## 中文摘要
 
-这份英文预印本尝试统一证明强 Pólya–Szegő 猜想的 $q=1$ 和 $q=2$ 两种情形，尚未经同行评审。
+这份英文预印本给出了强 Pólya–Szegő 猜想在整个 $1\leq q\leq 2$ 区间上的候选证明，尚未经同行评审。
 
-给定整数 $N\geq 3$，考虑面积相同、严格凸顶点至多为 $N$ 个的简单平面多边形。根据手稿中的主定理，正 $N$ 边形的扭转刚度最大，第一 Dirichlet 特征值最小。任一不等式取等，当且仅当该多边形与等面积的正 $N$ 边形全等。
+给定整数 $N\geq 3$，考虑面积相同、严格凸顶点至多为 $N$ 个的简单平面多边形。手稿的主张是，对每个固定的 $q$，正 $N$ 边形都使上述 $\Lambda_q$ 最小，且取等当且仅当该多边形与正 $N$ 边形全等。两个端点分别对应扭转刚度最大和第一 Dirichlet 特征值最小。
 
-这里仅计入内角小于 $\pi$ 的顶点，反角顶点的数量不限。例如，从矩形一角切去一个小矩形，所得的 L 形六边形有五个严格凸顶点，因此可与等面积的正五边形比较。
+这里只计内角小于 $\pi$ 的顶点，反角顶点的数量不限。例如，从矩形一角切去一个小矩形，所得的 L 形六边形有五个严格凸顶点，因此可与等面积的正五边形比较。
 
 ## Build the PDF
 

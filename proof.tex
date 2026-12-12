@@ -56,143 +56,159 @@
 \pdfbookmark[1]{Abstract}{abstract}
 \begin{quotation}
 \small\noindent\textbf{Abstract.}
-For each integer $N\ge 3$, we consider simple polygons of fixed area with
-at most $N$ strictly convex vertices and arbitrarily many reflex vertices.
-We give a joint proof that the regular $N$-gon maximizes torsional rigidity
-and minimizes the first Dirichlet eigenvalue. Either extremal property
-determines the polygon up to congruence. We measure the opening of
-a mixed boundary cell by subtracting only the positive turns of its
-Neumann chain from $\pi$. A decomposition of the conformal area density
-concentrates these turns at a single cone point. Rearrangement on intrinsic
-distance circles controls the negative part of the radial derivative,
-which suffices because the comparison functions are radially
-nonincreasing. A partition by geodesics gives a lower bound for each opening in terms of the cell area. Summing the resulting local inequalities gives both global bounds.
+For every $1\le q\le 2$ and every integer $N\ge3$, we consider the
+minimum of the Dirichlet energy over $u\in H^1_0(P)$ with
+$\|u\|_{L^q(P)}=1$, where $P$ ranges over simple polygons of fixed
+area with at most $N$ strictly convex vertices. We give a proof that the regular $N$-gon uniquely minimizes
+this quantity up to congruence, with no restriction on the number of
+reflex vertices. The endpoints correspond to maximal torsional rigidity
+and minimal first Dirichlet eigenvalue. We combine Wang's strict
+convexity theorem for isosceles triangles with a partition by geodesics.
+On each piece, a positive measure representation of the conformal area
+density reduces the comparison to a surface with a single point of
+positive curvature. A weighted estimate for directional derivatives
+gives the radial monotonicity needed for rearrangement on that surface.
 \end{quotation}
 
 \Needspace{7\baselineskip}
 \section{The theorem and its variational reduction}
 
-Let $P$ be the bounded open set enclosed by a simple polygonal curve in the
-plane. After merging consecutive collinear sides, let $n_+(P)$ count the
-vertices with interior angle strictly less than $\pi$. Write $|P|$ for
-the area of $P$ and $\lambda_1(P)$ for its first Dirichlet eigenvalue.
-We normalize torsional rigidity by
+Let $P$ be the bounded open set enclosed by a simple polygonal curve in
+the plane. Write $n_+(P)$ for the number of vertices with interior angle
+strictly less than $\pi$. Inserting or removing collinear vertices has
+no effect on this number. For $1\le q\le 2$, put $p=2/q$ and define
 \[
- T(P)=\int_P u_P,\qquad -\Delta u_P=1\ \text{in }P,\qquad u_P\in H^1_0(P).
+ \Lambda_q(P)=\inf_{0\ne v\in H^1_0(P)}
+   \frac{\int_P|\nabla v|^2}{\bigl(\int_P|v|^q\bigr)^p},
+ \qquad J_q(P)=|P|^p\Lambda_q(P).
 \]
-The two scale-invariant quantities of interest are
-\[
- J_1(P)=\frac{|P|^2}{T(P)},\qquad J_2(P)=|P|\lambda_1(P).
-\]
+In dimension two the Dirichlet energy is invariant under dilations,
+so $J_q$ is invariant under similarities.
 
 \begin{mainthm}
-Let $N\ge3$ be an integer and let $R_N$ be a regular $N$-gon. If
-$m=n_+(P)\le N$, then
+Let $N\ge 3$ be an integer, and let $R_N$ be a regular $N$-gon. If
+$P$ is a simple polygon with $m=n_+(P)\le N$, then
 \[
-              J_1(P)\ge J_1(R_N),\qquad J_2(P)\ge J_2(R_N).
+                 J_q(P)\ge J_q(R_N)\qquad(1\le q\le 2).
 \]
-Equality in either inequality holds if and only if $P$ is similar to $R_N$.
-In particular, if $|P|=|R_N|$, then $T(P)\le T(R_N)$ and
-$\lambda_1(P)\ge\lambda_1(R_N)$, with equality in either case precisely
-for congruent polygons.
+For each fixed $q$ in this interval, equality holds if and only if
+$P$ is similar to $R_N$. There is no bound on the number of reflex vertices.
 \end{mainthm}
 
 \noindent\textit{Proof.}
-These are the cases $q=1$ and $q=2$ of the strong polygonal
-Pólya--Szegő problem (see \Wang{}, Question~20.1,
-\href{https://arxiv.org/abs/2611.22305v2}{arXiv:2611.22305v2}).
-We treat the two exponents together.
+For $N\ge 5$ this is the question posed by Hedong \Wang{}, Question~20.1
+(\href{https://arxiv.org/abs/2611.22305v2}{arXiv:2611.22305v2}).
+Fix $q\in[1,2]$ throughout. We use the strict convexity of the isosceles
+triangle profile at this same exponent, as stated in \Wang{}, Theorem~A.
 
 \Needspace{5\baselineskip}
-\subsection{Mixed boundary conditions and the partition inequality}
+\subsection{Mixed extremals and the partition inequality}
 
-On a polygon $Q$, impose Dirichlet conditions on a boundary chain $D$ of
-positive length and Neumann conditions on the rest. Write $H^1_D(Q)$ for
-the subspace of $H^1(Q)$ with zero trace on $D$ and put
-$\mathcal E_Q(v)=\int_Q|\nabla v|^2$. For $q\in\{1,2\}$ define
+On a polygon $Q$ let $D$ be a boundary chain of positive length. Impose
+Dirichlet conditions on $D$ and Neumann conditions on the rest. Write
+$H_D^1(Q)$ for the subspace of $H^1(Q)$ with zero trace on $D$.
+Use $\Lambda_q(Q)$ for the corresponding mixed minimum when $D$ is
+understood. Set
 \[
- B_q(Q)=|Q|^{2/q}\inf_{0\ne v\in H_D^1(Q)}
-              \frac{\mathcal E_Q(v)}{\bigl(\int_Q|v|^q\bigr)^{2/q}}.
+ \mathcal E_Q(v)=\int_Q|\nabla v|^2,\qquad
+ B_q(Q)=|Q|^p\Lambda_q(Q)=|Q|^p\inf_{0\ne v\in H_D^1(Q)}
+       \frac{\mathcal E_Q(v)}{\bigl(\int_Q |v|^q\bigr)^p}.
 \]
-We sometimes write $B$ when $q$ is fixed. The mixed torsion function $u$
-is the unique solution in $H^1_D(Q)$ of
-$\int_Q\nabla u\cdot\nabla v=\int_Q v$ for all $v\in H^1_D(Q)$, by the
-Poincaré inequality and the Lax--Milgram theorem. Testing with $|v|$ and
-applying Cauchy--Schwarz gives the first variational formula below.
-Completing the square gives the second.
+In particular, $B_q(Q)=J_q(Q)$ if $D=\partial Q$. We sometimes abbreviate
+$B_q$ to $B$. The Poincaré inequality and compactness of the embedding
+into $L^q$ give a nonnegative minimizer $u$ with $\int_Q u^q=1$.
+It satisfies
+\[
+ \int_Q\nabla u\cdot\nabla z
+   =\Lambda_q(Q)\int_Q u^{q-1}z\qquad(z\in H_D^1(Q)).\tag{V}
+\]
+At $q=1$ interpret $u^{q-1}$ as $1$. We may impose the linear constraint
+$\int_Q u=1$ in this case, since taking absolute values and normalizing
+does not increase the energy. The strong minimum principle gives strict
+positivity in the interior and, by even reflection, on each open Neumann
+edge. The local regularity used here also follows from Section~2.2.
+
+For $q<2$ the nonnegative normalized minimizer is unique. If $u,v$ are
+two such minimizers, then $z=((u^2+v^2)/2)^{1/2}$ has zero trace on $D$
+and
+\[
+ |\nabla z|^2\le \tfrac12(|\nabla u|^2+|\nabla v|^2),\qquad
+ z^q\ge \tfrac12(u^q+v^q).
+\]
+The first inequality follows from the chain rule for the Euclidean norm.
+The second is strict wherever $u\ne v$, by strict concavity of $t^{q/2}$.
+A difference on a set of positive measure would give a strictly smaller
+quotient. The argument also holds with an added bounded nonnegative
+potential, because the corresponding potential energies average exactly.
+For $q=2$ uniqueness follows from simplicity of the first eigenvalue on
+a connected domain.
+
+For the full Dirichlet problem, if $-\Delta w=1$ with zero trace, then
+$T(P)=\int_P w$ is the torsional rigidity. By (V) the normalized minimizer
+at $q=1$ is $w/T(P)$. At $q=2$ the minimum is the first Dirichlet
+eigenvalue $\lambda_1(P)$. Thus the two endpoints are
+$J_1(P)=|P|^2/T(P)$ and $J_2(P)=|P|\lambda_1(P)$.
+
+Suppose that $Q$ is partitioned into finitely many polygons $Q_i$, with
+each Dirichlet chain contained in the Dirichlet boundary of $Q$.
+All remaining edges of the pieces may be given Neumann conditions.
+Write $p_i=|Q_i|/|Q|$. For $K>0$, we claim that
+\[
+ B_q(Q_i)\ge Kp_i\ \text{for every }i
+      \quad\Longrightarrow\quad B_q(Q)\ge K. \tag{S}
+\]
+Take the normalized positive minimizer on $Q$ and let
+$m_i=\int_{Q_i}u^q$. Since each restriction is an admissible test,
 \[
  \begin{aligned}
- T_{DN}(Q)&=\int_Q u=\mathcal E_Q(u)
-       =\max_{0\ne v\in H_D^1(Q)}
-                \frac{\bigl(\int_Q |v|\bigr)^2}{\mathcal E_Q(v)}\\
- &=\max_{v\in H_D^1(Q)}\left(2\int_Q v-\mathcal E_Q(v)\right).
- \end{aligned} \tag{V}
+ B_q(Q)&= |Q|^p\sum_i\mathcal E_{Q_i}(u)
+      \ge\sum_i B_q(Q_i)(m_i/p_i)^p\\
+ &\ge K\sum_i p_i(m_i/p_i)^p
+      \ge K\left(\sum_i m_i\right)^p=K .
+ \end{aligned}
 \]
-The deficit in the last formula is $\mathcal E_Q(v-u)$, so its maximizer
-is unique. Thus $B_1=|Q|^2/T_{DN}$ and $B_2=|Q|\lambda_{DN}$, where
-$\lambda_{DN}$ is the first mixed eigenvalue. Compactness of the Sobolev
-embedding and the strong minimum principle give a strictly positive
-first eigenfunction and simplicity of the first eigenvalue. Both the torsion
-function and the positive first eigenfunction are strictly positive in
-the interior and, by even reflection, on open Neumann edges. The
-corresponding assertions hold for the pure Dirichlet problem.
-
-Suppose $Q$ is partitioned into finitely many polygons $Q_i$ whose
-Dirichlet chains lie in the Dirichlet boundary of $Q$. We may impose
-Neumann conditions on all other edges of the pieces. Set
-$p_i=|Q_i|/|Q|$. For $K>0$ we have
-\[
-    B_q(Q_i)\ge Kp_i\quad\text{for all }i
-        \quad\Longrightarrow\quad B_q(Q)\ge K. \tag{S}
-\]
-Indeed, restricting the torsion function to each piece and using (V) yields
-\[
- T_{DN}(Q)\le\sum_i T_{DN}(Q_i)
-       \le\sum_i\frac{|Q_i|^2}{Kp_i}=\frac{|Q|^2}{K}.
-\]
-For $q=2$, restrict the positive first eigenfunction to each piece, use
-$\lambda_{DN}(Q_i)\ge K/|Q|$, and sum the energy inequalities. For either
-exponent a strict bound on any one piece makes the conclusion strict.
-At equality the global positive solution restricts to the mixed torsion
-function or a first mixed eigenfunction on each piece, respectively.
+The last inequality is Jensen's inequality for $p\ge1$. Every $m_i$ is
+positive, so a strict lower bound on even one cell makes the conclusion
+strict. At equality every restriction is a mixed extremal, up to
+normalization, including when $p=1$. For $p>1$, strict convexity
+in Jensen's inequality also gives $m_i=p_i$ for every $i$.
 
 \Needspace{5\baselineskip}
-\subsection{Isosceles triangles and their supporting lines}
+\subsection{The triangle profile and its supporting line}
 
 Let $I_\alpha$ be the isosceles triangle of height one and apex angle
-$\alpha\in(0,\pi)$, with a Dirichlet base and two Neumann sides.
-Define $F_q(\alpha)=B_q(I_\alpha)$. Fix $q$ and write $F=F_q$. Put
+$\alpha\in(0,\pi)$ with a Dirichlet base and two Neumann sides.
+Write $F_q(\alpha)=B_q(I_\alpha)$, abbreviate $F=F_q$, and put
 \[
-       a=\frac{2\pi}{N},\qquad s=F'(a),\qquad b=a-\frac{F(a)}s .
+ a=2\pi/N,\qquad s=F'(a),\qquad b=a-F(a)/s .
 \]
-Cut $R_N$ along the segments joining its center to its vertices.
-Uniqueness of the positive solution, with fixed norm in the eigenvalue
-problem, makes it invariant under reflection across these segments.
-Its restriction to each triangle therefore solves the mixed problem.
-Consequently $J_q(R_N)=NF_q(a)$.
+Cut $R_N$ along the radii to its vertices. By uniqueness the positive
+normalized minimizer is invariant under the reflections in these radii.
+Its restrictions to the $N$ triangles therefore have equal energies
+and equal $q$-masses. Conversely, a mixed minimizer on one triangle
+extends by reflection to the polygon. The traces match, including at
+the last radius, by symmetry of the triangular minimizer about the
+bisector. The two comparisons give $J_q(R_N)=NF_q(a)$.
 
-We shall use $s>0$, $0<b<\min(a,\pi/2)$ and the supporting-line inequality
+Equation~(9) of \Wang{} uses exactly the above normalization of $F_q$.
+By Theorem~A there, $F_q$ is twice differentiable with $F_q''>0$ on
+$(0,\pi)$ for every $1\le q\le 2$. To check the endpoint and the
+intercept, let $t=\tan(\alpha/2)$ and apply $(x,y)\mapsto(x,ty)$ to
+$I_{\pi/2}=\{0<x<1,\ |y|<x\}$. Then
 \[
-       F(\alpha)\ge s(\alpha-b)\quad(0<\alpha<\pi), \tag{P}
+ \frac{F_q(\alpha)}t=\inf_v
+ \frac{\int_{I_{\pi/2}}(|v_x|^2+t^{-2}|v_y|^2)}
+      {\bigl(\int_{I_{\pi/2}} |v|^q\bigr)^p},
 \]
-with equality only at $\alpha=a$. Section~1.4 proves these facts for $q=1$.
-For $q=2$ and $N\ge4$, the strict support follows from
-\LiAuthor{}, Proposition~4.1
-(\href{https://arxiv.org/abs/2611.27968v1}{arXiv:2611.27968v1}),
-since $a\le\pi/2$. For $q=2$ and $N=3$, use the strict convexity in
-\Wang{}, Theorem~A, together with $F_2(0+)=0$. Both results use the
-normalization above.
-
-To check the endpoint value and the intercept bound, stretch $I_{\pi/2}$
-by a factor $t=\tan(\alpha/2)$ perpendicular to the axis of symmetry.
-Then $F_2(\alpha)/t$ is the infimum of functions $A+t^{-2}B$ with
-$A,B\ge0$ and is nonincreasing in $t$. A trial function depending only
-on the axial coordinate gives $F_2(0+)=0$. Strict support at zero gives
-$aF_2'(a)>F_2(a)>0$. The monotonicity just proved gives
-$F_2'(a)\sin a\le F_2(a)$, whence
+where the infimum is over nonzero tests with zero trace on $x=1$.
+This expression is nonincreasing in $t$ and bounded above by the value
+for $v=1-x$. Thus $F_q(0+)=0$ and $F'(a)\sin a\le F(a)$.
+Strict convexity gives $s>F(a)/a>0$ and
 \[
-        0<b\le a-\sin a\le 2\pi/3-\sqrt3/2<\pi/2 .
+ F(\alpha)\ge s(\alpha-b)\quad(0<\alpha<\pi), \tag{P}
 \]
+with equality only at $\alpha=a$. In particular $b<a$, and
+$0<b\le a-\sin a\le 2\pi/3-\sqrt3/2<\pi/2$.
 
 \Needspace{5\baselineskip}
 \subsection{From the cell comparison to the global inequality}
@@ -230,97 +246,6 @@ Combining (L) and (G) gives $B_q(Q)\ge sh|Q|/|P|$ on each cell. By (S),
 In particular the inequality is strict if $m<N$. Both the supporting line
 and the partition may depend on $q$. Section~7 treats equality when $m=N$.
 
-\Needspace{5\baselineskip}
-\subsection{The supporting line for torsional rigidity}
-
-Here $F=F_1$. We use the flux argument of \Wang{}, Lemma~5.1.
-For concavity of $\alpha^2/F(\alpha)$, see also
-\href{https://arxiv.org/pdf/2609.23051v1}{Bogosel, Bucur and Fragalà,
-Theorem~8 (arXiv:2609.23051v1)}. In this subsection $D$ denotes a
-reference triangle, $m(\tau)$ is a minimum over fluxes, and $q$ in
-$(p,q)$ denotes a flux component.
-
-Set $\theta=\alpha/2$, $t=\tan\theta$ and $\tau=t^2$. The map
-$(x,y)\mapsto(x,ty)$ sends $D=\{0<y<x<1\}$ onto half of $I_{2\theta}$.
-A field $J=(p,q)\in L^2(D)^2$ is admissible if, for every $v\in H^1(D)$
-with zero trace on $x=1$,
-\[
- \int_D J\cdot\nabla v=\int_D v.
-\]
-Put $X=\|p\|_2^2$, $Y=\|q\|_2^2$ and $m(\tau)=\min_J(X+\tau Y)$.
-The pullback $u$ of the torsion function gives the admissible flux
-$(u_x,\tau^{-1}u_y)$. In the inner product associated with $X+\tau Y$,
-this flux is orthogonal to the difference of any two admissible fluxes.
-It therefore attains the minimum, which equals $\int_D u$.
-Reflection symmetry and a change of variables give
-$T_{DN}(I_{2\theta})=2t\,m(\tau)$, so
-\[
- F(2\theta)=\frac{t}{2m(\tau)},\qquad
- \frac{g(2\theta)}4=f(\theta)m(\tau),\quad
- g(\alpha)=\frac{\alpha^2}{F(\alpha)},\quad f(\theta)=\frac{2\theta^2}t .
-\]
-The coercive operator in the weak equation depends affinely on
-$\tau^{-1}$. A Neumann series for its inverse near each $\tau>0$ shows
-that $m$ is smooth.
-
-For the minimizing flux write $r=p+x/2$, $h=y-x/2$ and
-$\ell=\|r\|_2^2+\tau Y$. Testing with $v=(x^2-1)/2$ gives
-$\langle x,r\rangle=0$, hence $X=1/16+\|r\|_2^2$.
-Both $(-x/2,-y/2)$ and $(y-x,0)$ have divergence $-1$ and zero normal
-component on the two free sides. Apply orthogonality to the difference
-between each of these admissible fluxes and the minimizer. Then test
-the weak equation with $v=(x-1)y$ to obtain
-\[
- \ell=-\tau\langle y/2,q\rangle=\langle h,r\rangle
-      =1/48+\langle 1-x,q\rangle .
-\]
-Since $\|h\|_2^2=\|y/2\|_2^2=1/48$ and $\|1-x\|_2^2=1/12$,
-Cauchy--Schwarz with $M=48\ell$ yields
-\[
- M^2\le48\|r\|_2^2=M-48\tau Y,\qquad
- M^2\le48\tau^2Y,\qquad (1-M)^2\le192Y .
-\]
-It follows that $Y>0$, $0<M<1$, and
-$\tau/(\tau+4)\le M\le\tau/(\tau+1)$. Thus
-\[
- \frac XY\ge \tau\,\frac{3+M^2}{M(1-M)}
- =\tau\left(\frac3M+\frac4{1-M}-1\right)
- \ge \tau^2+6\tau+3=:B_0 .
-\]
-Freeze the minimizing flux at the current value of $\theta$. As a function
-of the angle, $fX+(f\tau)Y$ touches $g(2\theta)/4$ from above. Hence
-\[
- g''(2\theta)\le f''X+(f\tau)''Y\le \frac X{B_0} [B_0 f''+(f\tau)''] ,
-\]
-where $f$ and $\tau$ are differentiated with respect to $\theta$ and
-$(f\tau)''=(2\theta^2\tan\theta)''>0$. Write $d=1-\theta/t$.
-Differentiation gives
-\[
- \frac{tf''}{4}=-\tau+(1+\tau)d^2,\qquad
- \frac{(f\tau)''}{4t}=1+2(1+\tau)(1-d)+\tau(1+\tau)(1-d)^2 .
-\]
-Combining the two identities gives
-\[
- \frac t4[-B_0 f''-(f\tau)'']
- =3\tau^2+(1+\tau)d\,[2\tau(1+\tau)-(2\tau^2+6\tau+3)d] .
-\]
-We have $d=\int_0^1 \tau u^2/(1+\tau u^2)\,du$. Concavity of the
-integrand as a function of $u^2$ gives $0<d\le\tau/(\tau+3)$.
-The bracket is therefore at least $\tau(2\tau+3)/(\tau+3)>0$.
-This proves $g''<0$ and consequently
-\[
- F''(\alpha)=\frac{2(g-\alpha g')^2}{g^3}-\frac{\alpha^2g''}{g^2}>0 .
-\]
-Since $m\ge1/16$, we have $0<F(2\theta)\le8t$, and $F$ extends
-continuously to $F(0)=0$. Strict convexity gives (P) with its stated
-equality case and $s>F(a)/a>0$. Moreover $m(\tau)$ is nondecreasing,
-so $F'(a)/F(a)\le 1/\sin a$ by logarithmic differentiation of
-$\tan(a/2)$. Hence
-\[
- 0<b\le a-\sin a\le 2\pi/3-\sqrt3/2<\pi/2 .
-\]
-Finally, $b<a$ since $F(a)>0$.
-
 \Needspace{7\baselineskip}
 \section{Comparison and radial monotonicity on a half-wedge}
 
@@ -334,11 +259,11 @@ Discard any term that contributes no segment of positive length to the outer gra
 
 \Needspace{6\baselineskip}
 \begin{lemma}[Half-wedge comparison]
-For $q=1,2$ we have
+For every $1\le q\le2$ we have
 \[
                   B_q(Q)\ge F_q(2\gamma)/2 .                    \tag{2.1}
 \]
-Equality holds if and only if $k=1$ and $p_1=0$. In polar coordinates about the origin, the torsion function and the positive first mixed eigenfunction both satisfy
+Equality holds if and only if $k=1$ and $p_1=0$. In polar coordinates about the origin, every nonnegative extremizer $u$ for $\Lambda_q(Q)$ satisfies
 \[
                              u_r\le0 .                         \tag{2.2}
 \]
@@ -355,14 +280,14 @@ Fix an integer $K\ge1$ and require $k\le K$. The domain is the union of at most 
 \]
 from the origin. These intercepts satisfy $b_j\ge a_j/\cos\gamma$. Conversely, every pair of positive finite intercepts satisfying this inequality is admissible. By scale invariance, normalize the area to one and choose a sequence for which $B_q(Q_n)$ tends to the infimum $m$ over this class. Repeating a term if necessary, use exactly $K$ terms for each $n$. Each pair satisfies $a_j b_j\le 2/\sin\gamma$. Pass to a subsequence along which all the intercepts converge in $[0,\infty]$. Retain the terms for which both limits are finite and nonzero. For each remaining term, at least one intercept tends to zero. The corresponding triangle therefore lies in a strip of vanishing width parallel to the line through the other ray.
 
-Normalize a nonnegative extremizer $z_n$ on $Q_n$ by $\|z_n\|_q=1$ and extend it by zero across the graph to $W$. Then $\int_W|\nabla z_n|^2\to m$. The functions $z_n$ are uniformly bounded in $H^1(W)$. For $q=1$, the fixed wedge is a Lipschitz graph domain and admits a bounded extension operator from $H^1(W)$ to $H^1(\mathbb R^2)$. Thus
+Normalize a nonnegative extremizer $z_n$ on $Q_n$ by $\|z_n\|_q=1$ and extend it by zero across the graph to $W$. Then $\int_W|\nabla z_n|^2\to m$. The functions $z_n$ are uniformly bounded in $H^1(W)$. Indeed, $|Q_n|=1$ gives $\|z_n\|_1\le1$. The fixed wedge is a Lipschitz graph domain and admits a bounded extension operator from $H^1(W)$ to $H^1(\mathbb R^2)$. Thus
 \[
  \|z_n\|_2\le\|z_n\|_1^{1/3}\|z_n\|_4^{2/3}
           \le C(\|z_n\|_2+\|\nabla z_n\|_2)^{2/3}.
 \]
-For $q=2$ the bound follows directly from the normalization. Apply the one-dimensional embedding $H^1(\mathbb R)\hookrightarrow L^\infty(\mathbb R)$ to the extensions along lines normal to a strip, then integrate in the direction parallel to the strip. The integral of the square over each strip is bounded by a constant times its width. Hence the integral of $z_n^2$ over the union of the degenerating triangles tends to zero. This union has area at most one, so the integral of $z_n$ over it also tends to zero.
+This bounds $\|z_n\|_2$ uniformly since the gradients are bounded in $L^2$. Apply the one-dimensional embedding $H^1(\mathbb R)\hookrightarrow L^\infty(\mathbb R)$ to the extensions along lines normal to a strip, then integrate in the direction parallel to the strip. The integral of the square over each strip is bounded by a constant times its width. Hence the integral of $z_n^2$ over the union of the degenerating triangles tends to zero. This union has area at most one, so H\"older's inequality gives the same conclusion for the integral of $z_n^q$.
 
-The retained triangles all lie in a fixed disk. Pass to a subsequence such that $z_n$ converges weakly to $z$ in $H^1(W)$ and strongly in $L^2$ on the intersection of this disk with $W$. Only the degenerating triangles can contribute mass outside the disk, so the preceding estimates give $\|z\|_q=1$. Let $Q_*$ be the union of the limiting triangles of the retained terms. Almost everywhere convergence of the indicator functions and Fatou's lemma give $|Q_*|\le1$, and $z=0$ almost everywhere on $W\setminus Q_*$. Thus $Q_*$ is nonempty and $z$ has zero trace on its outer graph. The constraints on the retained intercepts pass to the limit. By weak lower semicontinuity,
+The retained triangles all lie in a fixed disk. Pass to a subsequence such that $z_n$ converges weakly to $z$ in $H^1(W)$ and strongly in $L^2$ on the intersection of this disk with $W$, and such that $z_n\to z$ almost everywhere on $W$. This is possible by local compactness and a diagonal argument. Only the degenerating triangles can contribute mass outside the disk, so the preceding estimates give $\|z\|_q=1$. Let $Q_*$ be the union of the limiting triangles of the retained terms. The indicators of the retained triangles converge almost everywhere. At every fixed point of $W$ the indicators of the degenerating triangles eventually vanish. Thus Fatou's lemma gives $|Q_*|\le1$, and $z=0$ almost everywhere on $W\setminus Q_*$. Thus $Q_*$ is nonempty and $z$ has zero trace on its outer graph. The constraints on the retained intercepts pass to the limit. By weak lower semicontinuity,
 \[
  m\le B_q(Q_*)\le |Q_*|^{2/q}\int_W|\nabla z|^2
                    \le\int_W|\nabla z|^2\le m .
@@ -370,49 +295,44 @@ The retained triangles all lie in a fixed disk. Pass to a subsequence such that 
 This proves attainment.
 
 \Needspace{5\baselineskip}
-\subsection{Corner estimates}
+\subsection{Boundedness and corner estimates}
 
-In what follows, $u$ denotes either the torsion function or the $L^2$-normalized positive first mixed eigenfunction. The respective equations are $-\Delta u=1$ and $-\Delta u=\lambda u$, where $\lambda=\lambda_{DN}(Q)$. To justify the boundary variation below, use local polar coordinates $(r,\theta)$ at each corner of interior angle $\omega$, with $0<\theta<\omega$. If a Dirichlet edge is present, take one such edge as $\theta=0$. At a Dirichlet--Dirichlet (DD) corner the angular frequencies are $n\pi/\omega$, $n\ge1$. At a Dirichlet--Neumann (DN) corner they are $(2n+1)\pi/(2\omega)$, $n\ge0$. In both cases the angular modes are the corresponding sines. Write $s$ for the lowest angular frequency. At a DD corner, $\pi<\omega<3\pi/2$ because the total change in the tangent direction along the graph is less than $\pi/2$. The two DN angles are $\pi/2+\arctan p_1$ and $\pi/2-\gamma-\arctan p_k$, both in $(0,\pi)$. Thus $s>1/2$ at every such corner. We need the estimates
+Let $u$ be the nonnegative extremizer on $Q$ with $\int_Q u^q=1$ and set $\Lambda=\Lambda_q(Q)$. Its weak equation is
 \[
-           u\longrightarrow0,\qquad
-           |\nabla u|=O\big(r^{s-1}+r(1+|\log r|)\big).         \tag{2.3}
+                         -\Delta u=\Lambda u^{q-1},
 \]
+where $u^{q-1}$ means $1$ when $q=1$. We shall also use the following estimates on a circular sector with Neumann conditions on the rays and a Dirichlet condition on the arc. On that sector let $A\ge0$ be smooth up to the boundary and consider $-\Delta u+Au=\Lambda u^{q-1}$ with $\Lambda$ equal to the energy including the potential term. We take $A=0$ on $Q$.
 
-For the torsion function, set $\eta=0$ if $2$ is absent from the angular frequencies. Otherwise set
+First we prove boundedness on either domain. Set $U=1+u$, $U_L=\min(U,L)$ for $L>1$. For $\ell\ge2$, test with $U_L^{\ell-1}-1$, which has zero Dirichlet trace. Since $u^{q-1}\le U$, the potential term is nonnegative and
 \[
- \eta=\frac{\int_0^\omega\sin(2\theta)\,d\theta}
-            {\int_0^\omega\sin^2(2\theta)\,d\theta}.
+  \int|\nabla U_L^{\ell/2}|^2
+        \le \frac{\Lambda \ell^2}{4(\ell-1)}\int U^\ell .
 \]
-In the ranges above, resonance can occur only at a DN corner with $\omega=\pi/4$ or $3\pi/4$, in which case $\eta=1/\omega$. Choose a smooth solution $H$ of
+The embedding $H^1\hookrightarrow L^4$ on a bounded planar Lipschitz domain, applied to $U_L^{\ell/2}$, gives upon letting $L\to\infty$
 \[
-  -H''-4H=1-\eta\sin(2\theta),\qquad H(0)=0 ,
+             \|U\|_{2\ell}\le [C(1+\Lambda \ell)]^{1/\ell}\|U\|_{\ell} .
 \]
-with $H(\omega)=0$ in the DD case and $H'(\omega)=0$ in the DN case. At resonance the right-hand side is orthogonal to the kernel, so a solution exists. For a fixed small radius $R$, the function
-\[
- P(r,\theta)=r^2H(\theta)-\frac{\eta}{4}r^2\log(r/R)\sin(2\theta)
-\]
-satisfies the same homogeneous boundary conditions and $-\Delta P=1$. Indeed,
-\[
- \Delta\bigl(r^2\log(r/R)\sin(2\theta)\bigr)=4\sin(2\theta).
-\]
-The difference $u-P$ is harmonic. Separation of variables gives
-\[
-               u-P=\sum_{\mu}a_\mu(r/R)^\mu\sin(\mu\theta),
-\]
-where $\mu$ runs over the angular frequencies above. Choose $R$ so that $u-P$ has a square-integrable trace on the circular arc. The $a_\mu$ are the Fourier coefficients of this trace, and finite energy excludes the $r^{-\mu}$ branch. Since the coefficients are square summable and the frequencies are equally spaced, geometric series estimates bound the series and its gradient by $O(r^s)$ and $O(r^{s-1})$, respectively, for $r<R/2$.
+Starting at $\ell=2$ and doubling $\ell$ at each step yields a convergent product of constants. Thus $u$ is bounded and so is $\Delta u$.
 
-For the first mixed eigenfunction, the radial factor of each mode is
-\[
-              J_\mu(\sqrt\lambda r)/J_\mu(\sqrt\lambda R),
-\]
-where $J_\mu$ denotes the Bessel function of the first kind. Again finite energy excludes the singular branch. Take $\sqrt\lambda R$ sufficiently small. In the expansion
-\[
- J_\mu(x)=\frac{(x/2)^\mu}{\Gamma(\mu+1)}
-    \sum_{j=0}^\infty\frac{(-x^2/4)^j}{j!(\mu+1)\cdots(\mu+j)},
-\]
-the sum is bounded above and below by positive constants uniformly for $\mu\ge0$ and $0\le x\le\sqrt\lambda R$, and its derivative is $O(x)$. Thus the radial factor and its first derivative are bounded in absolute value by $C(r/R)^\mu$ and $C(1+\mu)(r/R)^\mu/r$, respectively. Termwise estimates yield (2.3).
+Near an open straight edge, reflect $u$ oddly across a Dirichlet edge or evenly across a Neumann edge, with the corresponding reflection of $-\Delta u$. Local $W^{2,\ell}$ regularity for $\ell>2$ gives continuity of the gradient up to the edge. On the original side of the edge the right-hand side $\Lambda u^{q-1}-Au$ is now H\"older continuous, including when $q=1$. Boundary regularity gives continuous second derivatives up to each open edge. The strong minimum principle for $-\Delta+A$ gives $u>0$ in the interior, and even reflection gives positivity on the open Neumann edges.
 
-At the Neumann--Neumann (NN) vertex we use cosine modes with frequencies $n\pi/\gamma$, $n\ge0$. For the torsion function we first subtract the particular solution $-r^2/4$. The zero mode of the harmonic remainder is constant. For the first mixed eigenfunction the zero mode is a constant multiple of $J_0(\sqrt\lambda r)$. Finite energy excludes the logarithmic branch. Since the first positive angular frequency is $\pi/\gamma>2$, both solutions are bounded at the vertex, with $\nabla u=O(r)$ and bounded second derivatives. The last bound follows by differentiating the series once more. For the positive modes the second derivative estimates introduce at most a factor $C(1+\mu)^2/r^2$ relative to the bounds on the radial factors. These NN estimates use only the equation near the vertex and the boundary conditions on the two rays.
+At a corner of $Q$ incident to a Dirichlet edge, take local polar coordinates $(r,\theta)$ with $0<\theta<\omega$ and the Dirichlet edge at $\theta=0$. The first angular frequency $s$ is $\pi/\omega$ at a Dirichlet--Dirichlet (DD) corner and $\pi/(2\omega)$ at a Dirichlet--Neumann (DN) corner. At a DD corner, $\pi<\omega<3\pi/2$ because the total change of tangent direction along the graph is less than $\pi/2$. The two DN angles are $\pi/2+\arctan p_1$ and $\pi/2-\gamma-\arctan p_k$, both in $(0,\pi)$. Thus $s>1/2$ at every such corner. Fix $1/2<\sigma<\min(1,s)$. We claim that
+\[
+          u=O(r^\sigma),\qquad |\nabla u|=O(r^{\sigma-1}).     \tag{2.3}
+\]
+Set $\theta_*=\omega/2$ in the DD case and $\theta_*=\omega$ in the DN case. Our choice of $\sigma$ gives $|\sigma(\theta-\theta_*)|<\pi/2$ on $[0,\omega]$. Choose $C$ large enough that
+\[
+      \psi(\theta)=C\cos\big(\sigma(\theta-\theta_*)\big)-\sigma^{-2}>0
+                     \qquad (0\le\theta\le\omega).
+\]
+Then $-\Delta(r^\sigma\psi)=r^{\sigma-2}$ and $\psi'(\omega)=0$ in the DN case. On a small sector at the corner, a sufficiently large positive multiple of $r^\sigma\psi$ dominates $u$ on the outer arc and has negative Laplacian at least $-\Delta u$ throughout the sector. It also dominates the zero Dirichlet data. The barrier has finite energy, and the integral of the absolute value of its normal derivative over a circle of radius $r$ in the sector is $O(r^\sigma)$. Thus the differential inequality holds weakly across the vertex, first for bounded tests and then by truncation. The weak comparison principle proves the first estimate in (2.3). For points at distance $r$ from the corner, apply the interior gradient estimate on disks of radius comparable to $r$, reflecting first if a disk meets an edge. The radius factor can be chosen small enough, depending on the angle, to meet at most one edge and stay away from the vertex. Rescaling gives $|\nabla u|\le C'(r^{\sigma-1}+r)$, as required.
+
+At the Neumann--Neumann (NN) vertex we shall need $H^2$ regularity. Multiply $u$ by a smooth radial cutoff equal to one near the vertex and zero near the arc of a small sector $G_0$ of opening $\gamma$. The product satisfies a pure Neumann problem on $G_0$ with right-hand side in $L^2(G_0)$ of mean zero. We give the regularity argument for this sector. Approximate the right-hand side in $L^2$ by finite sums of angular cosine modes with smooth radial coefficients supported away from the vertex and the outer arc. Preserve mean zero by adjusting the constant angular mode with a fixed radial test function of integral one. Take the corresponding Neumann solutions $h$ with the same mean as the cutoff product. Separation of variables gives finite sums of the same angular modes. Near the vertex only a constant and terms proportional to $r^\mu\cos(\mu\theta)$, $\mu=n\pi/\gamma>2$ for $n\ge1$, occur, since finite energy excludes the singular branches. Elsewhere the radial coefficients are smooth up to the arc. For these solutions,
+\[
+ \int_{G_0}\big((\Delta h)^2-|D^2h|^2\big)
+         =\int_{\partial G_0}\kappa|\partial_\tau h|^2\,d\ell\ge0 ,
+\]
+where $\tau$ is a unit tangent and the curvature $\kappa$ is zero on the rays and positive on the arc. Indeed, the integrand on the left is the divergence of $(\Delta h)\nabla h-D^2h\,\nabla h$. Tangential differentiation of the Neumann condition gives the stated normal flux on each open edge. The flux integrals on small arcs excised at the corners tend to zero by the regularity just described. Applying this identity to differences of the approximating solutions and using the Poincar\'e inequality for mean-zero functions shows that they are Cauchy in $H^2(G_0)$. The limit solves the same Neumann problem as the cutoff product and has the same mean, proving the claimed regularity.
 
 \Needspace{5\baselineskip}
 \subsection{Approximation by smooth potentials and directional derivatives}
@@ -422,7 +342,7 @@ Take as an orthonormal frame the outward normal to the last edge and the tangent
  E_1=\frac{(1,-p_k)}{\sqrt{1+p_k^2}},\qquad
  E_2=\frac{(p_k,1)}{\sqrt{1+p_k^2}} .
 \]
-The outward normal $(1,-p_j)/\sqrt{1+p_j^2}$ to each segment of the graph and every radial unit vector in the wedge have nonnegative coordinates in this frame. The first assertion follows from $p_j\le p_k$, the second from $0\le p_k<\cot\gamma$. We shall prove that
+The outward normal $(1,-p_j)/\sqrt{1+p_j^2}$ to each segment of the graph and every radial unit vector in the wedge have nonnegative coordinates in this frame. For the normals this follows from $p_j\le p_k$, and for the radial vectors from $0\le p_k<\cot\gamma$. We shall prove that
 \[
                     -\partial_{E_i}u\ge0\quad(i=1,2).         \tag{2.4}
 \]
@@ -431,90 +351,133 @@ Choose a circular sector $G=W\cap\{|x+iy|<R\}$ large enough that $\overline Q$ l
 \[
                    V(x,y)=\prod_j\chi(x-p_jy-c_j).
 \]
-Then $V$ is smooth and nonnegative on $G$, positive precisely on $G\setminus\overline Q$, and both coordinates of $\nabla V$ in our frame are nonnegative. For $M>0$, let $u_M$ be either the solution of $(-\Delta+MV)u_M=1$ on $G$ or the $L^2$-normalized positive first eigenfunction of $-\Delta+MV$ on $G$. Set $\Lambda_M=0$ in the first case and let $\Lambda_M$ be the first eigenvalue in the second. Both solutions are strictly positive in the interior and on the open Neumann edges.
+Then $V$ is smooth and nonnegative on $G$, positive precisely on $G\setminus\overline Q$, and both coordinates of $\nabla V$ in our frame are nonnegative. Indeed, $\nabla V$ is a nonnegative linear combination of the vectors $(1,-p_j)$.
 
-For fixed $M$ we have $u_M\in H^2(G)$ and the gradient is bounded. Near the vertex $V=0$, so the NN expansion of Section~2.2 applies. At each endpoint of the arc, reflect the solution and the potential evenly across the corresponding ray. This gives a Dirichlet problem on a smooth circular arc. The reflected potential is bounded. Local $H^2$ regularity, followed by the two-dimensional Sobolev embedding and boundary $W^{2,p}$ regularity for $p>2$, gives a bounded gradient. Standard local regularity applies on the remaining open edges and in the interior.
+For $M>0$ define the energy on functions in $H^1(G)$ with zero trace on the outer arc by
+\[
+            \mathcal E_M(z)=\int_G\big(|\nabla z|^2+MVz^2\big).
+\]
+Let $u_M$ be a nonnegative minimizer under the constraint $\int_G |z|^q=1$ and set $\Lambda_M=\mathcal E_M(u_M)$. Existence follows by compactness and the Poincar\'e inequality. The weak equation is
+\[
+             (-\Delta+MV)u_M=\Lambda_M u_M^{q-1}.
+\]
+For $q=1$ we may impose the linear constraint $\int_G z=1$, since taking the absolute value and renormalizing shows that the two minima agree. By Section~2.2 the solution is bounded, strictly positive in the interior and on the open Neumann edges, and belongs to $H^2$ near the NN vertex. At each endpoint of the outer arc, reflect the solution and the potential evenly across the adjacent ray. This gives a Dirichlet problem along a smooth circular arc with bounded right-hand side for the Laplacian. Boundary $W^{2,\ell}$ regularity for finite $\ell>2$ applies there and on the open arc. Together with the preceding estimates this yields $u_M\in H^2(G)$.
+
+A Picone inequality controls the possibly singular coefficient in the differentiated equation. For every $z\in H^1(G)$ with zero trace on the outer arc,
+\[
+             \Lambda_M\int_G u_M^{q-2}z^2\le\mathcal E_M(z).
+\]
+For bounded $z$, test the weak equation with $z^2/(u_M+\delta)$, $\delta>0$. Completing the square gives
+\[
+ \nabla u_M\cdot\nabla\!\left(\frac{z^2}{u_M+\delta}\right)
+   =|\nabla z|^2-\left|\nabla z-\frac{z}{u_M+\delta}\nabla u_M\right|^2 .
+\]
+For the potential term use $u_M/(u_M+\delta)\le1$. Letting $\delta\downarrow0$ gives the inequality by monotone convergence, since $u_M>0$ in $G$. Truncating $z$ at heights $\pm L$ and letting $L\to\infty$ gives the general case.
 
 Let $v=-\nabla u_M$, write $v_i=v\cdot E_i$, and set
 \[
                b=\sum_{i=1}^2\min(v_i,0)E_i\in H^1(G)^2 .
 \]
-On the outer arc $v$ is a nonnegative multiple of the outward normal, so $b=0$. On either ray $v$ is parallel to the ray. Since the unit vector pointing along the ray away from the origin has nonnegative coordinates, $b$ there is either zero or $v$. Write $\nu$ for the outward normal and $\tau$ for the unit tangent. Tangential differentiation of the Neumann condition along the ray gives $\partial_\nu v\cdot\tau=0$. Differentiating the equation in the interior yields
+On the outer arc $v$ is a nonnegative multiple of the outward normal, so $b=0$. On either ray $v$ is parallel to the ray. Since the unit vector pointing along the ray away from the origin has nonnegative coordinates, $b$ there is either zero or $v$. Write $\nu$ for the outward normal and $\tau$ for the unit tangent. Tangential differentiation of the Neumann condition along the ray gives $\partial_\nu v\cdot\tau=0$. Differentiating the equation in the interior gives
 \[
-           (-\Delta+MV-\Lambda_M)v=M u_M\nabla V .
+   \big(-\Delta+MV-(q-1)\Lambda_M u_M^{q-2}\big)v=M u_M\nabla V .
 \]
-Test this vector equation with $b$. To justify the integration by parts, first multiply $b$ by logarithmic cutoffs at the three corners. Each cutoff vanishes within distance $\varepsilon^2$ of the corner and equals one beyond distance $\varepsilon$, with the $L^2$ norm of its gradient tending to zero. Since $b$ is bounded, the resulting test fields converge to $b$ in $H^1$. The boundary integrals vanish by the trace conditions just established. The componentwise truncation gives $\nabla v:\nabla b=|\nabla b|^2$ and $v\cdot b=|b|^2$. Hence
-\[
-  \int_G \big(|\nabla b|^2+(MV-\Lambda_M)|b|^2\big)
-                 =M\int_G u_M\nabla V\cdot b\le0 .
-\]
-When $\Lambda_M=0$, the zero trace on the outer arc gives $b=0$. In the eigenfunction case each component contributes a nonnegative integral on the left by the Rayleigh principle. Thus both integrals vanish. Simplicity of the first eigenvalue implies that $b$ is a constant vector times $u_M$. The field $b$ is tangent to both nonparallel rays and $u_M$ is strictly positive on both open rays, so again $b=0$.
+When $q=1$ the term multiplied by $q-1$ is zero.
 
-Let $M\to\infty$. In the torsion problem, test the equation with $u_M$ and use the Poincar\'e inequality on $G$ for functions with zero trace on the arc. In the eigenvalue problem, compare with the first mixed eigenfunction of $Q$ extended by zero across the graph. In both cases we obtain
+We justify testing this vector equation with $b$. First truncate $b$ in length at $L$ by projecting onto the closed ball of radius $L$ about zero. The resulting $b_L$ is still tangent on the rays and has zero trace on the arc. Near the arc multiply by a cutoff that vanishes for $R-r\le\varepsilon$, equals one for $R-r\ge2\varepsilon$, and has gradient bounded by $C/\varepsilon$. The one-dimensional Hardy inequality along the radii gives
 \[
-               \|u_M\|_{H^1(G)}^2+M\int_G V u_M^2\le C .
+                 \int_{G\cap\{r>R/2\}}\frac{|b_L|^2}{(R-r)^2}<\infty .
 \]
-Pass to a subsequence converging weakly in $H^1$ and strongly in $L^2$. The limit vanishes where $V>0$, and its restriction to $Q$ has zero trace on $D$. In the torsion case, testing the equation with the zero extension of any admissible test function on $Q$ identifies the limit with $u$. In the eigenvalue case, strong $L^2$ convergence, weak lower semicontinuity of the energy and $\Lambda_M\le\lambda_{DN}(Q)$ show that the limit is the normalized positive first mixed eigenfunction. The signs of the derivatives pass to the weak limit, proving (2.4). Since the radial unit vectors have nonnegative coordinates, (2.2) follows immediately.
+Consequently the cutoff error tends to zero in $H^1$ as $\varepsilon\downarrow0$. At the vertex also multiply by a logarithmic cutoff vanishing for $r\le\varepsilon^2$ and equal to one for $r\ge\varepsilon$. Its gradient has $L^2$ norm tending to zero, and $b_L$ is bounded. These tests therefore converge to $b_L$ in $H^1(G)^2$ as the cutoffs are removed. Then $b_L\to b$ in $H^1(G)^2$ as $L\to\infty$, by the Lipschitz truncation and dominated convergence.
+
+For each cutoff test the equation can be integrated by parts away from the arc and the vertex. There $u_M$ is locally bounded away from zero even on the rays, and the boundary terms vanish by tangency and $\partial_\nu v\cdot\tau=0$. All the tests are scalar multiples of $b$ by factors in $[0,1]$. Since $v\cdot b=|b|^2$, the weighted products are dominated by $u_M^{q-2}|b|^2$, integrable by the preceding inequality applied to each component of $b$. Passing to the limit and using $\nabla v:\nabla b=|\nabla b|^2$ from the componentwise truncation gives
+\[
+ \sum_{i=1}^2\mathcal E_M(b\cdot E_i)
+     -(q-1)\Lambda_M\int_G u_M^{q-2}|b|^2
+           = M\int_G u_M \nabla V\cdot b\le0 .
+\]
+For $q<2$, the weighted inequality bounds the left-hand side below by $(2-q)\sum_i\mathcal E_M(b\cdot E_i)$, so $b=0$. For $q=2$ each component must attain equality in the Rayleigh inequality. Simplicity of the first eigenvalue implies that $b$ is a constant vector times $u_M$. Since $b$ is tangent to both nonparallel rays and $u_M$ is strictly positive on both open rays, again $b=0$.
+
+Extending $u$ by zero across the graph gives an admissible competitor with potential energy zero, so $\Lambda_M\le\Lambda$. The Poincar\'e inequality on $G$ gives
+\[
+              \|u_M\|_{H^1(G)}^2+M\int_G V u_M^2\le C .
+\]
+As $M\to\infty$, pass to a subsequence converging weakly in $H^1(G)$ and strongly in $L^2(G)$. The limit vanishes where $V>0$. Its restriction to $Q$ has zero trace on $D$ and $q$-th power integral one. By weak lower semicontinuity its energy is at most $\Lambda$, so uniqueness identifies it with $u$. The signs of the directional derivatives pass to the weak limit, proving (2.4). Since every radial unit vector has nonnegative coordinates in our frame, (2.2) follows.
 
 \Needspace{5\baselineskip}
 \subsection{Rotation of the last edge and first variation}
 
-Suppose $p_k>0$ and write $w=-\partial_{E_2}u\ge0$. On the lower ray $u$ is positive along the open segment and tends to zero at its outer endpoint by (2.3), so it is nonconstant. Since $E_2$ has nonzero scalar product with the direction of the lower ray, the Neumann condition implies that $w$ does not vanish identically. We have $-\Delta w=0$ in the torsion case and $-\Delta w=\lambda w\ge0$ in the eigenfunction case. Thus $w$ is strictly positive in the interior and vanishes on the last edge. Write $g=\partial_{\mathrm{in}}u$ for the inward normal derivative. By the Hopf lemma, on the open last edge we have
+Suppose $p_k>0$ and write $w=-\partial_{E_2}u\ge0$. On the lower ray $u$ is positive along the open segment and tends to zero at its outer endpoint by (2.3), so it is nonconstant. Since $E_2$ has nonzero scalar product with the direction of the lower ray, the Neumann condition implies that $w$ does not vanish identically. In the interior we have
+\[
+                    -\Delta w=(q-1)\Lambda u^{q-2}w\ge0 .
+\]
+Thus $w$ is strictly positive there by the strong minimum principle. On the open last edge $w=0$ because $E_2$ is tangent to this Dirichlet edge. Write $g=\partial_{\mathrm{in}}u$ for the inward normal derivative. The Hopf lemma applied to the superharmonic functions $u$ and $w$ yields on this open edge
 \[
              g>0,\qquad -\partial_{E_2}g=\partial_{\mathrm{in}}w>0 .
 \]
+Here the boundary regularity in Section~2.2 justifies interchanging the derivatives. The superharmonicity argument requires no bound on $u^{q-2}$ near the edge.
 
 Rotate the line containing the last edge through a small angle about the midpoint of that edge, keeping the other supporting lines and the two rays fixed. The last slope lies strictly between the preceding slope (taken to be zero if there is just one segment) and $d$. All active segments have positive length and all intercepts are positive. Hence small rotations in either direction are admissible. Let $L$ be the length of the last edge and $\ell$ the arclength parameter along $E_2$. Choose the direction of rotation so that at unit angular speed the outward normal velocity is $\ell-L/2$. The normal velocity vanishes on all other edges, so the first variation of area is zero.
 
-Denote the deformed domain by $Q_t$. Along a segment $x=py+c$ of the graph, the polar angle about the origin has derivative $c/((py+c)^2+y^2)>0$ with respect to $y$. Thus joining the origin to consecutive vertices of the graph gives a nondegenerate triangulation. Let $\Phi_t:Q\to Q_t$ be the corresponding piecewise affine map and write $X=\dot\Phi_0$. The vertices depend smoothly on $t$. After pullback to the fixed space $H_D^1(Q)$, the energy form, the mass form and the integration functional are differentiable in operator norm with respect to $t$. The energy form is uniformly coercive for small $t$. Differentiability of the torsion function follows by differentiating the inverse operator. For the first mixed eigenfunction we apply the implicit function theorem to the pulled-back equation together with the constraint that the squared norm equals one. Indeed, the first eigenvalue is simple, and the spectral gap makes the energy form minus $\lambda$ times the mass form coercive on the $L^2$-orthogonal complement of the first eigenfunction. Uniform comparison of the Rayleigh quotients gives continuity of the first eigenvalue, so this branch is the first eigenpair.
+Denote the deformed domain by $Q_t$. Along a segment $x=p_jy+c_j$ of the graph, the polar angle about the origin has derivative $c_j/((p_jy+c_j)^2+y^2)>0$ with respect to $y$. Thus joining the origin to consecutive vertices of the graph gives a nondegenerate triangulation. Let $\Phi_t:Q\to Q_t$ be the corresponding piecewise affine map and write $X=\dot\Phi_0$. The vertices depend smoothly on $t$. Transport $u$ to $Q_t$ and consider the quotient
+\[
+ R(t)=\frac{\mathcal E_{Q_t}(u\circ\Phi_t^{-1})}
+             {\big(\int_{Q_t}|u\circ\Phi_t^{-1}|^q\big)^{2/q}} .
+\]
+We have $B_q(Q_t)\le |Q_t|^{2/q}R(t)$, with equality at $t=0$. If $Q$ were a minimizer in the class of Section~2.1, the function $|Q_t|^{2/q}R(t)$ would therefore have a local minimum at zero. Since the area has zero first variation, this would imply $R'(0)=0$.
 
-For the torsion function differentiate the second maximum in (V), and for the first mixed eigenfunction differentiate the Rayleigh quotient. In each case the weak equation cancels the terms involving the first variation of the solution. Define $\mathcal H$ and $P$ by
+To compute $R'(0)$ we need only the transported test function. Pull back both integrals to the fixed triangles in $Q$. The volume factor is $\det D\Phi_t$, with derivative $\operatorname{div}X$ at zero, and the gradient becomes $(D\Phi_t)^{-T}\nabla u$, with derivative $-(DX)^T\nabla u$ at zero. Since $\int_Q u^q=1$ and $\mathcal E_Q(u)=\Lambda$, we obtain
 \[
- \begin{array}{c|cc}
-    &\mathcal H(t)&P(u)\\ \hline
- q=1&T_{DN}(Q_t)&2u\\
- q=2&-\lambda_{DN}(Q_t)&\lambda u^2
- \end{array}
+ R'(0)=\int_Q\left(
+   \left(|\nabla u|^2-\frac{2\Lambda}{q}u^q\right)\operatorname{div}X-
+                      2\nabla u\cdot(DX)\nabla u\right).
 \]
-where the rightmost column uses the solution and eigenvalue at $t=0$. In both cases we obtain
+By $-\Delta u=\Lambda u^{q-1}$, the integrand on each triangle is the divergence of
 \[
- \mathcal H'(0)=\int_Q\big((P(u)-|\nabla u|^2)\operatorname{div}X+
-                          2\nabla u\cdot(DX)\nabla u\big).
+ \left(|\nabla u|^2-\frac{2\Lambda}{q}u^q\right)X
+                            -2(X\cdot\nabla u)\nabla u .
 \]
-Since $P'(u)=-2\Delta u$, the integrand is the divergence of the vector field
+Excise small disks about the vertices and apply the divergence theorem on each remaining triangle. The fluxes on common sides cancel by continuity of $X$ and $\nabla u$. On the Neumann rays both $X\cdot\nu$ and $\partial_\nu u$ vanish. On each open Dirichlet edge the normal flux is $-(\partial_\nu u)^2X\cdot\nu$, since $u$ and its tangential derivative vanish there.
+At every vertex incident to a Dirichlet edge, (2.3) makes the squared normal derivative integrable and bounds the absolute flux on a small circular arc by $O(r^{2\sigma-1}+r)$, which tends to zero. At the origin $X(0)=0$, so $|X|=O(r)$. Since $u$ is bounded, the absolute flux on $C_r=Q\cap\partial B_r(0)$ is at most
 \[
-             (P(u)-|\nabla u|^2)X+2(X\cdot\nabla u)\nabla u .
+                 C r\int_{C_r}|\nabla u|^2\,d\ell+C r^2 .
 \]
-Remove small disks about the corners and integrate by parts on each triangle. The contributions along internal edges cancel by continuity of $X$. The normal flux on each Dirichlet edge is $g^2 X\cdot\nu$. On the Neumann edges it vanishes because $X\cdot\nu=\partial_\nu u=0$. By (2.3) the flux integral over a small circular arc at any corner incident to a Dirichlet edge is $O(r+r^{2s-1})=o(1)$, and $g^2$ is integrable along each such edge. At the vertex of the wedge the flux integral is $O(r)$. We conclude that
-\[
-          \mathcal H'(0)=\int_0^L(\ell-L/2)g(\ell)^2\,d\ell<0 .
-\]
-The strict inequality follows by pairing $\ell$ with $L-\ell$ and using the strict decrease of $g$. Since the derivative of the area is zero, the derivative of $B_q(Q_t)$ at zero is nonzero for both values of $q$. This rules out any minimizer with positive last slope.
 
-The minimizer from Section~2.1 must therefore have $k=1$ and $p_1=0$. Even reflection across the lower ray gives a triangle similar to $I_{2\gamma}$. By symmetry, reflection doubles the torsional rigidity and the area and leaves the first mixed eigenvalue unchanged. Thus the minimum is exactly $F_q(2\gamma)/2$. The bound $K$ on the number of segments was arbitrary, proving (2.1) and its equality statement.
+Finite energy gives a sequence $r_j\downarrow0$ for which $r_j\int_{C_{r_j}}|\nabla u|^2\,d\ell\to0$. Otherwise the radial integral of the energy would diverge logarithmically. Shrinking the excised disk along this sequence therefore leaves no vertex term. We conclude that
+\[
+          R'(0)=-\int_0^L(\ell-L/2)g(\ell)^2\,d\ell>0 .
+\]
+The strict inequality follows by pairing $\ell$ with $L-\ell$ and using the strict decrease of $g$. This rules out any minimizer with positive last slope.
+
+The minimizer from Section~2.1 must therefore have $k=1$ and $p_1=0$. Even reflection across the lower ray gives a triangle similar to $I_{2\gamma}$. The normalized nonnegative extremizer on the full triangle is symmetric by uniqueness. Its restriction to the half-triangle is an extremizer there, since any improvement could be reflected to improve the quotient on the full triangle. Reflection doubles the area, the energy and the integral of the $q$-th power, so it doubles $B_q$. The minimum is therefore $F_q(2\gamma)/2$. The bound $K$ on the number of segments was arbitrary, proving (2.1) and its equality statement.
 
 \Needspace{5\baselineskip}
-\subsection{Outer approximation and upper bounds for the triangle}
+\subsection{Outer approximation of convex graphs and an axial test inequality}
 
 Suppose $f$ is nondecreasing and convex on $[0,Y]$, with $f(0)>0$, $f(Y)=dY$, and all secant slopes in $[0,p_*]$ for some $p_*<d$. Then (2.1) still holds for $Q=\{0<y<Y,\ dy<x<f(y)\}$. Indeed, piecewise linear interpolation on meshes of vanishing size gives $f_n\ge f$. The resulting polygons $G_n$ satisfy the hypotheses of this section. Every chord has positive intercept because $f(y)\ge dy$ and the slope of the chord is strictly less than $d$. We have $|G_n|\to|Q|$. Extend admissible test functions by zero across the graph to $G_n$ and pass to the limit. In Section~4 we shall use both (2.1) and (2.2) on each $G_n$.
 
-Finally, let $j_0$ be the first positive zero of the Bessel function $J_0$ of the first kind and order zero. Write $I_{2\gamma}$ as $0<x<1$, $|y|<x\tan\gamma$, so that its area is $\tan\gamma$. A test function $z$ depending only on $x$ satisfies
+Write $I_{2\gamma}$ as $0<x<1$, $|y|<x\tan\gamma$, so that its area is $\tan\gamma$. Let $z$ be locally absolutely continuous on $(0,1]$, with $z(1)=0$ and $\int_0^1 x|z'(x)|^2\,dx<\infty$. The function $(x,y)\mapsto z(x)$ is admissible on the triangle. Indeed, Cauchy--Schwarz gives
+\[
+              |z(x)|^2\le |\log x|\int_0^1 t|z'(t)|^2\,dt ,
+\]
+which ensures square integrability. Integration over the vertical sections yields
 \[
  \int_{I_{2\gamma}} |z|^q=2\tan\gamma\int_0^1 x|z|^q\,dx,\qquad
  \mathcal E_{I_{2\gamma}}(z)=2\tan\gamma\int_0^1 x|z'|^2\,dx .
 \]
-For $z=1-x^2$, the integral of $z$ is $\tan\gamma/2$ and its energy is $2\tan\gamma$. For $z=J_0(j_0 x)$, the identities $-(xz')'=j_0^2 xz$, $z(1)=0$ and $z'(0)=0$ give a Rayleigh quotient of $j_0^2$. Hence
+The definition of $F_q$ now gives
 \[
-            F_1(2\gamma)\le 8\tan\gamma,\qquad
-            F_2(2\gamma)\le j_0^2\tan\gamma .                 \tag{2.5}
+ \left(2\int_0^1 x|z|^q\,dx\right)^{2/q}
+          \le \frac{2\tan\gamma}{F_q(2\gamma)}
+                       \int_0^1 x|z'|^2\,dx .                  \tag{2.5}
 \]
 
 \Needspace{7\baselineskip}
 \section{A positive measure representation for hyperbolic kernels}
 
 In this section $\zeta$ denotes a complex coordinate and $T$ a hyperbolic integral operator.
-The idea of using a product decomposition was inspired by \LiAuthor{}, Section~2.2.
-We shall use the factorization in Section~3.4 for both exponents in Section~4.
+The idea of using a product decomposition was inspired by Yutian \LiAuthor{}, Section~2.2 (\href{https://arxiv.org/abs/2611.27968v1}{arXiv:2611.27968v1}).
+The factorization derived in Section~3.4 applies to every $q\in[1,2]$ in the mixed cell comparison of Section~4.
 
 \Needspace{6\baselineskip}
 \begin{lemma}[Decomposition by reflection across the imaginary axis]
@@ -775,7 +738,7 @@ Indeed, in a local coordinate $\xi$ the derivative of a developing map is $\xi^{
 Integration followed by a local analytic change of coordinate gives the standard power map, with angles $2\pi\delta$ and $\pi\delta$ for a full disk and a half-disk, respectively.
 At infinity the leading term of $P_w$ is a nonzero constant times $\zeta^{-1-2b}$, so we use the reciprocal coordinate.
 On the imaginary axis $(\zeta-w)(\zeta+\bar w)$ is negative real and each of the other factors has piecewise constant argument.
-Thus the open edges are straight geodesic segments.
+Thus the open edges are locally geodesic.
 The only strictly convex boundary angle is at infinity, and all other boundary angles are reflex or straight.
 The exponents ensure that $0<A_w<\infty$.
 
@@ -802,7 +765,7 @@ We shall use this fact in the equality case.
 \Needspace{5\baselineskip}
 \subsection{Intrinsic distance circles on a flat disk with cone points}
 
-Let $M$ be a compact topological disk with an intrinsic length metric, flat except at finitely many cone points and boundary vertices, with geodesic boundary edges. The apex $O$ is the only interior cone point of positive curvature. Its total angle is $2\gamma$, where $0<2\gamma<\pi$. Each other interior cone point $P$ has total angle $2\pi+\delta_P$ with $\delta_P>0$. The boundary has a single strictly convex vertex $B$, of angle $\omega_B\in(0,\pi)$. Every other boundary vertex $P$ is a reflex vertex of interior angle $\omega_P\in(\pi,2\pi)$. We disregard straight angles. The local models are ordinary Euclidean cones and sectors. In particular, the turning formula for the disk gives
+Let $M$ be a compact topological disk with an intrinsic length metric, flat except at finitely many cone points and boundary vertices, with locally geodesic boundary edges. The apex $O$ is the only interior cone point of positive curvature. Its total angle is $2\gamma$, where $0<2\gamma<\pi$. Each other interior cone point $P$ has total angle $2\pi+\delta_P$ with $\delta_P>0$. The boundary has a single strictly convex vertex $B$, of angle $\omega_B\in(0,\pi)$. Every other boundary vertex $P$ is a reflex vertex of interior angle $\omega_P\in(\pi,2\pi)$. We disregard straight angles. The local models are ordinary Euclidean cones and sectors. In particular, the turning formula for the disk gives
 \[
        \sum_{P\in\mathrm{int}\,M,\,P\ne O}\delta_P+
        \sum_{P\in\partial M,\,P\ne B}(\omega_P-\pi)
@@ -911,12 +874,11 @@ Write $\rho=\dot\theta$. Then $\rho>0$ and its left limit at the final endpoint 
 \Needspace{5\baselineskip}
 \subsection{Rearrangement and one-sided control of the radial derivative}
 
-We use the geometric conclusions of the preceding subsection. Let $M$ be the flat disk, write $A_M$ for its area, and denote its intrinsic distance circles by $\Gamma_r$, with arc length element $d\ell$. For $r=e^t$, the angular width $w(t)=\psi(e^t)$ is the length of $\Gamma_r$ divided by $r$. There is a radius $r_0>0$ such that $w(t)\ge 2\gamma$ for $r<r_0$, and $w(t)$ decreases strictly from $2\gamma$ to zero as $r$ increases from $r_0$ to $L$. Set $w(t)=0$ for $r\ge L$.
+For the rest of Section~4 write $p=2/q$ and $F=F_q(2\gamma)$. We use the geometric conclusions of the preceding subsection. Let $M$ be the flat disk, write $A_M$ for its area, and denote its intrinsic distance circles by $\Gamma_r$, with arc length element $d\ell$. For $r=e^t$, the angular width $w(t)=\psi(e^t)$ is the length of $\Gamma_r$ divided by $r$. There is a radius $r_0>0$ such that $w(t)\ge 2\gamma$ for $r<r_0$, and $w(t)$ decreases strictly from $2\gamma$ to zero as $r$ increases from $r_0$ to $L$. Set $w(t)=0$ for $r\ge L$.
 
 Let $V$ be a smooth nonnegative function whose support avoids all cone points and the boundary. On each regular section take its symmetric decreasing rearrangement with respect to $d\ell/r$, centered at $\theta=0$. Denote the result by $v(t,\theta)$ and extend it by zero to $|\theta|\ge w(t)/2$. More precisely, for $a\ge0$ the superlevel set $\{v(t,\cdot)>a\}$ is the centered interval of length $\mathcal H^1(\{V>a\}\cap\Gamma_r)/r$. Measurability follows by considering rational levels. The coarea formula gives
 \[
- \int_M V^j\,dA=\int_{\mathbb R^2}v^j e^{2t}\,dt\,d\theta
- \quad (j=1,2),\qquad
+ \int_M V^q\,dA=\int_{\mathbb R^2}v^q e^{2t}\,dt\,d\theta,\qquad
  A_M=\int_{\mathbb R}e^{2t}w(t)\,dt .
 \]
 On the regular part of $M$ the gradient of the distance function has unit length and gives the radial unit vector pointing in the direction of increasing distance. Write $E_r$ and $E_\ell$ for the integrals of the squares of the radial and tangential components of $\nabla V$, respectively. These components are orthogonal.
@@ -939,7 +901,7 @@ Write $a_-=\max(-a,0)$. We shall only need a function $g\ge0$ such that
 \]
 New rays emerging from cone points of negative curvature enlarge the parameter space of a section. We therefore estimate only the decrease of the rearranged function.
 
-Fix two regular times $t<t+h$. Starting at almost every point of the initial section, follow the geodesic from the apex outwards until time $t+h$ or until it first meets the boundary. The set of starting points whose rays encounter a vertex has measure zero, since the incoming shortest path to each vertex is unique. At any given time, distinct surviving rays reach distinct points by the same uniqueness property. Moreover, each infinitesimal element of the initial angular length is nondecreasing for as long as it survives. Indeed, in a fan whose source lies at distance $s$ from the apex, the angular length element in the fan coordinate $\phi$ is
+Fix two regular times $t<t+h$. Starting at almost every point of the initial section, follow the geodesic from the apex outwards until time $t+h$ or until it first meets the boundary. The set of starting points whose rays subsequently encounter a cone point or a boundary vertex has measure zero, since each such point has a unique incoming shortest path from the apex. At any given time, distinct surviving rays reach distinct points by the same uniqueness property. Moreover, each infinitesimal element of the initial angular length is nondecreasing for as long as it survives. Indeed, in a fan whose source lies at distance $s$ from the apex, the angular length element in the fan coordinate $\phi$ is
 \[
                   \frac{r-s}{r}\,d\phi .
 \]
@@ -973,7 +935,7 @@ Let $\xi_\varepsilon$ be a smooth nonnegative kernel of integral one supported i
  v_\varepsilon(t,\theta)=
       \int_0^\varepsilon v(t+s,\theta)\xi_\varepsilon(s)\,ds .
 \]
-Then $v_\varepsilon$ is smooth in $t$, and $(\partial_t v_\varepsilon)_-\le g_\varepsilon$, where $g_\varepsilon$ is the same average of $g$. The angular energy on $|\theta|<\gamma$ does not increase. Since the support of $V$ avoids the apex and the boundary, the supports of $v$ and $v_\varepsilon$ in the $t$ variable lie in a common bounded interval for $0<\varepsilon<1$. Their angular supports are also uniformly bounded. Thus the weighted integrals of $v_\varepsilon$ and $v_\varepsilon^2$ converge to those of $v$ and $v^2$, respectively. Write
+Then $v_\varepsilon$ is smooth in $t$ for almost every $\theta$, and $(\partial_t v_\varepsilon)_-\le g_\varepsilon$, where $g_\varepsilon$ is the same average of $g$. The angular energy on $|\theta|<\gamma$ does not increase. Since the support of $V$ avoids the apex and the boundary, the supports of $v$ and $v_\varepsilon$ in the $t$ variable lie in a common bounded interval for $0<\varepsilon<1$. Their angular supports are also uniformly bounded. Thus the usual approximation by convolution gives $v_\varepsilon\to v$ in $L^q(e^{2t}\,dt\,d\theta)$. Write
 \[
  \begin{aligned}
  E_c^\varepsilon
@@ -989,92 +951,144 @@ Then $E_c^\varepsilon+E_o^\varepsilon\le E_r+E_\ell$. Choose a sequence $\vareps
 \Needspace{5\baselineskip}
 \subsection{One-sided energy comparison on the central part}
 
-Let $U_*=M_*$ be the domain of area $A_*$ formed by the centered arcs of the truncated angular width on the cone of angular period $2\gamma$. Divide it into two halves along its axis of symmetry. After a rotation or reflection each half is a half-wedge as in Section~2, bounded on the outside by a nondecreasing convex graph $x=f(y)$ with $f(0)=r_0$ and slopes uniformly bounded above by $p_*<\cot\gamma$. In particular,
+Let $M_*$ be the domain of area $A_*$ formed by the centered arcs of the truncated angular width on the cone of angular period $2\gamma$. Divide it into two halves along its axis of symmetry. After a rotation or reflection each half is a half-wedge as in Section~2, bounded on the outside by a nondecreasing convex graph $x=f(y)$ with $f(0)=r_0$ and slopes uniformly bounded above by $p_*<\cot\gamma$. In particular,
 \[
                   A_*\ge r_0^2\tan\gamma .                      \tag{4.11}
 \]
-The two halves have equal integrals and equal energies. On $0<\theta<\gamma$, replace the angular variable by $\gamma-\theta$ so that the direction in which the outer boundary is first reached becomes the positive $x$-axis. Denote by $z$ the function obtained from $v_\varepsilon$ on this half, and extend it by zero across the graph. We use $z$ as a test function on the polygonal half-wedges $G_n$ approximating this half from outside. It belongs to $H^1$ and has zero trace on the base. Indeed, it belongs to $H^1$ on the truncated angular interval and vanishes outside the graph. Where the approximating boundary coincides with the graph, one may take the trace from the exterior within the same wedge. Since $r=e^t$, the one-sided energy in Euclidean polar coordinates is
+The two halves have equal integrals and equal energies. On $0<\theta<\gamma$, replace the angular variable by $\gamma-\theta$ so that the direction in which the outer boundary is first reached becomes the positive $x$-axis. Denote by $z$ the function obtained from $v_\varepsilon$ on this half, and extend it by zero across the graph. We use $z$ as a test function on the polygonal half-wedges $G_n$ approximating this half from outside. It belongs to $H^1$ and has zero trace on the base. Indeed, on the strip $0<\theta<\gamma$ the angular derivative belongs to $L^2$ by (4.9), and for fixed $\varepsilon$ the full $t$-derivative belongs to $L^2$ by convolution. The support in $t$ is bounded, and the function vanishes beyond the graph. Where the approximating boundary coincides with the graph, one may take the trace from the exterior within the same wedge. Since $r=e^t$, the one-sided energy in Euclidean polar coordinates is
 \[
         E^-(z)=\int_{G_n}\big((z_r)_-^2+r^{-2}z_\theta^2\big)\,dA
                =E_c^\varepsilon/2 .
 \]
 
-For $q=1$, let $u$ be the mixed torsion function on $G_n$. By Section~2, $u_r\le0$. The weak equation gives
+\Needspace{3\baselineskip}
+\paragraph{A one-sided Picone estimate}
+Let $u$ be the positive mixed extremal on $G_n$, normalized by $\int_{G_n}u^q\,dA=1$, and put $\Lambda=\Lambda_q(G_n)$. Section~2 gives $u_r\le0$. For $\delta>0$ the function $z^2/(u+\delta)$ is an admissible test in the weak equation for $u$, since $z$ is bounded and has zero trace on the base. Using $u_r z_r\le |u_r|(z_r)_-$ and $z\ge0$, then completing the square separately in the radial and angular terms, we obtain
 \[
- \int_{G_n}z=\int_{G_n}\nabla u\cdot\nabla z
-      \le \sqrt{T_{DN}(G_n)}\sqrt{E^-(z)} .
-\]
-For $q=2$, let $u$ be the positive mixed ground state. Again $u_r\le0$. For $\delta>0$ we may test with $z^2/(u+\delta)$ since $z$ is bounded and nonnegative. Using $u_r z_r\le |u_r|(z_r)_-$ in the radial term and completing the square in the angular term, we obtain
-\[
- \lambda_{DN}(G_n)\int_{G_n}\frac{u z^2}{u+\delta}
-   =\int_{G_n}\left(
+ \begin{aligned}
+ \Lambda\int_{G_n}\frac{u^{q-1}z^2}{u+\delta}\,dA
+ &=\int_{G_n}\left(
     2\frac{z}{u+\delta}\nabla u\cdot\nabla z-
-    \frac{z^2}{(u+\delta)^2}|\nabla u|^2\right)
-   \le E^-(z).
+    \frac{z^2}{(u+\delta)^2}|\nabla u|^2\right)dA\\
+ &\le E^-(z).
+ \end{aligned}
 \]
-We now let $\delta\downarrow0$. These two inequalities explain why the one-sided derivative bound in (4.10) suffices.
-
-Write $M_{jc}=\int_{|\theta|<\gamma}v^j e^{2t}\,dt\,d\theta$, and let $M_{jo}$ denote the corresponding integral over $|\theta|>\gamma$. Apply the half-wedge comparison of Section~2, let $|G_n|\to A_*/2$, and then let $\varepsilon\to0$ along the sequence chosen above. This gives
+Monotone convergence as $\delta\downarrow0$ gives
+$\Lambda\int_{G_n}u^{q-2}z^2\,dA\le E^-(z)$.
+For $q<2$, H\"older's inequality gives
 \[
-        M_{1c}^2\le\frac{A_*^2}{F_1(2\gamma)}E_c,\qquad
-        M_{2c}\le\frac{A_*}{F_2(2\gamma)}E_c .                   \tag{4.12}
+ \int_{G_n}z^q\,dA
+ \le \left(\int_{G_n}u^{q-2}z^2\,dA\right)^{q/2}
+      \left(\int_{G_n}u^q\,dA\right)^{1-q/2}.
+\]
+For $q=2$ the integral on the left is already $\int_{G_n}u^{q-2}z^2\,dA$. Thus in all cases
+\[
+                  \Lambda\left(\int_{G_n}z^q\,dA\right)^p
+                    \le E^-(z).
+\]
+
+Write $M_c=\int_{|\theta|<\gamma}v^q e^{2t}\,dt\,d\theta$, and let $M_o$ denote the corresponding integral over $|\theta|>\gamma$. Use $M_c^\varepsilon,M_o^\varepsilon$ for the integrals with $v_\varepsilon$ in place of $v$. By symmetry $\int_{G_n}z^q\,dA=M_c^\varepsilon/2$. The half-wedge comparison in Section~2 gives $\Lambda |G_n|^p\ge F/2$, so
+\[
+ \frac{F}{2|G_n|^p}\left(\frac{M_c^\varepsilon}{2}\right)^p
+       \le\frac{E_c^\varepsilon}{2}.
+\]
+Letting $|G_n|\to A_*/2$ and then $\varepsilon\downarrow0$ along the chosen sequence yields
+\[
+                      M_c^p\le\frac{A_*^p}{F}E_c .             \tag{4.12}
 \]
 
 \Needspace{5\baselineskip}
 \subsection{Excess angular length and total area}
 
-Set $A_o=A_M-A_*\ge0$. On $|\theta|>\gamma$ we use only radial estimates. For fixed $\theta$ put $z(r)=v_\varepsilon(\log r,\theta)$, so that $z(r_0)=0$. Along each ray,
+Set $A_o=A_M-A_*\ge0$. On $|\theta|>\gamma$ we use only radial estimates. For almost every such $\theta$ put $z(r)=v_\varepsilon(\log r,\theta)$ and define
 \[
-     \int_0^{r_0} z r\,dr
-       =-\int_0^{r_0} z_r\,\frac{r^2}2\,dr
-       \le\int_0^{r_0}(z_r)_-\frac r2\,r\,dr .
+ I_\theta=\left\{0<r<r_0 \,\middle|\,
+        \sup_{0\le s\le\varepsilon} w(\log r+s)>2|\theta|\right\}.
 \]
-Apply the Cauchy--Schwarz inequality over all the outer rays together, restricting the integral to the set where $z$ is nonzero. Its radial derivative vanishes almost everywhere on the zero set. The part of $|\theta|>\gamma$ where the original function $v$ is nonzero has area at most $A_o$. Smoothing can enlarge this set, so we restrict the integral to the region
-\[
-    |\theta|>\gamma,\quad r\le r_0,\quad
-    2|\theta|\le\sup_{0\le s\le\varepsilon} w(t+s).
-\]
-As $\varepsilon\downarrow0$ its area tends to $A_o$ by the almost everywhere continuity of $w$ and dominated convergence. We obtain
-\[
-                       M_{1o}^2\le \frac{r_0^2}{4} A_o E_o .
-\]
-The bound $F_1(2\gamma)\le8\tan\gamma$ from Section~2 and (4.11) give $r_0^2/4\le 2A_*/F_1(2\gamma)$. Combining this with (4.12) and applying the Cauchy--Schwarz inequality yields
-\[
- (M_{1c}+M_{1o})^2
- \le \frac{A_*^2+2A_*A_o}{F_1(2\gamma)}(E_c+E_o)
- \le \frac{A_M^2}{F_1(2\gamma)}\int_M|\nabla V|^2\,dA .          \tag{4.13}
-\]
+The angular width $w$ is continuous, first nondecreasing and then decreasing. Its strict superlevel set at height $2|\theta|$ is therefore empty or an open interval. In the logarithmic variable the set defining $I_\theta$ is the union of the translates of this superlevel set by $-s$ for $0\le s\le\varepsilon$, restricted to $t<\log r_0$. Thus each nonempty $I_\theta$ is an interval $(\alpha,\beta)$ with $0<\alpha<\beta\le r_0$, since $w(t)=2\gamma$ for all sufficiently negative $t$. The interval contains the positive set of $z$, and $z(\beta)=0$ by continuity. For an empty interval $z$ vanishes identically.
 
-For $q=2$, let $j_0$ be the first positive zero of the Bessel function $J_0$ of order zero. The radial function $U=J_0(j_0 r/r_0)$ is positive and decreasing for $0<r<r_0$ and satisfies $-(rU')'=(j_0/r_0)^2 rU$. Using the quotient test $z^2/(U+\delta)$ as in Section~4.5 and letting $\delta\downarrow0$ gives
+Put $a_\theta=\int_{I_\theta}r\,dr$, which is $(\beta^2-\alpha^2)/2$ for a nonempty interval. The set of pairs $(r,\theta)$ with $r\in I_\theta$ is measurable, since the supremum in its definition may be taken over a countable dense subset of $[0,\varepsilon]$. Hence $a_\theta$ is measurable. By Fubini's theorem,
 \[
-   (j_0/r_0)^2\int_0^{r_0} z^2 r\,dr\le
-                        \int_0^{r_0}(z_r)_-^2 r\,dr .
+ \int_{|\theta|>\gamma}a_\theta\,d\theta
+ =\int_0^{r_0}
+     \left(\sup_{0\le s\le\varepsilon}w(\log r+s)-2\gamma\right)_+ r\,dr
+ \longrightarrow \int_0^{r_0}(w(\log r)-2\gamma)_+ r\,dr=A_o .
 \]
-Integrating in $\theta$ and passing to the limit yields $M_{2o}\le r_0^2 E_o/j_0^2$. By $F_2(2\gamma)\le j_0^2\tan\gamma$ from Section~2 and (4.11), we have $r_0^2/j_0^2\le A_*/F_2(2\gamma)$. Consequently,
+Here we used dominated convergence, since $w$ is bounded and continuous.
+
+\Needspace{3\baselineskip}
+\paragraph{An axial test on each ray}
+On a nonempty interval set
 \[
- M_{2c}+M_{2o}\le\frac{A_*}{F_2(2\gamma)}(E_c+E_o)
-             \le\frac{A_M}{F_2(2\gamma)}\int_M|\nabla V|^2\,dA . \tag{4.14}
+        r(x)=\sqrt{\alpha^2+2a_\theta x^2},\qquad
+        f(x)=z(r(x)),\qquad 0\le x\le1 .
 \]
-This proves the comparison on the cone for both exponents. The rearrangement estimates the energy and the integrals while allowing the excess angular length to vary with the radius. No uniform rescaling of each distance circle is needed.
+Then $r\,dr=2a_\theta x\,dx$. The radial energy on this ray satisfies
+\[
+ E_\theta=\int_\alpha^\beta (z_r)_-^2 r\,dr
+    =\int_0^1(f')_-^2\,\frac{r(x)^2}{2a_\theta x}\,dx
+    \ge\int_0^1(f')_-^2 x\,dx .
+\]
+Since $f(1)=0$, the function $W(x)=\int_x^1(f'(y))_-\,dy$ satisfies $W\ge f\ge0$. It is Lipschitz and vanishes at $1$. Applying the weighted axial inequality (2.5) to $W$ gives
+\[
+ \left(2\int_0^1 xf^q\,dx\right)^p
+ \le\left(2\int_0^1 xW^q\,dx\right)^p
+ \le \frac{2\tan\gamma}{F}\int_0^1 x|W'|^2\,dx .
+\]
+By (4.11), $2a_\theta\tan\gamma\le r_0^2\tan\gamma\le A_*$. Consequently,
+\[
+ \left(\int_\alpha^\beta z^q r\,dr\right)^p
+ \le \frac{2\tan\gamma}{F}a_\theta^p E_\theta
+ \le \frac{A_*}{F}a_\theta^{p-1}E_\theta .
+\]
+Both the mass and $E_\theta$ are taken to be zero on empty intervals. The radial derivative vanishes almost everywhere off $I_\theta$, so $\int_{|\theta|>\gamma}E_\theta\,d\theta=E_o^\varepsilon$ by $t=\log r$.
+
+For $p>1$ take $p$th roots and apply H\"older's inequality in $\theta$ with exponents $p/(p-1)$ and $p$. This gives
+\[
+ (M_o^\varepsilon)^p
+ \le \frac{A_*}{F}
+        \left(\int_{|\theta|>\gamma}a_\theta\,d\theta\right)^{p-1}
+        E_o^\varepsilon .
+\]
+For $p=1$, equivalently $q=2$, direct integration over the nonempty intervals gives $M_o^\varepsilon\le A_* E_o^\varepsilon/F$. Passing to the limit, we obtain
+\[
+ \begin{cases}
+ M_o^p\le (A_*/F) A_o^{p-1}E_o, & p>1,\\
+ M_o\le (A_*/F) E_o, & p=1 .
+ \end{cases}                                                   \tag{4.13}
+\]
+For $p>1$, combine (4.12) and (4.13) by the same H\"older inequality applied to the two terms with areas $A_*$ and $A_o$. For $p=1$, simply add the estimates. Since $A_*+A_o=A_M$ and $A_*\le A_M$, we conclude that
+\[
+ (M_c+M_o)^p
+   \le \frac{A_* A_M^{p-1}}{F}(E_c+E_o)
+   \le \frac{A_M^p}{F}\int_M|\nabla V|^2\,dA .                 \tag{4.14}
+\]
+This proves (4.4) for the entire range $1\le q\le2$.
 
 \Needspace{5\baselineskip}
 \subsection{Equality for a convex half-cell with a right angle}
 
 We need only the following special case. Suppose that $D$ is a straight segment, $S$ has no interior reflex vertex, and one junction angle is a right angle. If equality holds in (4.1), then $Q$ is a right triangle whose two Neumann sides meet at angle $\gamma$.
 
-Take the positive mixed extremal as $u$ in (4.2). Equality must hold upon integrating (4.4). Since $\int A_w\,d\mu<\infty$, equality holds in (4.4) for $\mu$-almost every $w$. Write $F=F_q(2\gamma)$ and $M_w=\int_H J_w V\,dA$. For $q=1$ apply the comparison to $V+t\varphi$ with $\varphi\in C_c^\infty(H)$ real-valued. Replacing the integral of the absolute value on the left by the signed integral and squaring gives
+Take the positive mixed extremal $u$ in (4.2), normalized by $\int_Q u^q\,dA=1$. Equality must hold upon integrating (4.4). Since $\int A_w\,d\mu(w)<\infty$, equality holds in (4.4) for $\mu$-almost every $w$. Fix any such $w$. For a real-valued $\varphi\in C_c^\infty(H)$ put
 \[
-              F\left(\int_H J_w(V+t\varphi)\,dA\right)^2
-                     \le A_w^2 E(V+t\varphi).
+ L_w(t)=\int_H J_w (V+t\varphi)|V+t\varphi|^{q-1}\,dA,\qquad
+ M_w=L_w(0)=\int_H J_w V^q\,dA>0 .
 \]
-Equality still holds at $t=0$. For $q=2$, use (4.4) directly. Differentiation at $t=0$ gives
+At $q=1$ the signed power is the identity. Applying (4.4) to $V+t\varphi$ and using the triangle inequality gives
 \[
-             -\Delta V=\begin{cases}
-                (F M_w/A_w^2) J_w,& q=1,\\
-                (F/A_w)J_w V,& q=2 .
-             \end{cases}
+              F|L_w(t)|^p\le A_w^p E(V+t\varphi),
 \]
-Both right-hand sides are locally integrable. For the second one this follows from (4.4) and the Cauchy--Schwarz inequality. The left-hand side is the same nonzero distribution for all such $w$. Since $V>0$ almost everywhere, all the corresponding densities $J_w$ must be proportional. Yet $J_w$ is essentially unbounded near $w$, whereas the density associated with any other point is bounded there. Hence $\mu$ is concentrated at a single atom. The left-hand side of (4.3) is essentially unbounded in every neighborhood of each $\sqrt{s_i}$. It follows that $S$ has exactly one vertex with a positive turn. Since $S$ has no interior reflex vertex, it consists of two straight sides, which proves the assertion. \hfill$\square$
+with equality at $t=0$. We have
+\[
+              L_w'(0)=q\int_H J_w V^{q-1}\varphi\,dA .
+\]
+Indeed, for $|t|\le1$ the difference quotients of the signed power are bounded in absolute value by $q(|V|+|\varphi|)^{q-1}|\varphi|$, with the factor of exponent zero taken as one. This bound is integrable against $J_w\,dA$ by $A_w<\infty$, $M_w<\infty$ and H\"older's inequality. Differentiating the two sides at the point of equality and using $pq=2$ yields
+\[
+       -\Delta V=\frac{F M_w^{p-1}}{A_w^p} J_w V^{q-1}
+                  \qquad\text{in distributions on }H .
+\]
+The left-hand side is the same nonzero distribution for all such $w$. Since $V>0$ almost everywhere, all the corresponding densities $J_w$ must be proportional. Yet $J_w$ is essentially unbounded near $w$, whereas the density associated with any other point is bounded there. Hence $\mu$ is concentrated at a single atom. The left-hand side of (4.3) is essentially unbounded in every neighborhood of each $\sqrt{s_i}$. It follows that $S$ has exactly one vertex with a positive turn. Since $S$ has no interior reflex vertex, it consists of two straight sides, which proves the assertion. \hfill$\square$
 
 \Needspace{7\baselineskip}
 \section{Local comparison for a general base chain}
@@ -1169,21 +1183,43 @@ If equality holds in (L), all the inequalities for these two cells are equalitie
 \Needspace{5\baselineskip}
 \subsection{Equality for a convex cell}
 
-Suppose $Q$ is convex. Then $D$ is a straight segment and $d=0$. If $B_q(Q)=s(\Theta-b)$, then $\Theta>b$. Write $\epsilon_i=\pi/2-\sigma_i$, so that $\Theta=\epsilon_A+\epsilon_B$. Section~5.1 has already excluded $\epsilon_i<b/2$ at either endpoint.
-
-Suppose $\epsilon_A=b/2$. Then $\epsilon_B=\Theta-b/2>b/2$. A perpendicular cut through a point in the interior of the straight base near $A$ gives two cells with fixed openings $\epsilon_A,\epsilon_B$ and area fractions $p,1-p$, respectively, where $p\to0^+$. For $q=1$, the partition inequality from (V) and the half-cell lemma (4.1) give
+Suppose $Q$ is convex and equality holds in (L). Then $D$ is a straight
+segment and $d=0$. Put
 \[
- \frac{T_{DN}(Q)}{|Q|^2}
- \le\frac{2p^2}{F_1(b)}+\frac{2(1-p)^2}{F_1(2\epsilon_B)} .
+ K=s(\Theta-b)=B_q(Q)>0,\qquad \epsilon_i=\pi/2-\sigma_i
+ \quad (i=A,B).
 \]
-The right-hand side has strictly negative derivative at $p=0$, and by (P) its value there is at most $1/[s(\Theta-b)]$. This gives a strict inequality for all sufficiently small $p>0$. For $q=2$, the two cells satisfy
-\[
- |Q|\lambda_{DN}(Q_A)\ge \frac{F_2(b)}{2p},\qquad
- |Q|\lambda_{DN}(Q_B)\ge\frac{s(\Theta-b)}{1-p}.
-\]
-Both bounds strictly exceed $s(\Theta-b)$ for sufficiently small $p>0$, again a contradiction. The case of a critical angle at the other endpoint is identical.
+Thus $\Theta=\epsilon_A+\epsilon_B>b$. The estimates of Section~5.1
+are strict in (L) if either $\epsilon_i<b/2$. Hence both
+$\epsilon_i\ge b/2$.
 
-We conclude that $\epsilon_i>b/2$ at both endpoints. Choose the cut of Section~5.2 for which both $R_i\ge0$. The strictness assertion in (S) forces equality in (4.1) and (P) for each cell and gives $R_i=0$. Hence $2\gamma_A=2\gamma_B=a$ and $\Theta=a$. Both cells are convex, with right angles at $Y$. Since the open segment $WY$ lies in the interior of $Q$, both cells have strictly convex angles at $W$. By Section~4.7 they are right triangles. They share the leg $WY$ and each has angle $a/2$ at $W$, so they are congruent. Their union is the isosceles triangle with base $D$ and apex angle $a$.
+Suppose $\epsilon_A=b/2$. Then $\epsilon_B=\Theta-b/2>b/2$.
+Make a perpendicular cut through an interior point of the base sufficiently
+close to $A$, as in Section~5.1. Denote the resulting cells by $Q_A,Q_B$
+and their area fractions by $\delta,1-\delta$, respectively. The opening of the
+small right triangle $Q_A$ is $\epsilon_A$, and that of $Q_B$ is
+$\Theta-\epsilon_A=\epsilon_B$. These openings stay fixed as $\delta\to0^+$.
+By (4.1) and (P),
+\[
+ B_q(Q_A)\ge \frac{F_q(b)}{2}>0,\qquad
+ B_q(Q_B)\ge \frac{F_q(2\epsilon_B)}{2}
+       \ge s(\epsilon_B-b/2)=K .
+\]
+For sufficiently small $\delta>0$, the first bound exceeds $K\delta$ and the
+second exceeds $K(1-\delta)$. Thus (S) gives $B_q(Q)>K$, a contradiction.
+The same argument excludes $\epsilon_B=b/2$.
+
+We now have $\epsilon_i>b/2$ at both endpoints. Choose the cut $WY$
+of Section~5.2 for which $R_A,R_B\ge0$. By the strictness assertion
+in (S), equality holds in (4.1) and (P) for each cell, and both $R_i$
+vanish. The equality case of (P) gives $2\gamma_A=2\gamma_B=a$.
+Consequently $\Theta=\gamma_A+\gamma_B=a$. Both cells are convex,
+with right angles at $Y$. Since the open segment $WY$ lies in the
+interior of $Q$, both cells have strictly convex angles at $W$.
+By Section~4.7 the cells are right triangles, and $W$ is the vertex
+where their Neumann sides meet. They share the leg $WY$ and each has
+angle $a/2$ at $W$, so they are congruent. Their union is the isosceles
+triangle with base $D$ and apex angle $a$.
 
 \Needspace{7\baselineskip}
 \section{Partition by the number of convex vertices}
@@ -1396,9 +1432,9 @@ We use the local perturbation of \Wang{}, Lemma~18.1. Let $O$ be a
 reflex vertex of interior angle $\omega\in(\pi,2\pi)$ and put
 $\kappa=\pi/\omega<1$. Choose $R>0$ so small that $P$ agrees inside the
 disk of radius $R$ about $O$ with the sector $0<\theta<\omega$, and the
-endpoints of its outer arc lie on open edges. Let $u$ be the Dirichlet
-torsion function or the positive first Dirichlet eigenfunction normalized
-by $\int_P u^2=1$. For some $c>0$,
+endpoints of its outer arc lie on open edges. Let $u$ be the positive
+Dirichlet extremal normalized by $\int_Pu^q=1$ and set
+$\Lambda=\Lambda_q(P)$. For some $c>0$,
 \[
                u(r,\theta)\ge c r^\kappa\sin(\kappa\theta)
                                  \quad (0<r<R).
@@ -1430,36 +1466,32 @@ such that
              \qquad \mathcal E_{P_\ell}(\eta_\ell)=c_2 .
 \]
 
-For $q=1$, integration by parts gives
+Integration by parts on the support of $\eta_\ell$ gives
 \[
- \int_{P_\ell}\eta_\ell-\int_{P_\ell}\nabla u\cdot\nabla\eta_\ell
- =\int_{P_\ell\setminus P}\eta_\ell
-      -\int_{\partial P}\partial_\nu u\,\eta_\ell\,ds
- \ge c_1\ell^\kappa.
+ \int_{P_\ell}\nabla u\cdot\nabla\eta_\ell-
+                  \Lambda\int_P u^{q-1}\eta_\ell
+ =\int_{\partial P}\partial_\nu u\,\eta_\ell\,ds
+ \le -c_1\ell^\kappa .
 \]
-Take $0<\delta<2c_1/c_2$. Substituting $v=u+\delta\ell^\kappa\eta_\ell$
-into (V) yields
+For $v=u+t\eta_\ell$ with $t>0$, H\"older's inequality gives
 \[
-            T(P_\ell)\ge T(P)+(2\delta c_1-\delta^2c_2)\ell^{2\kappa}.
+ \|v\|_{L^q(P_\ell)}\ge\int_P u^{q-1}v
+              =1+t\int_Pu^{q-1}\eta_\ell .
 \]
-For $q=2$ put $\lambda=\lambda_1(P)$. Integration by parts gives
+At $q=1$ this uses only $v\ge0$ and the convention in (V). Squaring and
+subtracting from the energy, we find
 \[
- \int_{P_\ell}(\nabla u\cdot\nabla\eta_\ell-\lambda u\eta_\ell)
-       =\int_{\partial P}\partial_\nu u\,\eta_\ell\,ds
-       \le -c_1\ell^\kappa .
+ \mathcal E_{P_\ell}(v)-\Lambda\|v\|_{L^q(P_\ell)}^2
+       \le -2c_1 t\ell^\kappa+c_2t^2 .
 \]
-With the same choice of trial function,
-\[
- \mathcal E_{P_\ell}(v)-\lambda\int_{P_\ell}v^2
-      \le(-2\delta c_1+\delta^2c_2)\ell^{2\kappa}.
-\]
-Since $\int_{P_\ell}v^2\to1$, it follows that
-$\lambda_1(P_\ell)\le\lambda_1(P)-c_3\ell^{2\kappa}$ for some $c_3>0$.
-
-In each case $2\kappa<2$, so the gain dominates the change of area and
-$J_q(P_\ell)<J_q(P)$ for all sufficiently small $\ell$. If $P$ attained
-equality in the theorem, $P_\ell$ would violate (M). Thus equality
-excludes reflex vertices.
+Choose $t=\delta\ell^\kappa$ with $0<\delta<2c_1/c_2$.
+Since $\|\eta_\ell\|_{L^q(P_\ell)}=O(\ell^{2/q})$, the norm of $v$
+tends to one. Hence
+$\Lambda_q(P_\ell)\le\Lambda-c_3\ell^{2\kappa}$ for some $c_3>0$
+and all sufficiently small $\ell$. Since $2\kappa<2$, this gain dominates
+the change of area and $J_q(P_\ell)<J_q(P)$. If $P$ attained equality
+in the theorem, $P_\ell$ would violate (M). Thus equality excludes
+reflex vertices.
 
 \Needspace{5\baselineskip}
 \subsection{Recovering the regular polygon}
@@ -1470,12 +1502,15 @@ the pieces in Section~6 can be taken convex. Geodesics are straight
 segments and the initial triangle has no common tails. The first cuts
 use either a diagonal or the segments joining an interior point of the
 triangle to its vertices. If the entire triangle is assigned to one wing,
-the other two sides of the triangle give the cuts. Every subsequent cut
-of a cap is a straight chord.
+the other two sides of the triangle give the cuts. In the interior fan
+the only possible new reflex vertex is its center $O$, and Section~6.4
+gives $\alpha_i<\pi$ there. All other angles are bounded by the original
+angles. Subsequent cuts are straight chords, and changing the boundary
+condition on a segment does not affect convexity.
 
 Use normalized area as the measure in the partition. Equality in (S)
 forces equality in (L) and (G) on every cell, and the global positive
-solution restricts to the corresponding mixed solution there. By
+extremal restricts to a mixed extremal on each cell. By
 Section~5.3 each cell is an isosceles triangle of apex angle $a$. Hence
 \[
                   \frac{|Q|}{|P|}=\frac{a-b}{2\pi-Nb}=\frac1N .
