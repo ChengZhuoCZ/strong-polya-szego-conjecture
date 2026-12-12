@@ -1,0 +1,1498 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[left=29mm,right=29mm,top=26mm,bottom=27mm,headheight=14pt,headsep=6mm,footskip=13mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[sc,osf]{mathpazo}
+\usepackage{microtype,enumitem,needspace,titlesec,fancyhdr,xcolor}
+\usepackage[unicode,bookmarksnumbered]{hyperref}
+\usepackage{bookmark}
+\definecolor{ink}{HTML}{142C40}
+\definecolor{accent}{HTML}{165958}
+\hypersetup{colorlinks=true,linkcolor=ink,urlcolor=accent,
+  pdftitle={The strong Pólya--Szegő conjecture for polygons},
+  pdfsubject={Sharp inequalities for simple polygons with a bound on the number of strictly convex vertices}}
+\newcommand{\Wang}{\href{https://arxiv.org/pdf/2611.22305v2}{Wang}}
+\newcommand{\LiAuthor}{\href{https://arxiv.org/pdf/2611.27968v1}{Li}}
+\newcommand{\BH}{Bridson and Haefliger}
+\newtheorem*{mainthm}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\setcounter{secnumdepth}{2}
+\setcounter{tocdepth}{2}
+\titleformat{\section}{\color{ink}\large\bfseries}{\thesection.}{.56em}{}
+\titleformat{\subsection}{\color{ink}\normalsize\bfseries}{\thesubsection.}{.53em}{}
+\titleformat{\paragraph}[runin]{\bfseries}{}{0pt}{}[.]
+\titlespacing*{\section}{0pt}{2.5ex plus 1ex minus .3ex}{1.15ex}
+\titlespacing*{\subsection}{0pt}{2.1ex plus .8ex minus .3ex}{.9ex}
+\titlespacing*{\paragraph}{0pt}{1.25ex plus .5ex minus .2ex}{.55em}
+\setlist{topsep=4pt,itemsep=3pt,parsep=0pt,leftmargin=1.6em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{0pt plus .55pt}
+\setlength{\emergencystretch}{1.6em}
+\linespread{1.035}
+\raggedbottom
+\clubpenalty=8000
+\widowpenalty=8000
+\displaywidowpenalty=8000
+\allowdisplaybreaks[1]
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\sectionmark}[1]{\markboth{#1}{}}
+\fancyhead[L]{\small\color{ink}\textsc{The strong Pólya--Szegő conjecture}}
+\fancyhead[R]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\begin{document}
+\setlength{\abovedisplayskip}{7.2pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7.2pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{2.3pt plus 1pt}
+\setlength{\belowdisplayshortskip}{4pt plus 1pt}
+\thispagestyle{plain}
+\begin{center}
+  {\color{ink}\bfseries\fontsize{18}{23}\selectfont
+  The strong Pólya--Szegő conjecture for polygons\par}
+\end{center}
+\smallskip
+\pdfbookmark[1]{Abstract}{abstract}
+\begin{quotation}
+\small\noindent\textbf{Abstract.}
+For each integer $N\ge 3$, we consider simple polygons of fixed area with
+at most $N$ strictly convex vertices and arbitrarily many reflex vertices.
+We give a joint proof that the regular $N$-gon maximizes torsional rigidity
+and minimizes the first Dirichlet eigenvalue. Either extremal property
+determines the polygon up to congruence. We measure the opening of
+a mixed boundary cell by subtracting only the positive turns of its
+Neumann chain from $\pi$. A decomposition of the conformal area density
+concentrates these turns at a single cone point. Rearrangement on intrinsic
+distance circles controls the negative part of the radial derivative,
+which suffices because the comparison functions are radially
+nonincreasing. A partition by geodesics gives a lower bound for each opening in terms of the cell area. Summing the resulting local inequalities gives both global bounds.
+\end{quotation}
+
+\Needspace{7\baselineskip}
+\section{The theorem and its variational reduction}
+
+Let $P$ be the bounded open set enclosed by a simple polygonal curve in the
+plane. After merging consecutive collinear sides, let $n_+(P)$ count the
+vertices with interior angle strictly less than $\pi$. Write $|P|$ for
+the area of $P$ and $\lambda_1(P)$ for its first Dirichlet eigenvalue.
+We normalize torsional rigidity by
+\[
+ T(P)=\int_P u_P,\qquad -\Delta u_P=1\ \text{in }P,\qquad u_P\in H^1_0(P).
+\]
+The two scale-invariant quantities of interest are
+\[
+ J_1(P)=\frac{|P|^2}{T(P)},\qquad J_2(P)=|P|\lambda_1(P).
+\]
+
+\begin{mainthm}
+Let $N\ge3$ be an integer and let $R_N$ be a regular $N$-gon. If
+$m=n_+(P)\le N$, then
+\[
+              J_1(P)\ge J_1(R_N),\qquad J_2(P)\ge J_2(R_N).
+\]
+Equality in either inequality holds if and only if $P$ is similar to $R_N$.
+In particular, if $|P|=|R_N|$, then $T(P)\le T(R_N)$ and
+$\lambda_1(P)\ge\lambda_1(R_N)$, with equality in either case precisely
+for congruent polygons.
+\end{mainthm}
+
+\noindent\textit{Proof.}
+These are the cases $q=1$ and $q=2$ of the strong polygonal
+Pólya--Szegő problem (see \Wang{}, Question~20.1,
+\href{https://arxiv.org/abs/2611.22305v2}{arXiv:2611.22305v2}).
+We treat the two exponents together.
+
+\Needspace{5\baselineskip}
+\subsection{Mixed boundary conditions and the partition inequality}
+
+On a polygon $Q$, impose Dirichlet conditions on a boundary chain $D$ of
+positive length and Neumann conditions on the rest. Write $H^1_D(Q)$ for
+the subspace of $H^1(Q)$ with zero trace on $D$ and put
+$\mathcal E_Q(v)=\int_Q|\nabla v|^2$. For $q\in\{1,2\}$ define
+\[
+ B_q(Q)=|Q|^{2/q}\inf_{0\ne v\in H_D^1(Q)}
+              \frac{\mathcal E_Q(v)}{\bigl(\int_Q|v|^q\bigr)^{2/q}}.
+\]
+We sometimes write $B$ when $q$ is fixed. The mixed torsion function $u$
+is the unique solution in $H^1_D(Q)$ of
+$\int_Q\nabla u\cdot\nabla v=\int_Q v$ for all $v\in H^1_D(Q)$, by the
+Poincaré inequality and the Lax--Milgram theorem. Testing with $|v|$ and
+applying Cauchy--Schwarz gives the first variational formula below.
+Completing the square gives the second.
+\[
+ \begin{aligned}
+ T_{DN}(Q)&=\int_Q u=\mathcal E_Q(u)
+       =\max_{0\ne v\in H_D^1(Q)}
+                \frac{\bigl(\int_Q |v|\bigr)^2}{\mathcal E_Q(v)}\\
+ &=\max_{v\in H_D^1(Q)}\left(2\int_Q v-\mathcal E_Q(v)\right).
+ \end{aligned} \tag{V}
+\]
+The deficit in the last formula is $\mathcal E_Q(v-u)$, so its maximizer
+is unique. Thus $B_1=|Q|^2/T_{DN}$ and $B_2=|Q|\lambda_{DN}$, where
+$\lambda_{DN}$ is the first mixed eigenvalue. Compactness of the Sobolev
+embedding and the strong minimum principle give a strictly positive
+first eigenfunction and simplicity of the first eigenvalue. Both the torsion
+function and the positive first eigenfunction are strictly positive in
+the interior and, by even reflection, on open Neumann edges. The
+corresponding assertions hold for the pure Dirichlet problem.
+
+Suppose $Q$ is partitioned into finitely many polygons $Q_i$ whose
+Dirichlet chains lie in the Dirichlet boundary of $Q$. We may impose
+Neumann conditions on all other edges of the pieces. Set
+$p_i=|Q_i|/|Q|$. For $K>0$ we have
+\[
+    B_q(Q_i)\ge Kp_i\quad\text{for all }i
+        \quad\Longrightarrow\quad B_q(Q)\ge K. \tag{S}
+\]
+Indeed, restricting the torsion function to each piece and using (V) yields
+\[
+ T_{DN}(Q)\le\sum_i T_{DN}(Q_i)
+       \le\sum_i\frac{|Q_i|^2}{Kp_i}=\frac{|Q|^2}{K}.
+\]
+For $q=2$, restrict the positive first eigenfunction to each piece, use
+$\lambda_{DN}(Q_i)\ge K/|Q|$, and sum the energy inequalities. For either
+exponent a strict bound on any one piece makes the conclusion strict.
+At equality the global positive solution restricts to the mixed torsion
+function or a first mixed eigenfunction on each piece, respectively.
+
+\Needspace{5\baselineskip}
+\subsection{Isosceles triangles and their supporting lines}
+
+Let $I_\alpha$ be the isosceles triangle of height one and apex angle
+$\alpha\in(0,\pi)$, with a Dirichlet base and two Neumann sides.
+Define $F_q(\alpha)=B_q(I_\alpha)$. Fix $q$ and write $F=F_q$. Put
+\[
+       a=\frac{2\pi}{N},\qquad s=F'(a),\qquad b=a-\frac{F(a)}s .
+\]
+Cut $R_N$ along the segments joining its center to its vertices.
+Uniqueness of the positive solution, with fixed norm in the eigenvalue
+problem, makes it invariant under reflection across these segments.
+Its restriction to each triangle therefore solves the mixed problem.
+Consequently $J_q(R_N)=NF_q(a)$.
+
+We shall use $s>0$, $0<b<\min(a,\pi/2)$ and the supporting-line inequality
+\[
+       F(\alpha)\ge s(\alpha-b)\quad(0<\alpha<\pi), \tag{P}
+\]
+with equality only at $\alpha=a$. Section~1.4 proves these facts for $q=1$.
+For $q=2$ and $N\ge4$, the strict support follows from
+\LiAuthor{}, Proposition~4.1
+(\href{https://arxiv.org/abs/2611.27968v1}{arXiv:2611.27968v1}),
+since $a\le\pi/2$. For $q=2$ and $N=3$, use the strict convexity in
+\Wang{}, Theorem~A, together with $F_2(0+)=0$. Both results use the
+normalization above.
+
+To check the endpoint value and the intercept bound, stretch $I_{\pi/2}$
+by a factor $t=\tan(\alpha/2)$ perpendicular to the axis of symmetry.
+Then $F_2(\alpha)/t$ is the infimum of functions $A+t^{-2}B$ with
+$A,B\ge0$ and is nonincreasing in $t$. A trial function depending only
+on the axial coordinate gives $F_2(0+)=0$. Strict support at zero gives
+$aF_2'(a)>F_2(a)>0$. The monotonicity just proved gives
+$F_2'(a)\sin a\le F_2(a)$, whence
+\[
+        0<b\le a-\sin a\le 2\pi/3-\sqrt3/2<\pi/2 .
+\]
+
+\Needspace{5\baselineskip}
+\subsection{From the cell comparison to the global inequality}
+
+At a vertex $v$ with interior angle $\omega_v$, the signed turn along the
+positively oriented boundary is $\pi-\omega_v$. A cell $Q$ has two
+boundary chains $D,S$ of positive length. The Dirichlet chain $D$ has
+no strictly convex vertex in its relative interior. The Neumann chain
+$S$ may have turns of either sign in any order. Define the opening by
+\[
+ \Theta(Q)=\pi-\sum_{v\in S^\circ}(\pi-\omega_v)_+,
+             \qquad x_+=\max(x,0).
+\]
+The sum excludes the two junctions.
+
+Sections~2--5 prove that every such cell with $\Theta(Q)>0$ satisfies
+\[
+                    B_q(Q)\ge s\bigl(\Theta(Q)-b\bigr). \tag{L}
+\]
+Section~4 treats cells with at least one junction angle of $\pi/2$ or
+more. There we combine only the positive turns and estimate separately
+the extra angular width due to cone points of negative curvature.
+
+The total turn of a simple polygon is $2\pi$, so $m\ge3$. Since
+$b<a=2\pi/N$ and $m\le N$, we have $h=2\pi-mb>0$. Section~6 constructs a
+finite partition into cells whose Dirichlet chains lie on $\partial P$
+and whose openings satisfy
+\[
+                    \Theta(Q)\ge b+h\frac{|Q|}{|P|}. \tag{G}
+\]
+Combining (L) and (G) gives $B_q(Q)\ge sh|Q|/|P|$ on each cell. By (S),
+\[
+       J_q(P)\ge s(2\pi-mb)=J_q(R_N)+sb(N-m). \tag{M}
+\]
+In particular the inequality is strict if $m<N$. Both the supporting line
+and the partition may depend on $q$. Section~7 treats equality when $m=N$.
+
+\Needspace{5\baselineskip}
+\subsection{The supporting line for torsional rigidity}
+
+Here $F=F_1$. We use the flux argument of \Wang{}, Lemma~5.1.
+For concavity of $\alpha^2/F(\alpha)$, see also
+\href{https://arxiv.org/pdf/2609.23051v1}{Bogosel, Bucur and Fragalà,
+Theorem~8 (arXiv:2609.23051v1)}. In this subsection $D$ denotes a
+reference triangle, $m(\tau)$ is a minimum over fluxes, and $q$ in
+$(p,q)$ denotes a flux component.
+
+Set $\theta=\alpha/2$, $t=\tan\theta$ and $\tau=t^2$. The map
+$(x,y)\mapsto(x,ty)$ sends $D=\{0<y<x<1\}$ onto half of $I_{2\theta}$.
+A field $J=(p,q)\in L^2(D)^2$ is admissible if, for every $v\in H^1(D)$
+with zero trace on $x=1$,
+\[
+ \int_D J\cdot\nabla v=\int_D v.
+\]
+Put $X=\|p\|_2^2$, $Y=\|q\|_2^2$ and $m(\tau)=\min_J(X+\tau Y)$.
+The pullback $u$ of the torsion function gives the admissible flux
+$(u_x,\tau^{-1}u_y)$. In the inner product associated with $X+\tau Y$,
+this flux is orthogonal to the difference of any two admissible fluxes.
+It therefore attains the minimum, which equals $\int_D u$.
+Reflection symmetry and a change of variables give
+$T_{DN}(I_{2\theta})=2t\,m(\tau)$, so
+\[
+ F(2\theta)=\frac{t}{2m(\tau)},\qquad
+ \frac{g(2\theta)}4=f(\theta)m(\tau),\quad
+ g(\alpha)=\frac{\alpha^2}{F(\alpha)},\quad f(\theta)=\frac{2\theta^2}t .
+\]
+The coercive operator in the weak equation depends affinely on
+$\tau^{-1}$. A Neumann series for its inverse near each $\tau>0$ shows
+that $m$ is smooth.
+
+For the minimizing flux write $r=p+x/2$, $h=y-x/2$ and
+$\ell=\|r\|_2^2+\tau Y$. Testing with $v=(x^2-1)/2$ gives
+$\langle x,r\rangle=0$, hence $X=1/16+\|r\|_2^2$.
+Both $(-x/2,-y/2)$ and $(y-x,0)$ have divergence $-1$ and zero normal
+component on the two free sides. Apply orthogonality to the difference
+between each of these admissible fluxes and the minimizer. Then test
+the weak equation with $v=(x-1)y$ to obtain
+\[
+ \ell=-\tau\langle y/2,q\rangle=\langle h,r\rangle
+      =1/48+\langle 1-x,q\rangle .
+\]
+Since $\|h\|_2^2=\|y/2\|_2^2=1/48$ and $\|1-x\|_2^2=1/12$,
+Cauchy--Schwarz with $M=48\ell$ yields
+\[
+ M^2\le48\|r\|_2^2=M-48\tau Y,\qquad
+ M^2\le48\tau^2Y,\qquad (1-M)^2\le192Y .
+\]
+It follows that $Y>0$, $0<M<1$, and
+$\tau/(\tau+4)\le M\le\tau/(\tau+1)$. Thus
+\[
+ \frac XY\ge \tau\,\frac{3+M^2}{M(1-M)}
+ =\tau\left(\frac3M+\frac4{1-M}-1\right)
+ \ge \tau^2+6\tau+3=:B_0 .
+\]
+Freeze the minimizing flux at the current value of $\theta$. As a function
+of the angle, $fX+(f\tau)Y$ touches $g(2\theta)/4$ from above. Hence
+\[
+ g''(2\theta)\le f''X+(f\tau)''Y\le \frac X{B_0} [B_0 f''+(f\tau)''] ,
+\]
+where $f$ and $\tau$ are differentiated with respect to $\theta$ and
+$(f\tau)''=(2\theta^2\tan\theta)''>0$. Write $d=1-\theta/t$.
+Differentiation gives
+\[
+ \frac{tf''}{4}=-\tau+(1+\tau)d^2,\qquad
+ \frac{(f\tau)''}{4t}=1+2(1+\tau)(1-d)+\tau(1+\tau)(1-d)^2 .
+\]
+Combining the two identities gives
+\[
+ \frac t4[-B_0 f''-(f\tau)'']
+ =3\tau^2+(1+\tau)d\,[2\tau(1+\tau)-(2\tau^2+6\tau+3)d] .
+\]
+We have $d=\int_0^1 \tau u^2/(1+\tau u^2)\,du$. Concavity of the
+integrand as a function of $u^2$ gives $0<d\le\tau/(\tau+3)$.
+The bracket is therefore at least $\tau(2\tau+3)/(\tau+3)>0$.
+This proves $g''<0$ and consequently
+\[
+ F''(\alpha)=\frac{2(g-\alpha g')^2}{g^3}-\frac{\alpha^2g''}{g^2}>0 .
+\]
+Since $m\ge1/16$, we have $0<F(2\theta)\le8t$, and $F$ extends
+continuously to $F(0)=0$. Strict convexity gives (P) with its stated
+equality case and $s>F(a)/a>0$. Moreover $m(\tau)$ is nondecreasing,
+so $F'(a)/F(a)\le 1/\sin a$ by logarithmic differentiation of
+$\tan(a/2)$. Hence
+\[
+ 0<b\le a-\sin a\le 2\pi/3-\sqrt3/2<\pi/2 .
+\]
+Finally, $b<a$ since $F(a)>0$.
+
+\Needspace{7\baselineskip}
+\section{Comparison and radial monotonicity on a half-wedge}
+
+Fix $0<\gamma<\pi/2$, set $d=\cot\gamma$, and let $W=\{(x,y):0<y<x/d\}$. Consider the domain
+\[
+ Q=\{(x,y)\in W:x<f(y)\},\qquad
+ f(y)=\max_{1\le j\le k}(p_jy+c_j),
+\]
+where $0\le p_1<\cdots<p_k<d$ and $c_j>0$ for every $j$.
+Discard any term that contributes no segment of positive length to the outer graph. This graph forms the Dirichlet chain $D$. We impose Neumann conditions on the two rays.
+
+\Needspace{6\baselineskip}
+\begin{lemma}[Half-wedge comparison]
+For $q=1,2$ we have
+\[
+                  B_q(Q)\ge F_q(2\gamma)/2 .                    \tag{2.1}
+\]
+Equality holds if and only if $k=1$ and $p_1=0$. In polar coordinates about the origin, the torsion function and the positive first mixed eigenfunction both satisfy
+\[
+                             u_r\le0 .                         \tag{2.2}
+\]
+\end{lemma}
+
+The idea of rotating the last edge comes from \Wang{}, Proposition~17.1. To obtain (2.2) as well, we first control two directional derivatives on a circular sector with a smooth potential. The argument does not require $\pi/\gamma$ to be an integer.
+
+\Needspace{5\baselineskip}
+\subsection{Attainment with a fixed bound on the number of segments}
+
+Fix an integer $K\ge1$ and require $k\le K$. The domain is the union of at most $K$ triangles with a common vertex at the origin. The other two vertices of each triangle lie on the two rays at respective distances
+\[
+        a_j=c_j,\qquad b_j=c_j/(\cos\gamma-p_j\sin\gamma)
+\]
+from the origin. These intercepts satisfy $b_j\ge a_j/\cos\gamma$. Conversely, every pair of positive finite intercepts satisfying this inequality is admissible. By scale invariance, normalize the area to one and choose a sequence for which $B_q(Q_n)$ tends to the infimum $m$ over this class. Repeating a term if necessary, use exactly $K$ terms for each $n$. Each pair satisfies $a_j b_j\le 2/\sin\gamma$. Pass to a subsequence along which all the intercepts converge in $[0,\infty]$. Retain the terms for which both limits are finite and nonzero. For each remaining term, at least one intercept tends to zero. The corresponding triangle therefore lies in a strip of vanishing width parallel to the line through the other ray.
+
+Normalize a nonnegative extremizer $z_n$ on $Q_n$ by $\|z_n\|_q=1$ and extend it by zero across the graph to $W$. Then $\int_W|\nabla z_n|^2\to m$. The functions $z_n$ are uniformly bounded in $H^1(W)$. For $q=1$, the fixed wedge is a Lipschitz graph domain and admits a bounded extension operator from $H^1(W)$ to $H^1(\mathbb R^2)$. Thus
+\[
+ \|z_n\|_2\le\|z_n\|_1^{1/3}\|z_n\|_4^{2/3}
+          \le C(\|z_n\|_2+\|\nabla z_n\|_2)^{2/3}.
+\]
+For $q=2$ the bound follows directly from the normalization. Apply the one-dimensional embedding $H^1(\mathbb R)\hookrightarrow L^\infty(\mathbb R)$ to the extensions along lines normal to a strip, then integrate in the direction parallel to the strip. The integral of the square over each strip is bounded by a constant times its width. Hence the integral of $z_n^2$ over the union of the degenerating triangles tends to zero. This union has area at most one, so the integral of $z_n$ over it also tends to zero.
+
+The retained triangles all lie in a fixed disk. Pass to a subsequence such that $z_n$ converges weakly to $z$ in $H^1(W)$ and strongly in $L^2$ on the intersection of this disk with $W$. Only the degenerating triangles can contribute mass outside the disk, so the preceding estimates give $\|z\|_q=1$. Let $Q_*$ be the union of the limiting triangles of the retained terms. Almost everywhere convergence of the indicator functions and Fatou's lemma give $|Q_*|\le1$, and $z=0$ almost everywhere on $W\setminus Q_*$. Thus $Q_*$ is nonempty and $z$ has zero trace on its outer graph. The constraints on the retained intercepts pass to the limit. By weak lower semicontinuity,
+\[
+ m\le B_q(Q_*)\le |Q_*|^{2/q}\int_W|\nabla z|^2
+                   \le\int_W|\nabla z|^2\le m .
+\]
+This proves attainment.
+
+\Needspace{5\baselineskip}
+\subsection{Corner estimates}
+
+In what follows, $u$ denotes either the torsion function or the $L^2$-normalized positive first mixed eigenfunction. The respective equations are $-\Delta u=1$ and $-\Delta u=\lambda u$, where $\lambda=\lambda_{DN}(Q)$. To justify the boundary variation below, use local polar coordinates $(r,\theta)$ at each corner of interior angle $\omega$, with $0<\theta<\omega$. If a Dirichlet edge is present, take one such edge as $\theta=0$. At a Dirichlet--Dirichlet (DD) corner the angular frequencies are $n\pi/\omega$, $n\ge1$. At a Dirichlet--Neumann (DN) corner they are $(2n+1)\pi/(2\omega)$, $n\ge0$. In both cases the angular modes are the corresponding sines. Write $s$ for the lowest angular frequency. At a DD corner, $\pi<\omega<3\pi/2$ because the total change in the tangent direction along the graph is less than $\pi/2$. The two DN angles are $\pi/2+\arctan p_1$ and $\pi/2-\gamma-\arctan p_k$, both in $(0,\pi)$. Thus $s>1/2$ at every such corner. We need the estimates
+\[
+           u\longrightarrow0,\qquad
+           |\nabla u|=O\big(r^{s-1}+r(1+|\log r|)\big).         \tag{2.3}
+\]
+
+For the torsion function, set $\eta=0$ if $2$ is absent from the angular frequencies. Otherwise set
+\[
+ \eta=\frac{\int_0^\omega\sin(2\theta)\,d\theta}
+            {\int_0^\omega\sin^2(2\theta)\,d\theta}.
+\]
+In the ranges above, resonance can occur only at a DN corner with $\omega=\pi/4$ or $3\pi/4$, in which case $\eta=1/\omega$. Choose a smooth solution $H$ of
+\[
+  -H''-4H=1-\eta\sin(2\theta),\qquad H(0)=0 ,
+\]
+with $H(\omega)=0$ in the DD case and $H'(\omega)=0$ in the DN case. At resonance the right-hand side is orthogonal to the kernel, so a solution exists. For a fixed small radius $R$, the function
+\[
+ P(r,\theta)=r^2H(\theta)-\frac{\eta}{4}r^2\log(r/R)\sin(2\theta)
+\]
+satisfies the same homogeneous boundary conditions and $-\Delta P=1$. Indeed,
+\[
+ \Delta\bigl(r^2\log(r/R)\sin(2\theta)\bigr)=4\sin(2\theta).
+\]
+The difference $u-P$ is harmonic. Separation of variables gives
+\[
+               u-P=\sum_{\mu}a_\mu(r/R)^\mu\sin(\mu\theta),
+\]
+where $\mu$ runs over the angular frequencies above. Choose $R$ so that $u-P$ has a square-integrable trace on the circular arc. The $a_\mu$ are the Fourier coefficients of this trace, and finite energy excludes the $r^{-\mu}$ branch. Since the coefficients are square summable and the frequencies are equally spaced, geometric series estimates bound the series and its gradient by $O(r^s)$ and $O(r^{s-1})$, respectively, for $r<R/2$.
+
+For the first mixed eigenfunction, the radial factor of each mode is
+\[
+              J_\mu(\sqrt\lambda r)/J_\mu(\sqrt\lambda R),
+\]
+where $J_\mu$ denotes the Bessel function of the first kind. Again finite energy excludes the singular branch. Take $\sqrt\lambda R$ sufficiently small. In the expansion
+\[
+ J_\mu(x)=\frac{(x/2)^\mu}{\Gamma(\mu+1)}
+    \sum_{j=0}^\infty\frac{(-x^2/4)^j}{j!(\mu+1)\cdots(\mu+j)},
+\]
+the sum is bounded above and below by positive constants uniformly for $\mu\ge0$ and $0\le x\le\sqrt\lambda R$, and its derivative is $O(x)$. Thus the radial factor and its first derivative are bounded in absolute value by $C(r/R)^\mu$ and $C(1+\mu)(r/R)^\mu/r$, respectively. Termwise estimates yield (2.3).
+
+At the Neumann--Neumann (NN) vertex we use cosine modes with frequencies $n\pi/\gamma$, $n\ge0$. For the torsion function we first subtract the particular solution $-r^2/4$. The zero mode of the harmonic remainder is constant. For the first mixed eigenfunction the zero mode is a constant multiple of $J_0(\sqrt\lambda r)$. Finite energy excludes the logarithmic branch. Since the first positive angular frequency is $\pi/\gamma>2$, both solutions are bounded at the vertex, with $\nabla u=O(r)$ and bounded second derivatives. The last bound follows by differentiating the series once more. For the positive modes the second derivative estimates introduce at most a factor $C(1+\mu)^2/r^2$ relative to the bounds on the radial factors. These NN estimates use only the equation near the vertex and the boundary conditions on the two rays.
+
+\Needspace{5\baselineskip}
+\subsection{Approximation by smooth potentials and directional derivatives}
+
+Take as an orthonormal frame the outward normal to the last edge and the tangent pointing towards its upper endpoint,
+\[
+ E_1=\frac{(1,-p_k)}{\sqrt{1+p_k^2}},\qquad
+ E_2=\frac{(p_k,1)}{\sqrt{1+p_k^2}} .
+\]
+The outward normal $(1,-p_j)/\sqrt{1+p_j^2}$ to each segment of the graph and every radial unit vector in the wedge have nonnegative coordinates in this frame. The first assertion follows from $p_j\le p_k$, the second from $0\le p_k<\cot\gamma$. We shall prove that
+\[
+                    -\partial_{E_i}u\ge0\quad(i=1,2).         \tag{2.4}
+\]
+
+Choose a circular sector $G=W\cap\{|x+iy|<R\}$ large enough that $\overline Q$ lies strictly inside the circle of radius $R$. Keep the Neumann conditions on the two rays and impose the Dirichlet condition on the outer arc. Set $\chi(t)=e^{-1/t}$ for $t>0$ and $\chi(t)=0$ for $t\le0$, and define
+\[
+                   V(x,y)=\prod_j\chi(x-p_jy-c_j).
+\]
+Then $V$ is smooth and nonnegative on $G$, positive precisely on $G\setminus\overline Q$, and both coordinates of $\nabla V$ in our frame are nonnegative. For $M>0$, let $u_M$ be either the solution of $(-\Delta+MV)u_M=1$ on $G$ or the $L^2$-normalized positive first eigenfunction of $-\Delta+MV$ on $G$. Set $\Lambda_M=0$ in the first case and let $\Lambda_M$ be the first eigenvalue in the second. Both solutions are strictly positive in the interior and on the open Neumann edges.
+
+For fixed $M$ we have $u_M\in H^2(G)$ and the gradient is bounded. Near the vertex $V=0$, so the NN expansion of Section~2.2 applies. At each endpoint of the arc, reflect the solution and the potential evenly across the corresponding ray. This gives a Dirichlet problem on a smooth circular arc. The reflected potential is bounded. Local $H^2$ regularity, followed by the two-dimensional Sobolev embedding and boundary $W^{2,p}$ regularity for $p>2$, gives a bounded gradient. Standard local regularity applies on the remaining open edges and in the interior.
+
+Let $v=-\nabla u_M$, write $v_i=v\cdot E_i$, and set
+\[
+               b=\sum_{i=1}^2\min(v_i,0)E_i\in H^1(G)^2 .
+\]
+On the outer arc $v$ is a nonnegative multiple of the outward normal, so $b=0$. On either ray $v$ is parallel to the ray. Since the unit vector pointing along the ray away from the origin has nonnegative coordinates, $b$ there is either zero or $v$. Write $\nu$ for the outward normal and $\tau$ for the unit tangent. Tangential differentiation of the Neumann condition along the ray gives $\partial_\nu v\cdot\tau=0$. Differentiating the equation in the interior yields
+\[
+           (-\Delta+MV-\Lambda_M)v=M u_M\nabla V .
+\]
+Test this vector equation with $b$. To justify the integration by parts, first multiply $b$ by logarithmic cutoffs at the three corners. Each cutoff vanishes within distance $\varepsilon^2$ of the corner and equals one beyond distance $\varepsilon$, with the $L^2$ norm of its gradient tending to zero. Since $b$ is bounded, the resulting test fields converge to $b$ in $H^1$. The boundary integrals vanish by the trace conditions just established. The componentwise truncation gives $\nabla v:\nabla b=|\nabla b|^2$ and $v\cdot b=|b|^2$. Hence
+\[
+  \int_G \big(|\nabla b|^2+(MV-\Lambda_M)|b|^2\big)
+                 =M\int_G u_M\nabla V\cdot b\le0 .
+\]
+When $\Lambda_M=0$, the zero trace on the outer arc gives $b=0$. In the eigenfunction case each component contributes a nonnegative integral on the left by the Rayleigh principle. Thus both integrals vanish. Simplicity of the first eigenvalue implies that $b$ is a constant vector times $u_M$. The field $b$ is tangent to both nonparallel rays and $u_M$ is strictly positive on both open rays, so again $b=0$.
+
+Let $M\to\infty$. In the torsion problem, test the equation with $u_M$ and use the Poincar\'e inequality on $G$ for functions with zero trace on the arc. In the eigenvalue problem, compare with the first mixed eigenfunction of $Q$ extended by zero across the graph. In both cases we obtain
+\[
+               \|u_M\|_{H^1(G)}^2+M\int_G V u_M^2\le C .
+\]
+Pass to a subsequence converging weakly in $H^1$ and strongly in $L^2$. The limit vanishes where $V>0$, and its restriction to $Q$ has zero trace on $D$. In the torsion case, testing the equation with the zero extension of any admissible test function on $Q$ identifies the limit with $u$. In the eigenvalue case, strong $L^2$ convergence, weak lower semicontinuity of the energy and $\Lambda_M\le\lambda_{DN}(Q)$ show that the limit is the normalized positive first mixed eigenfunction. The signs of the derivatives pass to the weak limit, proving (2.4). Since the radial unit vectors have nonnegative coordinates, (2.2) follows immediately.
+
+\Needspace{5\baselineskip}
+\subsection{Rotation of the last edge and first variation}
+
+Suppose $p_k>0$ and write $w=-\partial_{E_2}u\ge0$. On the lower ray $u$ is positive along the open segment and tends to zero at its outer endpoint by (2.3), so it is nonconstant. Since $E_2$ has nonzero scalar product with the direction of the lower ray, the Neumann condition implies that $w$ does not vanish identically. We have $-\Delta w=0$ in the torsion case and $-\Delta w=\lambda w\ge0$ in the eigenfunction case. Thus $w$ is strictly positive in the interior and vanishes on the last edge. Write $g=\partial_{\mathrm{in}}u$ for the inward normal derivative. By the Hopf lemma, on the open last edge we have
+\[
+             g>0,\qquad -\partial_{E_2}g=\partial_{\mathrm{in}}w>0 .
+\]
+
+Rotate the line containing the last edge through a small angle about the midpoint of that edge, keeping the other supporting lines and the two rays fixed. The last slope lies strictly between the preceding slope (taken to be zero if there is just one segment) and $d$. All active segments have positive length and all intercepts are positive. Hence small rotations in either direction are admissible. Let $L$ be the length of the last edge and $\ell$ the arclength parameter along $E_2$. Choose the direction of rotation so that at unit angular speed the outward normal velocity is $\ell-L/2$. The normal velocity vanishes on all other edges, so the first variation of area is zero.
+
+Denote the deformed domain by $Q_t$. Along a segment $x=py+c$ of the graph, the polar angle about the origin has derivative $c/((py+c)^2+y^2)>0$ with respect to $y$. Thus joining the origin to consecutive vertices of the graph gives a nondegenerate triangulation. Let $\Phi_t:Q\to Q_t$ be the corresponding piecewise affine map and write $X=\dot\Phi_0$. The vertices depend smoothly on $t$. After pullback to the fixed space $H_D^1(Q)$, the energy form, the mass form and the integration functional are differentiable in operator norm with respect to $t$. The energy form is uniformly coercive for small $t$. Differentiability of the torsion function follows by differentiating the inverse operator. For the first mixed eigenfunction we apply the implicit function theorem to the pulled-back equation together with the constraint that the squared norm equals one. Indeed, the first eigenvalue is simple, and the spectral gap makes the energy form minus $\lambda$ times the mass form coercive on the $L^2$-orthogonal complement of the first eigenfunction. Uniform comparison of the Rayleigh quotients gives continuity of the first eigenvalue, so this branch is the first eigenpair.
+
+For the torsion function differentiate the second maximum in (V), and for the first mixed eigenfunction differentiate the Rayleigh quotient. In each case the weak equation cancels the terms involving the first variation of the solution. Define $\mathcal H$ and $P$ by
+\[
+ \begin{array}{c|cc}
+    &\mathcal H(t)&P(u)\\ \hline
+ q=1&T_{DN}(Q_t)&2u\\
+ q=2&-\lambda_{DN}(Q_t)&\lambda u^2
+ \end{array}
+\]
+where the rightmost column uses the solution and eigenvalue at $t=0$. In both cases we obtain
+\[
+ \mathcal H'(0)=\int_Q\big((P(u)-|\nabla u|^2)\operatorname{div}X+
+                          2\nabla u\cdot(DX)\nabla u\big).
+\]
+Since $P'(u)=-2\Delta u$, the integrand is the divergence of the vector field
+\[
+             (P(u)-|\nabla u|^2)X+2(X\cdot\nabla u)\nabla u .
+\]
+Remove small disks about the corners and integrate by parts on each triangle. The contributions along internal edges cancel by continuity of $X$. The normal flux on each Dirichlet edge is $g^2 X\cdot\nu$. On the Neumann edges it vanishes because $X\cdot\nu=\partial_\nu u=0$. By (2.3) the flux integral over a small circular arc at any corner incident to a Dirichlet edge is $O(r+r^{2s-1})=o(1)$, and $g^2$ is integrable along each such edge. At the vertex of the wedge the flux integral is $O(r)$. We conclude that
+\[
+          \mathcal H'(0)=\int_0^L(\ell-L/2)g(\ell)^2\,d\ell<0 .
+\]
+The strict inequality follows by pairing $\ell$ with $L-\ell$ and using the strict decrease of $g$. Since the derivative of the area is zero, the derivative of $B_q(Q_t)$ at zero is nonzero for both values of $q$. This rules out any minimizer with positive last slope.
+
+The minimizer from Section~2.1 must therefore have $k=1$ and $p_1=0$. Even reflection across the lower ray gives a triangle similar to $I_{2\gamma}$. By symmetry, reflection doubles the torsional rigidity and the area and leaves the first mixed eigenvalue unchanged. Thus the minimum is exactly $F_q(2\gamma)/2$. The bound $K$ on the number of segments was arbitrary, proving (2.1) and its equality statement.
+
+\Needspace{5\baselineskip}
+\subsection{Outer approximation and upper bounds for the triangle}
+
+Suppose $f$ is nondecreasing and convex on $[0,Y]$, with $f(0)>0$, $f(Y)=dY$, and all secant slopes in $[0,p_*]$ for some $p_*<d$. Then (2.1) still holds for $Q=\{0<y<Y,\ dy<x<f(y)\}$. Indeed, piecewise linear interpolation on meshes of vanishing size gives $f_n\ge f$. The resulting polygons $G_n$ satisfy the hypotheses of this section. Every chord has positive intercept because $f(y)\ge dy$ and the slope of the chord is strictly less than $d$. We have $|G_n|\to|Q|$. Extend admissible test functions by zero across the graph to $G_n$ and pass to the limit. In Section~4 we shall use both (2.1) and (2.2) on each $G_n$.
+
+Finally, let $j_0$ be the first positive zero of the Bessel function $J_0$ of the first kind and order zero. Write $I_{2\gamma}$ as $0<x<1$, $|y|<x\tan\gamma$, so that its area is $\tan\gamma$. A test function $z$ depending only on $x$ satisfies
+\[
+ \int_{I_{2\gamma}} |z|^q=2\tan\gamma\int_0^1 x|z|^q\,dx,\qquad
+ \mathcal E_{I_{2\gamma}}(z)=2\tan\gamma\int_0^1 x|z'|^2\,dx .
+\]
+For $z=1-x^2$, the integral of $z$ is $\tan\gamma/2$ and its energy is $2\tan\gamma$. For $z=J_0(j_0 x)$, the identities $-(xz')'=j_0^2 xz$, $z(1)=0$ and $z'(0)=0$ give a Rayleigh quotient of $j_0^2$. Hence
+\[
+            F_1(2\gamma)\le 8\tan\gamma,\qquad
+            F_2(2\gamma)\le j_0^2\tan\gamma .                 \tag{2.5}
+\]
+
+\Needspace{7\baselineskip}
+\section{A positive measure representation for hyperbolic kernels}
+
+In this section $\zeta$ denotes a complex coordinate and $T$ a hyperbolic integral operator.
+The idea of using a product decomposition was inspired by \LiAuthor{}, Section~2.2.
+We shall use the factorization in Section~3.4 for both exponents in Section~4.
+
+\Needspace{6\baselineskip}
+\begin{lemma}[Decomposition by reflection across the imaginary axis]
+Equip the right half-plane $\mathbb H=\{\zeta:\Re\zeta>0\}$ with the hyperbolic metric $|d\zeta|/\Re\zeta$ of curvature $-1$.
+Write $d$ for the distance and $dv$ for the volume element.
+For $1/2<C<1$, let $K(r)=(\sinh r)^{-2C}$.
+Given finitely many points $w_j\in\mathbb H$ and weights $\theta_j>0$ with $\sum_j\theta_j=1$, there exists a finite positive Borel measure $\rho$ such that
+\[
+ \prod_j K(d(\zeta,w_j))^{\theta_j}
+   =\int_{\mathbb H}K(d(\zeta,w))\,d\rho(w)
+ \qquad\text{for $dv$-almost every $\zeta$}.
+\]
+\end{lemma}
+
+\Needspace{5\baselineskip}
+\subsection{The spherical transform}
+
+We use the radial convolution formula for the spherical Fourier transform on the hyperbolic plane.
+More precisely, for an integrable radial kernel $k$, the operator
+$u\mapsto\int_{\mathbb H} k(d(\cdot,w))u(w)\,dv(w)$
+on $L^2$ is a spectral multiplier of $A=-\Delta_{\mathbb H}$, with value at $s=1/4+\lambda^2$ given by
+\[
+ \widehat k(\lambda)=2\pi\int_0^\infty k(r)P_{-1/2+i\lambda}(\cosh r)\sinh r\,dr .
+\]
+To derive this formula, let $M_r u$ denote the mean of $u$ over a circle of radius $r$.
+Then
+\[
+ (\partial_r^2+\coth r\,\partial_r)M_r u=-M_r Au=-A M_r u,
+ \qquad M_0u=u,\qquad \left.\partial_r M_r u\right|_{r=0}=0 .
+\]
+First take $u$ smooth and compactly supported.
+The first equality follows from the polar coordinate formula for the Laplacian.
+For the second, the Laplacians in the two variables of a smooth radial kernel agree, and we can approximate the spherical measure by such kernels.
+Jensen's inequality and invariance of volume show that $M_r$ is a contraction on $L^2$.
+Apply the spectral projection of $A$ for a bounded interval to the equation.
+The restriction of $A$ to the range of this projection is bounded.
+Thus the integral equation obtained by integrating
+$(\sinh r\,M_r')'=-\sinh r\, A M_r$
+determines the solution of the projected initial value problem uniquely.
+In the spectral variable the solution is the Legendre function above.
+Expanding the interval and using density gives the formula.
+The inclusion of the spectrum in $[1/4,\infty)$ follows from the one-dimensional Hardy inequality in the half-plane.
+
+The kernel $K$ is integrable both at the origin and at infinity.
+Set $a=1/4-i\lambda/2$ and $b=\bar a$.
+The Legendre equation and the normalization at $r=0$ give
+\[
+ P_{-1/2+i\lambda}(\cosh r)={}_2F_1(a,b;1;-\sinh^2r).
+\]
+With $v=\tanh^2r$, Pfaff's transformation writes the right-hand side as
+$(1-v)^a{}_2F_1(a,a+1/2;1;v)$.
+Hence
+\[
+ \widehat K(\lambda)=\pi\int_0^1 v^{-C}(1-v)^{C-3/2+a}
+ {}_2F_1(a,a+1/2;1;v)\,dv .
+\]
+The absolute values of the series coefficients are $O((n+1)^{-1})$.
+Integrating $v^n$ against the absolute value of the weight gives an additional factor $O((n+1)^{-C+1/4})$, which justifies termwise integration.
+The beta parameters $1-C$ and $C-1/2+a$ sum to $a+1/2$.
+Cancellation of this parameter leaves the series $\,{}_2F_1(a,1-C;1;1)$.
+Gauss's summation formula yields
+\[
+ \widehat K(\lambda)=\frac{\pi\Gamma(1-C)}{\Gamma(C)}
+ \left|\frac{\Gamma(C-1/4+i\lambda/2)}{\Gamma(3/4+i\lambda/2)}\right|^2.
+\]
+Denote the associated integral operator by $T$.
+Its inverse has spectral multiplier $f(s)=1/\widehat K(\lambda)$.
+
+\Needspace{5\baselineskip}
+\subsection{A positive decomposition of the reciprocal multiplier}
+
+Euler's infinite product for the gamma function gives
+\[
+ \begin{gathered}
+ f(s)=f(0)\prod_{k=0}^\infty
+ \frac{1+s/\alpha_k}{1+s/\beta_k},\\
+ \alpha_k=4(k+C-1/4)^2-1/4,\qquad
+ \beta_k=4(k+3/4)^2-1/4 .
+ \end{gathered}
+\]
+The constant $f(0)>0$ can be defined by evaluating the analytically continued pairs of gamma factors at $\lambda=i/2$, or determined from the value at $s=1/4$.
+Since $0<\alpha_k<\beta_k<\alpha_{k+1}$, the rational function obtained by truncating the product at $N$ has the decomposition
+\[
+ f_N(s)=f(0)+\sum_{k=0}^N c_{Nk}\frac{s}{s+\beta_k},\qquad c_{Nk}>0 .
+\]
+At $-\beta_k$ the numerator has one more negative factor than the remaining denominator, so the residue is negative.
+For $s\ge0$ we have $f_N(s)\uparrow f(s)$.
+As a pointwise limit of positive, increasing, concave functions, $f$ satisfies $f(s)\le B(1+s)$ for some $B$.
+Consequently $f_N(A)u\to f(A)u$ in $L^2$ for $u\in D(A)$.
+Set
+\[
+ P_k=\beta_k(A+\beta_k)^{-1}=\int_0^\infty\beta_k e^{-\beta_k t} e^{-tA}\,dt .
+\]
+Since the heat semigroup preserves positivity, $P_k$ has a positive kernel.
+We thus have
+\[
+ f_N(A)=f(0)I+\sum_{k=0}^N c_{Nk}(I-P_k).
+\]
+
+\Needspace{5\baselineskip}
+\subsection{Geometric means}
+
+Take nonnegative $\eta_j\in C_c^\infty(\mathbb H)$ of integral one.
+Set $h_j=T\eta_j$ and $G=\prod_j h_j^{\theta_j}$.
+Each $h_j$ is smooth and everywhere positive.
+For smoothness, use translations by isometries to transfer the derivatives to $\eta_j$.
+Fix an origin $o\in\mathbb H$.
+Outside a fixed large neighborhood of the supports, $h_j$ is bounded above and below by positive multiples of $e^{-2C d(\zeta,o)}$.
+Its gradient and second covariant derivative are bounded in norm by constant multiples of the same exponential, as follows from the formula for the Hessian of the distance function.
+These estimates also hold for $G$.
+Using cutoffs on large balls, we obtain $h_j,G\in L^1\cap D(A)$.
+The spectral multiplier identity gives $f(A)h_j=\eta_j$.
+
+Fix $\zeta\in\mathbb H$.
+The weighted arithmetic-geometric mean inequality gives
+\[
+ \frac{G(w)}{G(\zeta)}\le \sum_j\theta_j\frac{h_j(w)}{h_j(\zeta)} .
+\]
+Integration against $P_k(\zeta,dw)$ and the positive decomposition of Section~3.2 give
+\[
+ f_N(A)G(\zeta)\ge G(\zeta)\sum_j\theta_j\frac{f_N(A)h_j(\zeta)}{h_j(\zeta)} .
+\]
+Since each $h_j$ has a positive lower bound on every compact set, we may pass to the $L^2$ limit on compact subsets to obtain
+\[
+ u=f(A)G\ge G\sum_j\theta_j\eta_j/h_j\ge0 .
+\]
+It follows that $G=Tu$, and Tonelli's theorem yields
+$\|u\|_1=\|G\|_1/\|K\|_1$.
+The kernel representation of $Tu$ follows by first truncating $u\ge0$ and then using monotone convergence and the $L^2$ boundedness of $T$.
+
+Now choose a sequence of such $\eta_j$ for each $j$, supported in balls shrinking to $w_j$, and denote the corresponding functions by $h_{j,n},G_n,u_n$.
+Translations of an integrable radial kernel are continuous in $L^1$, so $h_{j,n}\to K(d(\cdot,w_j))$ in $L^1$.
+Replacing one factor at a time and using $|a^\theta-b^\theta|\le |a-b|^\theta$ and H\"older's inequality, we obtain
+$G_n\to G_*=\prod_j K(d(\cdot,w_j))^{\theta_j}$ in $L^1$.
+The positive measures $u_n\,dv$ have uniformly bounded mass and are tight, since
+\[
+ \int_{d(\zeta,o)>R}G_n(\zeta)\,dv(\zeta)
+ \ge \left(\int_{d(\zeta,o)<1} K(d(\zeta,o))\,dv(\zeta)\right)
+      \int_{d(w,o)>R+1}u_n(w)\,dv(w).
+\]
+Let $\rho$ be the weak limit of a subsequence.
+For every continuous compactly supported function $\phi$, the function $T\phi$ is bounded and continuous.
+Hence $\int\phi G_*\,dv=\int T\phi\,d\rho$, proving the lemma.
+
+\Needspace{5\baselineskip}
+\subsection{Factorization in the half-plane}
+
+The hyperbolic distance formula immediately gives
+\[
+ \sinh d(\zeta,w)=\frac{|\zeta-w|\,|\zeta+\bar w|}{2\Re\zeta\,\Re w}.
+\]
+Thus for $r_j>0$ and $c_j>0$ with $\sum_j c_j=C$,
+\[
+ \prod_j|\zeta^2-r_j^2|^{-2c_j}
+  =\int_{\mathbb H}
+  |(\zeta-w)(\zeta+\bar w)|^{-2C}
+  \frac{(\Re w)^{2C}}{\prod_j r_j^{2c_j}}\,d\rho(w)
+ \qquad\text{a.e.}
+\]
+Here $\theta_j=c_j/C$ and $w_j=r_j$.
+We may multiply both sides by any nonnegative measurable weight and apply Tonelli's theorem.
+Each integrand involves the two points $w$ and $-\bar w$, which are reflections of one another across the imaginary axis.
+Their smooth contributions to the turning of the boundary tangent along this axis cancel exactly.
+
+\Needspace{7\baselineskip}
+\section{Mixed cells with a nonacute junction angle}
+
+\Needspace{6\baselineskip}
+\begin{lemma}[Half-cell comparison]
+Let $Q$ be a simple polygon bounded by a Dirichlet chain $D$ and a Neumann chain $S$.
+All turns at interior vertices of $D$ are nonpositive, and the turns along $S$ are unrestricted.
+Suppose that one or both junction angles are nonacute and that the opening satisfies
+\[
+                 \gamma=\pi-\sum_{S^\circ}(\pi-\omega_v)_+>0 .
+\]
+Then $0<2\gamma<\pi$ and
+\[
+                    B_q(Q)\ge F_q(2\gamma)/2 .                 \tag{4.1}
+\]
+\end{lemma}
+
+Throughout this section $a,b$ denote the two junction angles divided by $\pi$.
+We return to the notation of Section~1 in Section~5.
+
+\Needspace{5\baselineskip}
+\subsection{Concentrating the positive turns at one point}
+
+We may assume $a\ge1/2$.
+Write the negative turns at interior vertices of $D$ as $-\pi d_j$, and the positive and negative turns at interior vertices of $S$ as $\pi c_i$ and $-\pi e_\ell$, respectively.
+Omit all zero turns.
+The total turning angle gives
+\[
+       C=\sum_i c_i=a+b+\sum_j d_j+\sum_\ell e_\ell,\qquad
+       \gamma=\pi(1-C).
+\]
+Hence $1/2<C<1$, $0<b<1/2$, $a<1$, and $0<2\gamma<\pi$.
+After reflecting the polygon if necessary, choose a Schwarz--Christoffel map from the upper half-plane onto $Q$ that sends $0,\infty$ to the junctions with angles $\pi a,\pi b$, respectively, and the positive real axis to $S$.
+Denote the prevertices of the three groups of corners above by $-r_j<0$, $s_i>0$, and $t_\ell>0$, respectively.
+Up to a constant factor, the area density is
+\[
+ J(z)=|z|^{2a-2}\prod_j |z+r_j|^{2d_j}
+            \prod_\ell|z-t_\ell|^{2e_\ell}\prod_i|z-s_i|^{-2c_i}.
+\]
+It suffices to consider real-valued test functions.
+Given a nonzero test function $u$ for the mixed problem, pull back $|u|$ and extend it by even reflection across the positive real axis to a function $v$ on the slit plane.
+Reflect the metric as well.
+Set $z=\zeta^2$ on the right half-plane $H=\{\Re\zeta>0\}$ and write
+\[
+ V(\zeta)=v(\zeta^2),\qquad
+ \mathcal J(\zeta)=4|\zeta|^2J(\zeta^2),\qquad
+ E(V)=\int_H|\nabla V|^2\,dA ,
+\]
+where $dA$ denotes Euclidean area.
+Conformal invariance of the Dirichlet energy in two dimensions and reflection give
+\[
+ \frac{(\int_H\mathcal J\,dA)^{2/q}E(V)}
+      {(\int_H\mathcal J |V|^q\,dA)^{2/q}}
+   =2 |Q|^{2/q}\frac{\mathcal E_Q(u)}{(\int_Q|u|^q)^{2/q}}.    \tag{4.2}
+\]
+The constant factor cancels, and reflection doubles the area, the integral of the $q$th power, and the energy.
+
+Applying Section~3.4 to the positive real centers $\sqrt{s_i}$ gives a positive measure $\mu$ such that
+\[
+      \prod_i|\zeta^2-s_i|^{-2c_i}
+        =\int_H |(\zeta-w)(\zeta+\bar w)|^{-2C}\,d\mu(w)
+           \quad\text{a.e.}                                    \tag{4.3}
+\]
+This measure is locally finite.
+Since the left-hand side is bounded in a neighborhood of each $\sqrt{t_\ell}$, the measure $\mu$ has no atom there.
+We omit these finitely many values of $w$ in what follows.
+Set
+\[
+ \begin{aligned}
+ P_w(\zeta)&=2\zeta^{2a-1}\prod_j(\zeta^2+r_j)^{d_j}
+       \prod_\ell(\zeta^2-t_\ell)^{e_\ell}
+       [(\zeta-w)(\zeta+\bar w)]^{-C},\\
+ J_w(\zeta)&=|P_w(\zeta)|^2,\qquad A_w=\int_H J_w\,dA,\qquad
+ \mathcal J(\zeta)=\int_H J_w(\zeta)\,d\mu(w).
+ \end{aligned}
+\]
+We use local branches of $P_w$, whose modulus is single-valued.
+It suffices to prove for every remaining $w$ that
+\[
+         F_q(2\gamma)^{q/2}\int_H J_w|V|^q\,dA
+                     \le A_w E(V)^{q/2}.                     \tag{4.4}
+\]
+Indeed, both sides are linear in the density.
+Integrate against $\mu$ using Tonelli's theorem, raise both sides to the power $2/q$, substitute into (4.2), and take the infimum to obtain (4.1).
+The measure $\mu$ need not be a probability measure.
+
+\Needspace{3\baselineskip}
+\paragraph{The metric disk}
+With the metric $J_w|d\zeta|^2$, the half-plane together with the imaginary axis and the point at infinity forms a compact flat disk, locally Euclidean away from finitely many marked points.
+The unique interior cone point of positive curvature is $w$, of total angle $2\pi(1-C)=2\gamma$.
+Each $\sqrt{t_\ell}$ is an interior cone point of negative curvature with total angle $2\pi(1+e_\ell)$.
+The boundary angles at $0,\infty$ are $2\pi a,2\pi b$, respectively, and the angle at each $\pm i\sqrt{r_j}$ is $\pi(1+d_j)$.
+Indeed, in a local coordinate $\xi$ the derivative of a developing map is $\xi^{\delta-1}$ times a nonvanishing analytic function, with $\delta>0$.
+Integration followed by a local analytic change of coordinate gives the standard power map, with angles $2\pi\delta$ and $\pi\delta$ for a full disk and a half-disk, respectively.
+At infinity the leading term of $P_w$ is a nonzero constant times $\zeta^{-1-2b}$, so we use the reciprocal coordinate.
+On the imaginary axis $(\zeta-w)(\zeta+\bar w)$ is negative real and each of the other factors has piecewise constant argument.
+Thus the open edges are straight geodesic segments.
+The only strictly convex boundary angle is at infinity, and all other boundary angles are reflex or straight.
+The exponents ensure that $0<A_w<\infty$.
+
+\Needspace{3\baselineskip}
+\paragraph{Admissible test functions}
+On this disk we shall first consider smooth nonnegative functions compactly supported in the interior away from the cone points.
+For an arbitrary compactly supported function in $H^1(H)$, we may take its absolute value, truncate it in magnitude, use logarithmic cutoffs to avoid the finitely many cone points, and then mollify.
+A cutoff linear in the logarithm of the radius between $\epsilon^2$ and $\epsilon$ has energy $O(1/|\log\epsilon|)$.
+Convergence of the energies and Fatou's lemma then give (4.4) for the original function.
+
+For a general $V$ in (4.2), approximate $|u|$ in $H^1$ on the original domain by bounded nonnegative functions vanishing in a neighborhood of the entire chain $D$.
+First truncate in magnitude and apply the logarithmic cutoffs above at the junctions and the corners of $D$.
+Then use the zero trace along the open edges to approximate by inward translation and mollification.
+After pullback and even reflection the traces on the two sides of the positive real axis agree, so the functions glue to give locally $H^1$ functions.
+Boundedness and point cutoffs take care of the finitely many prevertices.
+The resulting functions $V_n$ have compact support in $H$, their gradients converge in $L^2$, and a subsequence converges almost everywhere to $V$.
+On each ball compactly contained in $H$, the Poincar\'e inequality shows that subtracting the respective ball averages gives a Cauchy sequence in $H^1$.
+The almost everywhere convergence of the original sequence implies that the averages also converge, since both sequences converge in measure and their differences are constant on the ball.
+Thus $V\in H^1_{\rm loc}$ and the gradient limit is $\nabla V$.
+Another application of Fatou's lemma gives (4.4).
+For any real-valued $\varphi\in C_c^\infty(H)$ and $t\in\mathbb R$, applying the same argument to $V_n+t\varphi$ gives the comparison for $V+t\varphi$.
+We shall use this fact in the equality case.
+
+\Needspace{5\baselineskip}
+\subsection{Intrinsic distance circles on a flat disk with cone points}
+
+Let $M$ be a compact topological disk with an intrinsic length metric, flat except at finitely many cone points and boundary vertices, with geodesic boundary edges. The apex $O$ is the only interior cone point of positive curvature. Its total angle is $2\gamma$, where $0<2\gamma<\pi$. Each other interior cone point $P$ has total angle $2\pi+\delta_P$ with $\delta_P>0$. The boundary has a single strictly convex vertex $B$, of angle $\omega_B\in(0,\pi)$. Every other boundary vertex $P$ is a reflex vertex of interior angle $\omega_P\in(\pi,2\pi)$. We disregard straight angles. The local models are ordinary Euclidean cones and sectors. In particular, the turning formula for the disk gives
+\[
+       \sum_{P\in\mathrm{int}\,M,\,P\ne O}\delta_P+
+       \sum_{P\in\partial M,\,P\ne B}(\omega_P-\pi)
+       =\pi-2\gamma-\omega_B .
+\]
+The two sums run over the interior cone points of negative curvature and the reflex vertices of the boundary, respectively. For the metric of Section~4.1, we take $O=w$ and $B$ to be the point at infinity.
+
+Write $r(x)=d(O,x)$, $l=\min_{\partial M}r$ and $L=\max_M r$. For $0<r<L$, set
+\[
+       \Gamma_r=\{x:d(O,x)=r\},\qquad
+       D(r)=\mathcal H^1(\Gamma_r),\qquad \psi(r)=D(r)/r .
+\]
+We call $\psi(r)$ the angular width.
+
+\Needspace{3\baselineskip}
+\paragraph{Claim}
+The unique point farthest from $O$ is $B$, and $0<l<L$. With finitely many radii excepted, $\Gamma_r$ is a simple closed curve for $0<r<l$ and a single arc for $l<r<L$. The angular width $\psi$ is continuous, with $\psi(0+)=2\gamma$. It is nondecreasing on $(0,l)$ and decreases strictly to zero on $(l,L)$. Thus there is a unique $r_0\in[l,L)$ with $\psi(r_0)=2\gamma$. On the flat cone of angular period $2\gamma$, form a domain $M_*$ by taking at each radius a centered arc of angular width $\min(2\gamma,\psi(r))$. Cutting along the axis of symmetry divides $M_*$ into two congruent half-wedges. In coordinates with one of them in $0<\theta<\gamma$, its outer boundary is a nondecreasing convex graph $x=f(y)$ from $(r_0,0)$ to $(L\cos\gamma,L\sin\gamma)$, with slopes uniformly bounded above by a constant strictly less than $\cot\gamma$. In particular,
+\[
+ |M_*|=\int_0^L\min(2\gamma,\psi(r))r\,dr,\qquad
+ |M_*|\ge r_0^2\tan\gamma.
+\]
+
+\Needspace{3\baselineskip}
+\paragraph{Locally minimizing paths from $O$}
+At an interior cone point, a locally minimizing broken line must leave an angle of at least $\pi$ on each side. At a boundary vertex, the two directions must be separated by at least $\pi$ in the interval of directions of the local sector. Each condition is also sufficient. This follows by shortening across a sector by a chord and by comparing the lengths of paths that go around the vertex.
+
+Choose an integer $d\ge\pi/\gamma$ and form the cyclic cover of degree $d$ branched at $O$ by cutting the disk along a simple arc from $O$ to the boundary and gluing $d$ copies cyclically. With the lifted metric the cover is again a topological closed disk. Its branch point $\widetilde O$ has total angle $2d\gamma\ge2\pi$. Every other interior cone point has total angle greater than $2\pi$, and the link of each boundary point is an interval. Thus each interior link is a circle of length at least $2\pi$, and each boundary link contains no loop. By the local $\mathrm{CAT}(0)$ criterion for Euclidean cones and the Cartan--Hadamard globalization theorem, this compact simply connected length space is $\mathrm{CAT}(0)$ (see \BH{}, \emph{Metric Spaces of Non-Positive Curvature}, Chapters~II.4--II.5).
+
+The cyclic group permutes the shortest paths from $\widetilde O$ to the different lifts of any one point of $M$. They have equal length and project to the same path. Every shortest path from $O$ in $M$ leaves $O$ without returning, so it lifts without change of length. Hence the shortest path from $O$ to any point of $M$ is unique. Conversely, up to its first return to $O$, a locally minimizing path from $O$ lifts to a locally minimizing path. It is therefore minimizing in the cover, and its projection of the same length is minimizing in $M$. This also rules out a return to $O$. As the endpoint varies, the paths parametrized at constant speed on a common interval vary continuously in the uniform topology, by compactness and uniqueness.
+
+The whole boundary chain between consecutive lifts of $B$ is locally minimizing because all its intermediate vertices are reflex. It is therefore a geodesic in the cover. Along this chain, parametrized by arc length $s$, the squared distance $r^2$ to $\widetilde O$ is strongly convex. More precisely, $r^2(s)-s^2$ is convex. The two endpoints thus attain the same maximum, and there is a unique minimum in the interior of the chain. Along each branch from the minimum to $B$ the radius increases strictly, with strictly positive one-sided derivatives away from the minimum, including the derivative on arrival at $B$.
+
+\Needspace{3\baselineskip}
+\paragraph{Rays and fan coordinates}
+The initial fan of rays from $O$ has angular width $2\gamma$. At each interior cone point $P$ of negative curvature, the direction back to $O$ determines an interval of admissible forward directions of angular width $\delta_P$. Its two endpoints give the straight continuations on the respective sides. At a reflex vertex $P$ of the boundary, let $[0,\omega_P]$ be the local interval of directions and $t$ the direction back to $O$. The admissible forward directions are
+\[
+            \{u\in[0,\omega_P]: |u-t|\ge\pi\}.
+\]
+There may thus be a new fan of angular width $\max(0,t-\pi,\omega_P-t-\pi)$, a single straight continuation along an edge, or no continuation at all. At an interior point of a boundary edge, the only possible continuation is straight along the edge. There is no continuation at the strictly convex vertex $B$.
+
+For each fan of positive angular width, denote its source by $P$ and put $s_P=r(P)$. Take the rays in the interior of the fan and follow each of them straight from $P$ until it first meets another cone point or the boundary. Each ray must stop within a bounded distance, since otherwise a locally minimizing path would exceed the diameter. Apart from the boundary and finitely many rays, these open fans give disjoint coordinate charts. Indeed, the unique path to each point is straight after its last source. A ray hitting another marked point is determined by the unique path to that point, and each new fan has only two extreme directions. Flat development along a regular straight segment gives the metric and the area element
+\[
+            dr^2+(r-s_P)^2\,d\varphi^2,\qquad
+            (r-s_P)\,dr\,d\varphi.                         \tag{4.5}
+\]
+At a regular interior point of a radial line common to two fans, the unit gradients of $r$ on the two sides agree continuously, since both point along the same outgoing ray. This also follows by considering the final segments in a small flat disk and using uniform convergence of the shortest paths as their endpoints approach the point in question.
+
+In each fan, all but finitely many directions lead to transverse intersections with open boundary edges. A tangential intersection with an open edge would force the preceding segment to lie on the same line, so a ray coming from the interior cannot meet the edge tangentially. Only finitely many directions hit cone points or boundary vertices. On each remaining interval of directions, the endpoint moves continuously along a fixed open edge. This follows from a finite chain of flat coordinate neighborhoods along the ray and transversality at the endpoint. Developing that edge into the plane of the source gives a fixed straight line throughout the interval. Indeed, the local developments on small direction intervals can be aligned using the initial fan coordinates. They agree on overlaps, so the lines coincide. The terminal radius is consequently $s_P+c/\cos(\varphi-\varphi_0)$ with $c>0$ and positive denominator throughout the interval. Any portion of an open edge reached by traveling along the edge itself is a radial line from a boundary source and is counted separately as part of the boundary. This description shows that only finitely many radii are needed to subdivide the range of $r$ in the arguments below.
+
+\Needspace{3\baselineskip}
+\paragraph{Distance along the boundary}
+At a boundary point, the one-sided derivative of $r$ in the direction leaving the point along an adjacent segment is
+\[
+                    -\cos(\min(\pi,\lambda)),               \tag{4.6}
+\]
+where $\lambda$ is the distance in the local interval of directions between the chosen edge direction and the direction back to $O$. If $\lambda\ge\pi$, continuation through the point is locally minimizing and the derivative is one. If $\lambda<\pi$, fix a small circle about the vertex of the local sector. The points where the shortest paths to nearby endpoints last enter this circle converge to the corresponding point on the original path. Joining the original entry point to the moving endpoint by a chord gives an upper bound. Comparing with the segment from the moving entry point to the vertex gives a lower bound. The chords used in these comparisons lie in the sector, and their length difference quotients in the direction of motion of the endpoint tend to $-\cos\lambda$.
+
+At every interior point other than $O$, the radius decreases in the direction back to $O$ and increases along at least one outgoing ray. Together with the strong convexity of squared distance along the boundary, this proves that $B$ is the unique global maximum point of $r$.
+
+Except at the finitely many radii of marked points and of the boundary minimum, $\Gamma_r$ is a compact one-dimensional manifold meeting $\partial M$ transversely if it meets it at all. At regular radial seams the continuous nonzero gradient of $r$ precludes branching. Any closed component must surround $O$, since otherwise there would be an extremum in its interior. Two closed components are also impossible, since there would be an extremum between them. For $r<l$ there are no boundary intersections, hence exactly one simple closed curve. For $r>l$ a path of length $l$ joins $O$ to the boundary minimum without meeting $\Gamma_r$, so no closed component is possible. There are exactly two boundary intersections and thus a single arc.
+
+\Needspace{5\baselineskip}
+\subsection{Variation of the lengths of distance circles}
+
+For each fan in Section~4.2, let $m_P(r)$ be the angular width of the set of directions whose rays are still traveling at radius $r$, with $m_P(r)=0$ before the source is reached. By (4.5),
+\[
+ D(r)=\sum_P(r-s_P)m_P(r),\qquad
+ H(r)=\sum_P m_P(r),\qquad H(r)\ge \psi(r).
+\]
+A direction leaves the fan when its straight ray terminates. The formula for the terminal radius shows that it is nonconstant on every interval of positive angular width and takes any given value on a set of measure zero. Thus $m_P$ is continuous for $r>s_P$ and jumps up at $s_P$ by the angular width of the new fan. The function $D$ is continuous. The cone points and the finitely many radial seams meet each distance circle in only finitely many points, which do not affect its length. We have $D(L)=0$ and $H(L^-)=0$. For $0<r<l$, each fan retains its full angular width from the time it appears up to radius $l$, so
+\[
+ \psi(r)=2\gamma+\sum_{0<s_P<r}\delta_P(1-s_P/r).
+\]
+
+On any regular interval in $l<r<L$, let $\lambda_i\in[0,\pi/2)$ be the angle between the unit tangent to the $i$th boundary branch in the direction of increasing radius and the outgoing radial direction. Put $p_i=\tan\lambda_i\ge0$. At a transverse intersection with a ray from the fan of $P$, put $h_i=1/(r-s_P)$. For arrival along the edge itself, $p_i=0$ and all terms containing $h_i p_i$ below are taken to be zero. When the radius increases by $dr$, the endpoint of the distance circle moves a distance $dr/\cos\lambda_i$ along the boundary. Its displacement perpendicular to the radial direction has length $p_i\,dr$. The angular width lost in the corresponding fan is therefore $h_i p_i\,dr$, and there are no other losses of angular width. On a straight edge, the planar polar coordinate formula gives $\lambda_i'=-h_i p_i$. Consequently,
+\[
+ \begin{aligned}
+ H'&=-\sum_i h_i p_i, & D'&=H-\sum_i p_i,\\
+ p_i'&=-h_i p_i(1+p_i^2), & D''&=\sum_i h_i p_i^3 .
+ \end{aligned}                                                \tag{4.7}
+\]
+In the case of arrival along an edge, the radial line on that edge has zero angular width and makes no further contribution to the loss of width.
+
+At an interior cone point the jump of $H$ is positive. At a reflex vertex $P$ of the boundary, orient the branch by increasing radius and measure angles from the direction back along the incoming edge. Let $t$ be the direction back to $O$. By (4.6), $0\le t<\pi/2$. The limiting angles with the radial direction on the incoming and outgoing edges are $t$ and $\max(0,\pi-\omega_P+t)$, respectively. The latter does not exceed the former, and a new fan may also begin there. Thus all jumps of $D'$ in $(l,L)$ are nonnegative. Contributions from events at the same radius add. At a change of coordinates on an open edge, $p_i$ is continuous, so there is no negative jump there either.
+
+By (4.7), $rD'-D$ is nondecreasing on $(l,L)$. If its right limit were nonnegative anywhere in this interval, then $\psi'=(rD'-D)/r^2\ge0$ thereafter. Since $\psi(L)=0$, this would force $\psi$ to vanish identically from that point on, whereas $D>0$ at every regular radius. Hence $\psi$ decreases strictly on this interval, giving the asserted $r_0$. Put $\tau=\log r$ and use a dot for differentiation with respect to $\tau$. At regular points,
+\[
+ \begin{aligned}
+ -\dot\psi&=\sum_i p_i-(H-\psi)\le\sum_i p_i,\\
+ \ddot\psi+\dot\psi&=rD''\ge\sum_i p_i^3
+                    \ge\tfrac14(-\dot\psi)^3 .
+ \end{aligned}                                                \tag{4.8}
+\]
+The last two inequalities use $rh_i\ge1$ for the nonzero terms and convexity of the cube on the nonnegative half-line applied to the two numbers $p_1,p_2$. The jumps of $\dot\psi$ are all upward. At $B$, the angles between the direction back to $O$ and the two edges sum to $\omega_B>0$, and both are strictly less than $\pi/2$. Hence $(p_1+p_2)(L^-)>0$, and (4.7) gives $\dot\psi(\log L^-)<0$.
+
+\Needspace{3\baselineskip}
+\paragraph{The boundary after truncation}
+In the interval $0\le\theta\le\gamma$, the outer boundary of the half-wedge is parametrized by
+\[
+      e^{\tau+i\theta(\tau)},\qquad
+      \theta(\tau)=\gamma-\tfrac12\psi(e^\tau),\qquad
+      \log r_0\le\tau\le\log L .
+\]
+Write $\rho=\dot\theta$. Then $\rho>0$ and its left limit at the final endpoint is strictly positive. By (4.8), $\dot\rho+\rho+\rho^3\le0$, and $\rho$ has only downward jumps at the breakpoints. Thus the tangent angle $\theta+\arctan\rho$ is nonincreasing. Its right limit at the initial endpoint is at most $\pi/2$, and its left limit at the final endpoint is strictly greater than $\gamma$. It follows that $y$ increases strictly and $x=f(y)$ is a nondecreasing convex graph with slopes uniformly bounded above by a constant strictly less than $\cot\gamma$. Writing $Y=L\sin\gamma$, we have $Y\cot\gamma=f(Y)\ge r_0$. Since $f(y)\ge r_0$, the two halves together contain two right triangles of total area $r_0^2\tan\gamma$, as claimed.
+
+\Needspace{5\baselineskip}
+\subsection{Rearrangement and one-sided control of the radial derivative}
+
+We use the geometric conclusions of the preceding subsection. Let $M$ be the flat disk, write $A_M$ for its area, and denote its intrinsic distance circles by $\Gamma_r$, with arc length element $d\ell$. For $r=e^t$, the angular width $w(t)=\psi(e^t)$ is the length of $\Gamma_r$ divided by $r$. There is a radius $r_0>0$ such that $w(t)\ge 2\gamma$ for $r<r_0$, and $w(t)$ decreases strictly from $2\gamma$ to zero as $r$ increases from $r_0$ to $L$. Set $w(t)=0$ for $r\ge L$.
+
+Let $V$ be a smooth nonnegative function whose support avoids all cone points and the boundary. On each regular section take its symmetric decreasing rearrangement with respect to $d\ell/r$, centered at $\theta=0$. Denote the result by $v(t,\theta)$ and extend it by zero to $|\theta|\ge w(t)/2$. More precisely, for $a\ge0$ the superlevel set $\{v(t,\cdot)>a\}$ is the centered interval of length $\mathcal H^1(\{V>a\}\cap\Gamma_r)/r$. Measurability follows by considering rational levels. The coarea formula gives
+\[
+ \int_M V^j\,dA=\int_{\mathbb R^2}v^j e^{2t}\,dt\,d\theta
+ \quad (j=1,2),\qquad
+ A_M=\int_{\mathbb R}e^{2t}w(t)\,dt .
+\]
+On the regular part of $M$ the gradient of the distance function has unit length and gives the radial unit vector pointing in the direction of increasing distance. Write $E_r$ and $E_\ell$ for the integrals of the squares of the radial and tangential components of $\nabla V$, respectively. These components are orthogonal.
+
+\Needspace{3\baselineskip}
+\paragraph{Angular estimate}
+Each regular section is a closed curve or an arc. In the latter case the test function vanishes at both endpoints, so we may identify them. The one-dimensional P\'olya--Szeg\H{o} inequality on the circle gives
+\[
+    \int_{\mathbb R}\int_{-\gamma}^{\gamma}|v_\theta|^2\,d\theta\,dt
+                   \le E_\ell .                                \tag{4.9}
+\]
+Indeed, at a regular value the boundary of any nonempty proper superlevel set contains at least two points. After rearrangement it has exactly two, with equal absolute values of the derivative. The estimate follows from the coarea formula and the Cauchy--Schwarz inequality, followed by approximation. Passing from arc length to the angular coordinate multiplies the derivative by $r$ and the measure by $1/r$, and we then use $dt=dr/r$. On a full circle the minimum may be positive, but in that case $w\ge2\gamma$, so the zero extension introduces no jump inside the interval of integration. On an arc with $w<2\gamma$, extension by zero preserves $H^1$ regularity in the angular variable.
+
+\Needspace{3\baselineskip}
+\paragraph{Radial estimate}
+Write $a_-=\max(-a,0)$. We shall only need a function $g\ge0$ such that
+\[
+                  \partial_t v\ge-g\quad\text{in distributions},\qquad
+                  \int_{\mathbb R^2}g^2\le E_r .              \tag{4.10}
+\]
+New rays emerging from cone points of negative curvature enlarge the parameter space of a section. We therefore estimate only the decrease of the rearranged function.
+
+Fix two regular times $t<t+h$. Starting at almost every point of the initial section, follow the geodesic from the apex outwards until time $t+h$ or until it first meets the boundary. The set of starting points whose rays encounter a vertex has measure zero, since the incoming shortest path to each vertex is unique. At any given time, distinct surviving rays reach distinct points by the same uniqueness property. Moreover, each infinitesimal element of the initial angular length is nondecreasing for as long as it survives. Indeed, in a fan whose source lies at distance $s$ from the apex, the angular length element in the fan coordinate $\phi$ is
+\[
+                  \frac{r-s}{r}\,d\phi .
+\]
+The coefficient is nondecreasing in $r$. Here the source is the last cone point or boundary vertex encountered, or the apex itself. Crossing an edge of an auxiliary subdivision does not change the source. In the same fan, the pushforward of angular length from $r_1$ to $r_2>r_1$ has density
+\[
+                 \frac{r_2(r_1-s)}{r_1(r_2-s)}\le 1
+\]
+with respect to angular length at $r_2$. Thus at every intermediate time the pushforward of the initial angular measure on the surviving rays is bounded above by the angular measure of the current section.
+
+Once a ray has reached the boundary, assign it the value zero thereafter. Since $V$ vanishes in a neighborhood of the boundary, the function along the ray remains absolutely continuous. Pair the initial and final values along the rays just described, and pair any excess measure on the final section with initial value zero. Rearranging both functions in the same order can only decrease the integral of the cost $(a-b)_+^2$. Indeed, for $a,b\ge0$,
+\[
+        (a-b)_+^2=2\int_{0<y<x}
+           \mathbf{1}_{\{a>x\}}\mathbf{1}_{\{b<y\}}\,dy\,dx .
+\]
+Ordering both functions alike minimizes the measure of the intersection of these two sets. We may add zero values to make the total measures of the two spaces equal. Applying the Cauchy--Schwarz inequality along each ray and using the measure comparison above, we obtain
+\[
+ \int_{\mathbb R}(v(t,\theta)-v(t+h,\theta))_+^2\,d\theta
+ \le h\int_t^{t+h}\int_{\Gamma_{e^\tau}}
+                |e^\tau\partial_r V|^2\,\frac{d\ell}{e^\tau}\,d\tau .
+\]
+Integrating in $t$ and dividing by $h^2$ gives $E_r$ on the right. Set
+\[
+ D_hv(t,\theta)=\frac{v(t+h,\theta)-v(t,\theta)}{h}.
+\]
+Along a sequence $h\downarrow0$, the functions $(D_hv)_-$ converge weakly in $L^2$ to a nonnegative function $g$. Weak lower semicontinuity gives $\|g\|_2^2\le E_r$. Testing $D_hv\ge-(D_hv)_-$ against smooth nonnegative functions of compact support and passing to the limit proves (4.10).
+
+\Needspace{3\baselineskip}
+\paragraph{One-sided smoothing}
+Let $\xi_\varepsilon$ be a smooth nonnegative kernel of integral one supported in $(0,\varepsilon)$, and put
+\[
+ v_\varepsilon(t,\theta)=
+      \int_0^\varepsilon v(t+s,\theta)\xi_\varepsilon(s)\,ds .
+\]
+Then $v_\varepsilon$ is smooth in $t$, and $(\partial_t v_\varepsilon)_-\le g_\varepsilon$, where $g_\varepsilon$ is the same average of $g$. The angular energy on $|\theta|<\gamma$ does not increase. Since the support of $V$ avoids the apex and the boundary, the supports of $v$ and $v_\varepsilon$ in the $t$ variable lie in a common bounded interval for $0<\varepsilon<1$. Their angular supports are also uniformly bounded. Thus the weighted integrals of $v_\varepsilon$ and $v_\varepsilon^2$ converge to those of $v$ and $v^2$, respectively. Write
+\[
+ \begin{aligned}
+ E_c^\varepsilon
+ &=\int_{|\theta|<\gamma}
+       \big((\partial_t v_\varepsilon)_-^2+|\partial_\theta v_\varepsilon|^2\big)
+         \,dt\,d\theta,\\
+ E_o^\varepsilon
+ &=\int_{|\theta|>\gamma}(\partial_t v_\varepsilon)_-^2\,dt\,d\theta .
+ \end{aligned}
+\]
+Then $E_c^\varepsilon+E_o^\varepsilon\le E_r+E_\ell$. Choose a sequence $\varepsilon\downarrow0$ along which the two quantities converge to limits $E_c,E_o$, respectively. In $|\theta|<\gamma$ the support remains confined to the centered arc of width $\min(2\gamma,w(t))$, since this truncated width is nonincreasing. In $|\theta|>\gamma$ the function vanishes for $r\ge r_0$. We estimate these two parts separately.
+
+\Needspace{5\baselineskip}
+\subsection{One-sided energy comparison on the central part}
+
+Let $U_*=M_*$ be the domain of area $A_*$ formed by the centered arcs of the truncated angular width on the cone of angular period $2\gamma$. Divide it into two halves along its axis of symmetry. After a rotation or reflection each half is a half-wedge as in Section~2, bounded on the outside by a nondecreasing convex graph $x=f(y)$ with $f(0)=r_0$ and slopes uniformly bounded above by $p_*<\cot\gamma$. In particular,
+\[
+                  A_*\ge r_0^2\tan\gamma .                      \tag{4.11}
+\]
+The two halves have equal integrals and equal energies. On $0<\theta<\gamma$, replace the angular variable by $\gamma-\theta$ so that the direction in which the outer boundary is first reached becomes the positive $x$-axis. Denote by $z$ the function obtained from $v_\varepsilon$ on this half, and extend it by zero across the graph. We use $z$ as a test function on the polygonal half-wedges $G_n$ approximating this half from outside. It belongs to $H^1$ and has zero trace on the base. Indeed, it belongs to $H^1$ on the truncated angular interval and vanishes outside the graph. Where the approximating boundary coincides with the graph, one may take the trace from the exterior within the same wedge. Since $r=e^t$, the one-sided energy in Euclidean polar coordinates is
+\[
+        E^-(z)=\int_{G_n}\big((z_r)_-^2+r^{-2}z_\theta^2\big)\,dA
+               =E_c^\varepsilon/2 .
+\]
+
+For $q=1$, let $u$ be the mixed torsion function on $G_n$. By Section~2, $u_r\le0$. The weak equation gives
+\[
+ \int_{G_n}z=\int_{G_n}\nabla u\cdot\nabla z
+      \le \sqrt{T_{DN}(G_n)}\sqrt{E^-(z)} .
+\]
+For $q=2$, let $u$ be the positive mixed ground state. Again $u_r\le0$. For $\delta>0$ we may test with $z^2/(u+\delta)$ since $z$ is bounded and nonnegative. Using $u_r z_r\le |u_r|(z_r)_-$ in the radial term and completing the square in the angular term, we obtain
+\[
+ \lambda_{DN}(G_n)\int_{G_n}\frac{u z^2}{u+\delta}
+   =\int_{G_n}\left(
+    2\frac{z}{u+\delta}\nabla u\cdot\nabla z-
+    \frac{z^2}{(u+\delta)^2}|\nabla u|^2\right)
+   \le E^-(z).
+\]
+We now let $\delta\downarrow0$. These two inequalities explain why the one-sided derivative bound in (4.10) suffices.
+
+Write $M_{jc}=\int_{|\theta|<\gamma}v^j e^{2t}\,dt\,d\theta$, and let $M_{jo}$ denote the corresponding integral over $|\theta|>\gamma$. Apply the half-wedge comparison of Section~2, let $|G_n|\to A_*/2$, and then let $\varepsilon\to0$ along the sequence chosen above. This gives
+\[
+        M_{1c}^2\le\frac{A_*^2}{F_1(2\gamma)}E_c,\qquad
+        M_{2c}\le\frac{A_*}{F_2(2\gamma)}E_c .                   \tag{4.12}
+\]
+
+\Needspace{5\baselineskip}
+\subsection{Excess angular length and total area}
+
+Set $A_o=A_M-A_*\ge0$. On $|\theta|>\gamma$ we use only radial estimates. For fixed $\theta$ put $z(r)=v_\varepsilon(\log r,\theta)$, so that $z(r_0)=0$. Along each ray,
+\[
+     \int_0^{r_0} z r\,dr
+       =-\int_0^{r_0} z_r\,\frac{r^2}2\,dr
+       \le\int_0^{r_0}(z_r)_-\frac r2\,r\,dr .
+\]
+Apply the Cauchy--Schwarz inequality over all the outer rays together, restricting the integral to the set where $z$ is nonzero. Its radial derivative vanishes almost everywhere on the zero set. The part of $|\theta|>\gamma$ where the original function $v$ is nonzero has area at most $A_o$. Smoothing can enlarge this set, so we restrict the integral to the region
+\[
+    |\theta|>\gamma,\quad r\le r_0,\quad
+    2|\theta|\le\sup_{0\le s\le\varepsilon} w(t+s).
+\]
+As $\varepsilon\downarrow0$ its area tends to $A_o$ by the almost everywhere continuity of $w$ and dominated convergence. We obtain
+\[
+                       M_{1o}^2\le \frac{r_0^2}{4} A_o E_o .
+\]
+The bound $F_1(2\gamma)\le8\tan\gamma$ from Section~2 and (4.11) give $r_0^2/4\le 2A_*/F_1(2\gamma)$. Combining this with (4.12) and applying the Cauchy--Schwarz inequality yields
+\[
+ (M_{1c}+M_{1o})^2
+ \le \frac{A_*^2+2A_*A_o}{F_1(2\gamma)}(E_c+E_o)
+ \le \frac{A_M^2}{F_1(2\gamma)}\int_M|\nabla V|^2\,dA .          \tag{4.13}
+\]
+
+For $q=2$, let $j_0$ be the first positive zero of the Bessel function $J_0$ of order zero. The radial function $U=J_0(j_0 r/r_0)$ is positive and decreasing for $0<r<r_0$ and satisfies $-(rU')'=(j_0/r_0)^2 rU$. Using the quotient test $z^2/(U+\delta)$ as in Section~4.5 and letting $\delta\downarrow0$ gives
+\[
+   (j_0/r_0)^2\int_0^{r_0} z^2 r\,dr\le
+                        \int_0^{r_0}(z_r)_-^2 r\,dr .
+\]
+Integrating in $\theta$ and passing to the limit yields $M_{2o}\le r_0^2 E_o/j_0^2$. By $F_2(2\gamma)\le j_0^2\tan\gamma$ from Section~2 and (4.11), we have $r_0^2/j_0^2\le A_*/F_2(2\gamma)$. Consequently,
+\[
+ M_{2c}+M_{2o}\le\frac{A_*}{F_2(2\gamma)}(E_c+E_o)
+             \le\frac{A_M}{F_2(2\gamma)}\int_M|\nabla V|^2\,dA . \tag{4.14}
+\]
+This proves the comparison on the cone for both exponents. The rearrangement estimates the energy and the integrals while allowing the excess angular length to vary with the radius. No uniform rescaling of each distance circle is needed.
+
+\Needspace{5\baselineskip}
+\subsection{Equality for a convex half-cell with a right angle}
+
+We need only the following special case. Suppose that $D$ is a straight segment, $S$ has no interior reflex vertex, and one junction angle is a right angle. If equality holds in (4.1), then $Q$ is a right triangle whose two Neumann sides meet at angle $\gamma$.
+
+Take the positive mixed extremal as $u$ in (4.2). Equality must hold upon integrating (4.4). Since $\int A_w\,d\mu<\infty$, equality holds in (4.4) for $\mu$-almost every $w$. Write $F=F_q(2\gamma)$ and $M_w=\int_H J_w V\,dA$. For $q=1$ apply the comparison to $V+t\varphi$ with $\varphi\in C_c^\infty(H)$ real-valued. Replacing the integral of the absolute value on the left by the signed integral and squaring gives
+\[
+              F\left(\int_H J_w(V+t\varphi)\,dA\right)^2
+                     \le A_w^2 E(V+t\varphi).
+\]
+Equality still holds at $t=0$. For $q=2$, use (4.4) directly. Differentiation at $t=0$ gives
+\[
+             -\Delta V=\begin{cases}
+                (F M_w/A_w^2) J_w,& q=1,\\
+                (F/A_w)J_w V,& q=2 .
+             \end{cases}
+\]
+Both right-hand sides are locally integrable. For the second one this follows from (4.4) and the Cauchy--Schwarz inequality. The left-hand side is the same nonzero distribution for all such $w$. Since $V>0$ almost everywhere, all the corresponding densities $J_w$ must be proportional. Yet $J_w$ is essentially unbounded near $w$, whereas the density associated with any other point is bounded there. Hence $\mu$ is concentrated at a single atom. The left-hand side of (4.3) is essentially unbounded in every neighborhood of each $\sqrt{s_i}$. It follows that $S$ has exactly one vertex with a positive turn. Since $S$ has no interior reflex vertex, it consists of two straight sides, which proves the assertion. \hfill$\square$
+
+\Needspace{7\baselineskip}
+\section{Local comparison for a general base chain}
+
+Traverse the boundary of $Q$ counterclockwise, first along $S$ from $A$ to $B$, then along $D$ from $B$ to $A$. The Neumann chain $S$ may turn in either direction, and all interior turns of the Dirichlet chain $D$ are nonpositive. Write
+\[
+ \begin{aligned}
+ \Theta&=\pi-\sum_{S^\circ}(\pi-\omega_v)_+>0,\qquad
+ \sigma_A=\omega_A,\quad \sigma_B=\omega_B,\\
+ d&=\sum_{D^\circ}(\omega_v-\pi)+\sum_{S^\circ}(\omega_v-\pi)_+ .
+ \end{aligned}
+\]
+The total turn identity gives $\Theta=\pi-\sigma_A-\sigma_B-d$, so both junction angles are less than $\pi$. With $a,s,b$ as in Section~1, we claim that
+\[
+                         B_q(Q)\ge s(\Theta-b).                 \tag{L}
+\]
+This is immediate for $\Theta\le b$. We henceforth assume $\Theta>b$.
+
+\Needspace{5\baselineskip}
+\subsection{Junction angles near or above a right angle}
+
+If $\sigma_A\ge\pi/2$, then (4.1) and (P) give
+\[
+          B_q(Q)\ge F_q(2\Theta)/2\ge s(\Theta-b/2).
+\]
+The same argument applies at $B$. Suppose now that $0<\epsilon=\pi/2-\sigma_A\le b/2$. Take $A'$ on the first edge of the base chain issuing from $A$, sufficiently close to $A$. The perpendicular to $AA'$ through $A'$ meets the first edge of $S$ at a point $Y$. Remove the triangle $AA'Y$ from the local sector at $A$ and take $A'Y$ as a new Neumann edge. The new junction angle is a right angle. The turn at $Y$ is $\epsilon$, and all the original positive turns remain. The new opening $\Theta-\epsilon$ lies in $(0,\pi/2)$. Thus the resulting cell $Q'$ satisfies
+\[
+                  B_q(Q')\ge s(\Theta-\epsilon-b/2).
+\]
+Restrict any nonzero test function with zero trace on the base chain to $Q'$. Passing to the limit as $A'\to A$ by absolute continuity of the integrals and then taking the infimum gives
+$B_q(Q)\ge s(\Theta-\epsilon-b/2)\ge s(\Theta-b)$. The argument at the other endpoint is identical.
+
+\Needspace{5\baselineskip}
+\subsection{Geodesic projection onto the base chain}
+
+Convex and reflex vertices may alternate arbitrarily along $S$. Only the positive turns at its interior vertices enter the opening. By the preceding subsection, it suffices to treat $\Theta>b$ with $\sigma_i<\pi/2-b/2$ at both endpoints. With the cell on the left as we traverse $S$ from $A$ to $B$ and $D$ from $B$ to $A$, the total turn identity reads
+\[
+ \Theta=\pi-\sigma_A-\sigma_B-
+ \sum_{v\in D^\circ}(\omega_v-\pi)_+-
+ \sum_{v\in S^\circ}(\omega_v-\pi)_+ .
+\]
+
+\Needspace{3\baselineskip}
+\paragraph{Projection and area}
+For $W\in S\setminus\{A,B\}$, let $Y(W)$ be a point of $D$ nearest to $W$ in the intrinsic metric of the closed polygon $Q$. Join $W$ to $Y(W)$ by the geodesic $g_W$. As shown in Section~6.1, the closed polygon is a $\mathrm{CAT}(0)$ space, and $D$ is a geodesic because it has no interior convex vertices. A nearest point exists by compactness and is unique. Indeed, if two distinct points minimize the distance, the $\mathrm{CAT}(0)$ midpoint inequality bounds the squared distance from $W$ to their geodesic midpoint on $D$ by the minimum squared distance minus one quarter of the squared distance between the two points, a contradiction. Compactness and uniqueness give continuity of $Y(W)$. The constant-speed parametrizations of $g_W$ therefore depend continuously on $W$ in the uniform topology.
+
+The geodesic $g_W$ meets $D$ only at its endpoint, since an earlier contact would give a closer point. At $Y=Y(W)$, the initial direction of the reversed geodesic makes an angle of at least $\pi/2$ with each incident ray of the base chain, measured within the local interior sector. Otherwise, we could shorten the path by projecting a point of its last segment sufficiently close to $Y$ perpendicularly onto the corresponding base edge. In particular, $Y$ is neither $A$ nor $B$, since both junction angles are acute.
+
+Close each of the boundary arcs $YAW$ and $WBY$ with $g_W$. Allowing for further boundary contacts, decompose the two closed curves by the winding number argument of Section~6.1 and denote the resulting area fractions by $p_A(W)$ and $p_B(W)$. They sum to one and are continuous. Indeed, the geodesic and boundary subarcs admit parametrizations that vary continuously in the uniform topology, so the winding number about each point off a limiting curve is eventually constant.
+
+\Needspace{3\baselineskip}
+\paragraph{Openings on the two sides}
+Let $d_-,d_+$ be the incoming and outgoing tangent angles of $S$ at $W$, lifted so that $d_+-d_-=\pi-\omega_W$. They agree on an open edge. Let $P_-,P_+$ be the sums of the positive turns along $AW,WB$, respectively, excluding both endpoints of each subarc. Take the initial tangent angle $t$ of $g_W$ in the interval $[d_+,d_-+\pi]$ of the local interior sector, and put
+\[
+ \gamma_A=\pi-P_--(t-d_-)_+,\qquad
+ \gamma_B=\pi-P_+-(d_++\pi-t)_+ .
+\]
+The two positive parts sum to $\pi+d_+-d_-$ if $d_+\ge d_-$ and to at most $\pi$ if $d_+<d_-$. Thus $\gamma_A+\gamma_B\ge\Theta$, with equality when $W$ lies on an open edge.
+
+Both expressions are upper semicontinuous. We give the details at a vertex $W$. As $W'$ approaches $W$ along the open edge on the $A$ side, the limiting initial angle of the geodesic is $t^-=\max(t,d_-)$. Indeed, on any subsequence for which the first straight segment has length bounded away from zero, uniform convergence of the geodesics gives the limit $t$, with $t\in[d_-,d_-+\pi]$. If the length tends to zero, then since $Y(W)\ne W$, the far endpoint of this segment must be a reflex vertex from a fixed finite set and must eventually be $W$ itself. The initial angle is then $d_-$, and uniqueness identifies the remaining path with $g_W$. Local minimality requires the directions $d_-+\pi$ and $t$ to be separated by at least $\pi$ within the local angular interval, so $t\le d_-$. This argument also gives continuity of the initial direction on open edges. Similarly, the limit from the $B$ side is $t^+=\min(t,d_++\pi)$. The adjacent angular intervals in these limits share an endpoint and their union has length strictly less than $2\pi$, so the lifts are consistent.
+
+Write $\Delta=(d_+-d_-)_+$. On approach from the $A$ side, the positive part of the turn at $W$ is counted on the second subarc. Hence
+\[
+ \begin{aligned}
+ \gamma_A^-&=\pi-P_--(t^--d_-)=\gamma_A,\\
+ \gamma_B^-&=\pi-P_+-\Delta-(d_-+\pi-t^-)\le\gamma_B .
+ \end{aligned}
+\]
+The second line is an equality if $\Delta>0$. For $\Delta=0$, use $d_-+\pi-t^-\ge(d_++\pi-t)_+$. Similarly, $\gamma_B^+=\gamma_B$ and $\gamma_A^+\le\gamma_A$.
+
+\Needspace{3\baselineskip}
+\paragraph{Selection of an interior cut}
+Set
+\[
+ R_i(W)=\gamma_i-b/2-(\Theta-b)p_i(W),\qquad i=A,B .
+\]
+The two upper semicontinuous functions have nonnegative sum. As $W$ approaches $A$ along the first edge, $g_W$ is the ordinary perpendicular to the adjacent base edge. Indeed, by continuity the projection tends to $A$, so both points lie in the local acute sector. The perpendicular foot lies on the open base edge and the Euclidean distance equals the intrinsic distance. Thus $p_A\to0$ and $\gamma_A=\pi/2-\sigma_A$. Similarly, as $W\to B$, we have $p_B\to0$ and $\gamma_B=\pi/2-\sigma_B$. The sets $\{R_i\ge0\}$ are therefore nonempty, relatively closed, and together cover the connected open chain $S\setminus\{A,B\}$. At some $W$ both inequalities hold. Then $\gamma_i\ge b/2>0$ for each $i$.
+
+The chosen $g_W$ meets $S$ only at its starting point. It cannot start along $WB$, since this would give $t=d_+$ and $\gamma_B\le0$. Similarly, it cannot start along $WA$. Suppose its first subsequent contact $Z$ with $S$ lies on $WB$. Follow the original chain from $W$ to $Z$ in the positive direction and return along the geodesic to $W$. This gives a positively oriented simple polygon in $Q$. Its interior angle at $W$ is $t-d_+$. Denote its angle at $Z$ by $\eta>0$. No interior vertex of the geodesic subarc can be strictly convex in this polygon, since otherwise we could shorten the path inside it. The total turn identity gives $P_+\ge t-d_++\eta$. Using $(d_++\pi-t)_+\ge\pi-(t-d_+)$, we obtain $\gamma_B\le-\eta$, a contradiction. If $Z$ lies on $AW$, the angle at $W$ is $d_-+\pi-t$ and the same reasoning gives $\gamma_A\le-\eta$.
+
+Thus the open geodesic lies in the interior of $Q$ and cannot bend. It is the straight segment $WY$. The two cells $Q_A,Q_B$ are simple polygons, each with a base chain of positive length. The cut is a Neumann edge of both cells. Their openings are precisely $\gamma_i$, since the new turns at $W$ are $t-d_-$ and $d_++\pi-t$, respectively, and only their positive parts are subtracted. By the projection property, the junction angle at $Y$ is at least $\pi/2$ in each cell. The total turn identity gives $0<\gamma_i<\pi/2$. The half-cell lemma and the supporting line now give
+\[
+ B_q(Q_i)\ge F_q(2\gamma_i)/2
+      \ge s(\gamma_i-b/2)\ge s(\Theta-b)\frac{|Q_i|}{|Q|}.
+\]
+Taking $K=s(\Theta-b)$ in the partition inequality (S) proves (L).
+
+\Needspace{3\baselineskip}
+\paragraph{Consequences of equality}
+If equality holds in (L), all the inequalities for these two cells are equalities. In particular, both $R_i$ vanish and $\gamma_A+\gamma_B=\Theta$. If $W$ were a reflex vertex of the original chain $S$, the cut would enter the interior strictly, giving $d_+<t<d_-+\pi$. The two positive parts would then sum to strictly less than $\pi$, contradicting this equality. Hence the original angle at $W$ is at most $\pi$ and both cells have strictly convex angles there. In the limiting case $\pi/2-\sigma_A=b/2$, although we do not use the preceding connectedness argument to choose the cut, taking $W$ sufficiently close to $A$ still gives a perpendicular cut with $\gamma_A=b/2$ and $\gamma_B=\Theta-b/2$. This is the cut used below in the equality argument for the critical angle.
+
+\Needspace{5\baselineskip}
+\subsection{Equality for a convex cell}
+
+Suppose $Q$ is convex. Then $D$ is a straight segment and $d=0$. If $B_q(Q)=s(\Theta-b)$, then $\Theta>b$. Write $\epsilon_i=\pi/2-\sigma_i$, so that $\Theta=\epsilon_A+\epsilon_B$. Section~5.1 has already excluded $\epsilon_i<b/2$ at either endpoint.
+
+Suppose $\epsilon_A=b/2$. Then $\epsilon_B=\Theta-b/2>b/2$. A perpendicular cut through a point in the interior of the straight base near $A$ gives two cells with fixed openings $\epsilon_A,\epsilon_B$ and area fractions $p,1-p$, respectively, where $p\to0^+$. For $q=1$, the partition inequality from (V) and the half-cell lemma (4.1) give
+\[
+ \frac{T_{DN}(Q)}{|Q|^2}
+ \le\frac{2p^2}{F_1(b)}+\frac{2(1-p)^2}{F_1(2\epsilon_B)} .
+\]
+The right-hand side has strictly negative derivative at $p=0$, and by (P) its value there is at most $1/[s(\Theta-b)]$. This gives a strict inequality for all sufficiently small $p>0$. For $q=2$, the two cells satisfy
+\[
+ |Q|\lambda_{DN}(Q_A)\ge \frac{F_2(b)}{2p},\qquad
+ |Q|\lambda_{DN}(Q_B)\ge\frac{s(\Theta-b)}{1-p}.
+\]
+Both bounds strictly exceed $s(\Theta-b)$ for sufficiently small $p>0$, again a contradiction. The case of a critical angle at the other endpoint is identical.
+
+We conclude that $\epsilon_i>b/2$ at both endpoints. Choose the cut of Section~5.2 for which both $R_i\ge0$. The strictness assertion in (S) forces equality in (4.1) and (P) for each cell and gives $R_i=0$. Hence $2\gamma_A=2\gamma_B=a$ and $\Theta=a$. Both cells are convex, with right angles at $Y$. Since the open segment $WY$ lies in the interior of $Q$, both cells have strictly convex angles at $W$. By Section~4.7 they are right triangles. They share the leg $WY$ and each has angle $a/2$ at $W$, so they are congruent. Their union is the isosceles triangle with base $D$ and apex angle $a$.
+
+\Needspace{7\baselineskip}
+\section{Partition by the number of convex vertices}
+
+We adapt the partition method of \Wang{}, Section~4, to a bound on the number of strictly convex vertices. Put $m=n_+(P)$ and take $b,h>0$ with $mb+h=2\pi$ and $b<\pi$. Let $\nu$ be a probability measure on $P$ absolutely continuous with respect to area. By a partition we mean a family of polygonal cells with pairwise disjoint interiors whose closures cover $\overline P$. Cells may share parts of their boundaries.
+
+\Needspace{6\baselineskip}
+\begin{lemma}[Geodesic partition]
+There is a finite partition of $P$ in which the boundary of each cell $Q$ consists of two chains $D,N$ of positive length. The Dirichlet chain $D$ is a subarc of the original boundary and has no strictly convex vertex in its relative interior. The complementary Neumann chain $N$ satisfies
+\[
+ \Theta(Q)=\pi-\sum_{v\in N^\circ}(\pi-\omega_v)_+\ge b+h\nu(Q).
+\]
+\end{lemma}
+
+Throughout this section $N$ denotes the Neumann chain previously denoted by $S$. A \emph{cap} is a polygonal piece with the same boundary decomposition, except that the relative interior of $D$ may contain strictly convex vertices. Only positive turns along $N$ are deducted in computing the opening. Reflex vertices may remain on $N$. We first show how to subdivide a cap and then construct the initial caps.
+
+\Needspace{5\baselineskip}
+\subsection{Geodesics and decomposition by winding numbers}
+
+Write $[X,Y]_g$ for the geodesic from $X$ to $Y$ in the intrinsic metric of a closed simple polygon. For the geometric constructions in this section we include the boundary of every polygon. The boundary contributes neither to area nor to the integrals.
+
+A simple polygon with its intrinsic metric is $\mathrm{CAT}(0)$. Indeed, choose a triangulation by diagonals. Since the dual graph is a tree, we can assemble the polygon one triangle at a time, gluing isometrically along a single closed edge at each step. The edge is convex in both pieces, since each of its subsegments realizes the Euclidean distance between its endpoints. The assertion follows from Reshetnyak's gluing theorem for $\mathrm{CAT}(0)$ spaces (\BH{}, Chapter~II.11, Theorem~11.1). In particular, geodesics are unique, every local geodesic is globally minimizing, and geodesics parametrized at constant speed on a common interval converge uniformly when their endpoints converge.
+
+A geodesic can bend only at a reflex vertex, where the two rays of the path must make an angle of at least $\pi$ measured inside the local sector. Thus it is a polygonal path with no repeated point, and the number of its segments is bounded in terms of the number of vertices. Conversely, a boundary chain all of whose interior vertices are reflex is locally minimizing and hence is a geodesic. The local criterion follows directly from the geometry of a sector. At an angle smaller than $\pi$ a chord shortens the path. At an angle of at least $\pi$, any path in the sector joining the two rays while avoiding the vertex must cross the ray opposite to the first ray. Applying the triangle inequality to the two parts gives the length of the path through the vertex as a lower bound.
+
+We specify how to decompose a closed path that may have contacts with itself. Follow the boundary of the current polygon counterclockwise from $U$ to $V$, then follow a simple polygonal return path from $V$ to $U$ in the closed polygon. The return path may pass through boundary vertices or coincide with entire boundary segments. The common points of the chosen boundary arc and the return path occur in opposite orders along the two paths. Otherwise two disjoint paths in a closed disk would join alternating pairs of boundary points, contrary to the Jordan separation theorem. To allow for other contacts with the boundary, one can attach an exterior annulus to the disk and extend the four endpoints to the new boundary along disjoint radial segments. All the other contacts then lie in the interior.
+
+Close each remaining open subarc of the chosen boundary arc, after removal of the common points, by the corresponding subpath of the return path. This gives positively oriented Jordan polygons in the original closed polygon. The original open boundary subarc fixes the orientation of each piece. The resulting boundaries can meet only at endpoints, and no piece can be nested inside another since each contains an open subarc of the original boundary. Thus their interiors are disjoint. The sum of their indicator functions agrees almost everywhere with the winding number of the original closed path. Even if the return path touches the complementary boundary arc, only contacts on the chosen arc from $U$ to $V$ enter this decomposition. Such additional contacts therefore introduce no new boundary segments.
+
+The same construction applies to a return path formed by two geodesics from a common center, after canceling the two traversals of their common initial segment. We call the union of the resulting pieces the \emph{region associated with the boundary arc}, allowing the empty region. When several such closed paths are added, oppositely traversed geodesics cancel, so winding numbers verify the partition. Under uniform convergence of the paths the winding number at each point off the limiting path is eventually constant. Since $\nu$ is absolutely continuous with respect to area, the $\nu$-masses of the regions vary continuously.
+
+\Needspace{5\baselineskip}
+\subsection{Recursion on the convex vertices of the base chain}
+
+Let $C$ be a simple polygon whose positively oriented boundary consists of a nonempty chain $N$ from $A$ to $B$ followed by a nonempty chain $D$ from $B$ to $A$, where $A\ne B$. Write
+\[
+ P_N=\sum_{v\in N^\circ}(\pi-\omega_v)_+,\quad
+ \Theta(C)=\pi-P_N,\quad
+ k(C)=1+\#\{v\in D^\circ:\omega_v<\pi\}.
+\]
+Here $\omega_v$ is the interior angle of the cell at $v$, and each count or sum includes only vertices in the interior of the indicated chain. Either junction angle may be reflex or straight. Assume that the cap satisfies
+\[
+                 \Theta(C)\ge b\,k(C)+h\nu(C).                  \tag{6.1}
+\]
+If $k(C)>1$, we can partition $C$ into finitely many simple polygonal caps that still satisfy (6.1), each with strictly smaller $k$. Each new Dirichlet chain is a subarc of the original $D$ of positive length, and each new Neumann chain is nonempty. It follows by iteration that the final cells have no convex vertices in the interior of their Dirichlet chains.
+
+We work with geodesics in the intrinsic metric of the closed cap and use the $\mathrm{CAT}(0)$ property of simple polygons and the winding number argument of Section~6.1 for a boundary subarc and a simple return path. Merge adjacent collinear edges within each chain.
+
+\Needspace{3\baselineskip}
+\paragraph{Bounds for the openings on the two sides}
+Fix a strictly convex vertex $V$ in the interior of $D$. It divides $D$, in order, into $D_B=BV$ and $D_A=VA$. Let $k_B,k_A$ be one plus the number of interior convex vertices of the respective chains. Then $1\le k_i<k(C)$ and $k_A+k_B=k(C)$. For $W\in N$, take the entire geodesic $g_W=[W,V]_g$. Close each of the boundary arcs $VAW$ and $WBV$ with this geodesic, and denote the corresponding regions by $U_A(W)$ and $U_B(W)$. The geodesic may touch or overlap the original boundary. The winding numbers of the two closed curves sum almost everywhere to the indicator of the parent cap, so the measures of the regions sum to $\nu(C)$. The constant-speed geodesics depend continuously on their endpoints in the uniform topology. The winding number about each point off a limiting curve is eventually constant. Thus the measures of both regions vary continuously.
+
+At an interior point $W$ of $N$, let $d_-,d_+$ be the incoming and outgoing tangent angles, lifted so that $d_+-d_-=\pi-\omega_W$. The two angles agree on an open edge. We may choose lifts along the whole chain by proceeding from edge to edge and adding the signed exterior angle at each vertex. Take the initial angle $t$ of the geodesic from $W$ in the angular interval of the local interior sector,
+\[
+                       d_+\le t\le d_-+\pi .
+\]
+Let $P_-,P_+$ be the sums of the positive turns along $AW,WB$, respectively, excluding the endpoints of each subarc. Define
+\[
+ \Theta_A(W)=\pi-P_--(t-d_-)_+,\qquad
+ \Theta_B(W)=\pi-P_+-(d_++\pi-t)_+ .                           \tag{6.2}
+\]
+These expressions may be negative for some choices of $W$. If $d_+\ge d_-$, the two positive parts sum to $\pi+d_+-d_-$. If $d_+<d_-$, their sum is strictly less than $\pi$ when both are positive, and at most $\pi$ when only one is positive. Hence
+\[
+                       \Theta_A+\Theta_B\ge\Theta(C).          \tag{6.3}
+\]
+
+At $A$ we define only $\Theta_B(A)$, using the second formula in (6.2) with $P_+=P_N$, $d_+$ the direction of the first edge, and $t\in[d_+,d_++\omega_A]$. At $B$ we define only $\Theta_A(B)$, using the first formula with $P_-=P_N$, $d_-$ the direction of the last edge, and $t\in[d_-+\pi-\omega_B,d_-+\pi]$. The junction angles determine these two intervals even when the junctions are not strictly convex.
+
+\Needspace{3\baselineskip}
+\paragraph{Upper semicontinuity of the openings}
+On an open edge, the initial direction varies continuously. Indeed, the first straight segment of the geodesic ends either at its first change of direction or at $V$, so its far endpoint belongs to a fixed finite set. When the starting point tends to a point outside this set, we may pass to a subsequence with fixed far endpoint. Uniform convergence of the geodesics then gives convergence of the initial directions. Near a vertex, however, the length of the first segment may tend to zero.
+
+More precisely, as the starting point approaches an interior vertex $W$ of $N$ along the open edge on the $A$ side, the limiting initial angle is
+\[
+                         t^-=\max(t,d_-).
+\]
+On a subsequence where the far endpoint of the first segment differs from $W$, the length stays bounded away from zero, so the limiting angle is $t$ and $t\in[d_-,d_-+\pi]$. The lift is unambiguous since the union of the two possible angular intervals has length strictly less than $2\pi$. If the first segment ends at $W$, its direction is $d_-$ and the remaining path is precisely $g_W$. Minimality at $W$ requires the reverse direction $d_-+\pi$ of the incoming segment and the direction $t$ to be separated by at least $\pi$ within the local angular interval. Thus $t\le d_-$. Both cases give the stated limit. Similarly, approaching from the $B$ side gives
+\[
+                         t^+=\min(t,d_++\pi).
+\]
+In this case a short segment ending at $W$ has direction $d_++\pi$, and comparison of $d_+$ and $t$ within the angular interval gives $t\ge d_++\pi$.
+
+Put $\Delta=(d_+-d_-)_+$. As we approach from the $A$ side, the positive part of the turn at $W$ is counted on the second subarc. Thus
+\[
+ \begin{aligned}
+  \Theta_A^- &= \pi-P_--(t^--d_-)=\Theta_A(W),\\
+  \Theta_B^- &= \pi-P_+-\Delta-(d_-+\pi-t^-)\le\Theta_B(W).
+ \end{aligned}
+\]
+The second line is an equality if $\Delta>0$. If $\Delta=0$, it follows from $d_-+\pi-t^-\ge(d_++\pi-t)_+$. Similarly, on approach from the $B$ side,
+\[
+  \Theta_B^+=\Theta_B(W),\qquad
+  \Theta_A^+=\pi-P_--\Delta-(t^+-d_+)\le\Theta_A(W).
+\]
+On approach to $A$ from the $B$ side, the same argument for a short first segment gives $t^+=\min(t,d_++\pi)$, whence $\Theta_B^+=\Theta_B(A)$. On approach to $B$ from the $A$ side, it gives $t^-=\max(t,d_-)$, whence $\Theta_A^-=\Theta_A(B)$. Both functions are therefore upper semicontinuous on their respective domains. This assertion concerns the openings computed from positive turns alone. The initial direction may be discontinuous at a reflex vertex.
+
+\Needspace{3\baselineskip}
+\paragraph{Choosing the cut and ruling out further contact}
+Call a point $W$ admissible on side $i$ if
+\[
+                       \Theta_i(W)\ge b k_i+h\nu(U_i(W)) .     \tag{6.4}
+\]
+At the endpoints where one expression is undefined, declare $A$ admissible on the $A$ side and $B$ admissible on the $B$ side. The two admissible sets are closed and nonempty. By (6.1), (6.3), and additivity of the measures, they cover $N$. Connectedness gives a point $W$ admissible on both sides.
+
+For this choice, $g_W$ meets $N$ only at $W$. Indeed, if $WB$ has positive length, then $\Theta_B(W)>0$, so $t\ne d_+$ and the geodesic cannot start along this part of the boundary. Similarly it cannot start along $WA$ when that subarc has positive length. Suppose there is a first subsequent contact $Z$ with $N$, and first assume $Z\in WB\setminus\{W\}$. Follow the original chain $N$ from $W$ to $Z$ and return along the geodesic to $W$. This gives a positively oriented simple polygon because the two arcs have disjoint interiors and the enclosed region lies in the parent cap. This remains true even if the geodesic has touched $D$. The interior angle of this polygon at $W$ is $t-d_+>0$. Denote its angle at $Z$ by $\eta>0$. No interior vertex of the geodesic subarc can be strictly convex in this polygon, since the path could then be shortened within it. By the total turn identity, the sum of the positive turns in the interior of the original subarc $WZ$ is at least
+\[
+                              t-d_++\eta .
+\]
+Thus $P_+\ge t-d_++\eta$. Using $(d_++\pi-t)_+\ge\pi-(t-d_+)$ in (6.2) gives $\Theta_B\le-\eta$, a contradiction. For $Z\in AW\setminus\{W\}$, using the angle $d_-+\pi-t$ at $W$ gives $\Theta_A\le-\eta$ in the same way. If $W=A$ or $W=B$, only the side of positive length needs to be considered, and the argument is unchanged.
+
+\Needspace{3\baselineskip}
+\paragraph{Decomposition and termination}
+Decompose the two closed curves at the points where the chosen boundary arcs meet $g_W$, canceling overlapping arcs as in the winding number argument. Since there is no further contact with $N$, each of the original subarcs $AW$ and $WB$ of positive length is retained in full by exactly one cell. In this cell the retained subarc and a subarc of the geodesic starting at $W$ constitute the new Neumann chain. Even if $W$ is an endpoint and the geodesic initially follows $D$ on the other side, that initial portion still belongs to the Neumann chain of the cell retaining the original chain. All interior turns of the geodesic subarc are nonpositive, so the opening of the cell is given exactly by (6.2). The new turns at $W$ are $t-d_-$ and $d_++\pi-t$ on the respective sides, and only their positive parts enter the openings.
+
+Every cell retaining a subarc of the original $N$ has a Dirichlet chain of positive length. Indeed, on the $A$ side, whenever $W\ne A$, the geodesic cannot meet $A$. The uncanceled boundary arc containing $AW$ must therefore also contain a portion of $D_A$ adjacent to $A$. The same argument applies on the $B$ side. The corresponding subarc of the return path has distinct endpoints and hence positive length. Each remaining cell consists of a positive-length portion of $D_i$ closed by a geodesic subarc of positive length, and thus has opening $\pi$. Only the open boundary arcs left after cancellation contribute cells. An arc traversed in both directions and canceled in full contributes none.
+
+Each new cell has $k$ at most the corresponding $k_i$ and measure at most $\nu(U_i)$. Cells retaining a positive-length subarc of the original chain satisfy (6.1) by (6.4). For cells whose Neumann chain consists only of a geodesic subarc, it suffices to use $bk_i+h\nu(U_i)\le bk(C)+h\nu(C)\le\pi$. This also covers the side declared admissible by convention at an endpoint. Each step produces only finitely many cells and strictly decreases $k$ in every child. The recursion therefore terminates after finitely many steps.
+
+\Needspace{5\baselineskip}
+\subsection{The geodesic triangle for the initial partition}
+
+Use the $m$ strictly convex vertices, in boundary order, as the vertices of an abstract convex $m$-gon and choose any triangulation of it. For an oriented side or diagonal $UV$, let $I_{UV}$ be the positively oriented arc of the original boundary from $U$ to $V$. Let $l_{UV}$ count the intervals between successive strictly convex vertices along this arc. Closing the arc by $[V,U]_g$ gives the region $G_{UV}$ of Section~6.1. Put
+\[
+                L_{UV}=b\,l_{UV}+h\nu(G_{UV}).
+\]
+Then $L_{UV}+L_{VU}=2\pi$, since the two interval counts sum to $m$ and the two masses sum to one. If $V$ immediately follows $U$ in the positive order of the strictly convex vertices, then $L_{UV}=b$. Indeed, the intervening boundary chain is itself the geodesic.
+
+If a diagonal has $L_{UV}=L_{VU}=\pi$, partition along its geodesic. In each piece on either side, the interior angles along $N$ are straight or reflex, so $\Theta=\pi$. Since $k\le l_{UV}$ or $k\le l_{VU}$ on the respective sides, every piece satisfies (6.1). Otherwise orient each edge of the dual tree of the abstract triangulation toward the side of the corresponding diagonal with $L>\pi$. Choose a sink triangle and denote its three vertices in positive order by $p_1,p_2,p_3$. For cyclic indices $(i,j,k)$ call $G_{p_jp_k}$ the $i$th \emph{wing} and write $L_i=L_{p_jp_k}$. All three $L_i$ are less than $\pi$.
+
+By uniqueness, two of the three geodesics $[p_j,p_k]_g$ can meet only along a common subpath starting at their shared endpoint, possibly just the endpoint. If the three geodesics have a point in common, the paths from the $p_i$ to that point have pairwise disjoint interiors, since any two concatenate to a geodesic. In this case the three geodesics form a tree. Otherwise the three pairwise common subpaths, which we call tails, are disjoint. Canceling the two traversals of each tail leaves a simple polygonal loop bounding the \emph{triangular core} $T$.
+
+Adding the boundaries of the three wings and the oriented loop of the core cancels every geodesic. Thus, by the winding number argument in Section~6.1, the wings and $T$ partition $P$ provided the loop is positively oriented. To see the orientation, consider the embedded loop together with the disjoint tails joining it to the $p_i$. The loop bounds a region in the polygon, and the $p_i$ lie on the original boundary. Hence the tails lie outside the loop except at their attachment points. Their disjointness gives the attachment points the same cyclic order as the $p_i$ on the outer boundary. If the loop touches the original boundary, first adjoin a thin exterior annulus and extend the tails to its outer boundary by disjoint arcs. The same order argument applies. In the tree case the three wings alone suffice. Each piece has a geodesic subpath as its Neumann chain, so $\Theta=\pi$, and $L_i<\pi$ for its wing gives (6.1). Henceforth the core is nondegenerate. Denote the attachment point of the tail to $p_i$ by $a_i$.
+
+The three sides of the core are locally minimizing polygonal paths and have only nonpositive interior turns. As every simple polygon has at least three strictly convex vertices, the core has exactly three, at the $a_i$. Write $\sigma_i$ for their interior angles. Every geodesic in the core is also a geodesic in the original polygon. Indeed, it can bend only at a reflex vertex in the interior of a core side. Such a vertex is reflex in the original polygon as well, since the core side is a geodesic there. The local angular interval of the core is a subinterval of that of the original polygon, so the angular separation of the two rays is unchanged.
+
+The geodesic from a point of the core to $p_i$ passes through $a_i$ and follows the tail to $p_i$. To check this when the tail has positive length, note that the tail concatenated with either adjacent core side is a geodesic through $a_i$. Since the two sides diverge there, at least one of these paths bends, so $a_i$ is a reflex vertex of the original polygon. In its local angular interval the direction of the tail is separated by at least $\pi$ from each of the two side directions. It is therefore separated by at least $\pi$ from every direction in the intervening core angle. The concatenation is locally minimizing, as claimed.
+
+By additivity of the masses and the interval counts,
+\[
+                  L_1+L_2+L_3+h\nu(T)=2\pi.
+\]
+If $\sigma_i\ge L_i+h\nu(T)$, assign the whole core to the $i$th wing by replacing its return path by the two geodesics through $a_i$. Only $a_i$ can introduce a positive turn along this path, and the opening is at least $\sigma_i$. Indeed, if $a_i$ remains in the interior of the return path of a piece, its positively oriented boundary encloses the core angle $\sigma_i$ there. If $a_i$ becomes a junction of the two chains, no turn is deducted there. Keep the original geodesics for the other two wings. All three groups of pieces then satisfy (6.1). We may therefore assume
+\[
+                     \sigma_i<L_i+h\nu(T)\qquad(i=1,2,3).
+\]
+
+\Needspace{5\baselineskip}
+\subsection{Three sectors in the triangular core}
+
+For $O\in T^\circ$, draw the geodesics to the $a_i$ and extend them to the $p_i$ along the tails. Denote their initial directions by $d_i$. These directions occur in cyclic order, allowing coincidences. Indeed, paths with distinct initial directions are disjoint except at $O$, and the order follows by Jordan separation. One can remove a small disk about $O$, attach an annulus along the outer boundary, and compare the orders of the disjoint arcs on the two boundary circles. Paths with the same initial direction can separate only after a common initial segment.
+
+The three directions cannot all coincide. Otherwise the three paths would first separate at a reflex vertex $r$ in the interior of a core side. The directions from $r$ to the two endpoints of this side are the endpoints of the local angular interval $[0,\sigma]$, with $\pi<\sigma<2\pi$. The direction back to $O$ cannot be at angular distance at least $\pi$ from both endpoints. Thus at least two directions are distinct. Each $d_i$ varies continuously, since the far endpoint of the first straight segment belongs to a fixed finite set and $O$ lies in the interior. For cyclic indices $(i,j,k)$, let $\alpha_i$ be the counterclockwise angle from $d_j$ to $d_k$, with value zero for coincident directions. The angles sum to $2\pi$ and are continuous. When two directions coincide, the third is distinct, so the intervening angular gap can tend only to zero.
+
+Let $T_i(O)$ be the region obtained by following the core side from $a_j$ to $a_k$ and returning along the two geodesics through $O$. By Section~6.1 these three regions partition $T$. The same definition applies for $O\in\partial T$, canceling overlapping arcs according to their orientations. Their $\nu$-masses are continuous in $O$. In the interior put
+\[
+       R_i(O)=\alpha_i(O)-L_i-h\nu(T_i(O)),\qquad
+       R_1+R_2+R_3=0.                                      \tag{6.5}
+\]
+At a zero of $R=(R_1,R_2,R_3)$, all $\alpha_i$ are positive. Provided $\alpha_i\le\pi$ for every $i$, join each $T_i$ to its wing by using the boundary arc $I_{p_jp_k}$ and the two geodesics returning through $O$ in the construction of Section~6.1. In each piece the Neumann chain can have a positive turn only at $O$, so $\Theta\ge\alpha_i$. More precisely, each cap $C$ in the $i$th group satisfies
+\[
+       k(C)\le l_{p_jp_k},\qquad
+       \nu(C)\le\nu(G_{p_jp_k})+\nu(T_i(O)).
+\]
+Thus $bk(C)+h\nu(C)\le L_i+h\nu(T_i(O))=\alpha_i$, giving (6.1).
+
+In fact $\alpha_i<\pi$ everywhere in the interior. If $\alpha_i=\pi$, the two paths have opposite directions at $O$ and concatenate to a geodesic through $O$. This contradicts the fact that $O$ is off the corresponding core side. On the other hand, as $O\to a_i$ we have $\alpha_i\to\sigma_i<\pi$. Indeed, $a_i$ is a strictly convex vertex of the core, so a path to either other vertex cannot first reach $a_i$ and bend there. The claim now follows by connectedness of the interior. Since the three angles sum to $2\pi$, each is also strictly positive.
+
+\Needspace{3\baselineskip}
+\paragraph{Signs near the boundary}
+Near $a_i$ we have $R_i<0$. The two return paths converge to the other two core sides, so $\nu(T_i(O))\to\nu(T)$. The limiting value of $R_i$ is $\sigma_i-L_i-h\nu(T)<0$ by Section~6.3. Near each interior point of an open straight segment of the core side from $a_j$ to $a_k$, we have $R_i>0$. The initial directions tend to opposite tangents, the mass of $T_i(O)$ tends to zero, and the limiting value is $\pi-L_i>0$.
+
+Now let $r$ be a reflex vertex in the interior of this side. In the local angular interval $[0,\sigma]$ take the direction toward $a_k$ to be $0$ and that toward $a_j$ to be $\sigma$. The initial direction $\phi$ of the geodesic from $r$ to $a_i$ satisfies
+\[
+                     \sigma-\pi<\phi<\pi .
+\]
+Otherwise the path from $a_i$ through $r$ to $a_j$ or $a_k$ would be locally minimizing, forcing $r$ to lie on another core side. This also gives $d_i\to\phi$ as $O\to r$. Indeed, a path to $a_i$ that first reached $r$ and then bent there would require a direction in $[0,\sigma]$ at angular distance at least $\pi$ from $\phi$.
+
+With $r$ as center, put
+\[
+       R_j^*=\phi-L_j-h\nu(T_j(r)),\qquad
+       R_k^*=\sigma-\phi-L_k-h\nu(T_k(r)).
+\]
+If both quantities are nonnegative, close the $i$th wing separately by the full geodesic $[p_j,p_k]_g$, giving opening $\pi$. Partition the other two groups through $r$. Their openings are at least $\phi$ and $\sigma-\phi$, respectively, so every cap satisfies (6.1). Since $T_i(r)$ has zero area, these pieces cover the entire polygon.
+
+Otherwise at least one of $R_j,R_k$ is strictly negative throughout an interior neighborhood of $r$. It suffices to verify
+\[
+       \limsup_{O\to r}R_j(O)\le R_j^*,\qquad
+       \limsup_{O\to r}R_k(O)\le R_k^*.
+\]
+Pass to a subsequence along which the direction from $r$ to $O$ tends to $t\in[0,\sigma]$. If the geodesic to $a_k$ does not first pass through $r$, its initial direction tends to $0$. If it does, local minimality requires $t\ge\pi$ and the limiting direction is $t-\pi\in[0,\sigma-\pi]$. Likewise, the possible limits of $d_j$ are $\sigma$ and $t+\pi\in[\pi,\sigma]$ in the respective cases. Hence $\limsup\alpha_j\le\phi$ and $\limsup\alpha_k\le\sigma-\phi$. Continuity of the masses gives the stated bounds.
+
+\Needspace{3\baselineskip}
+\paragraph{The winding number}
+If no reflex vertex has already provided a partition, then (6.5) has an interior zero. To prove this, let $E=\{x\in\mathbb R^3:x_1+x_2+x_3=0\}$ and let $P_i\in E$ have $i$th coordinate $2$ and both other coordinates $-1$. On a circle parametrizing the boundary of the core, choose small pairwise disjoint closed arcs about the three corners and all reflex vertices so that the preceding strict sign conditions hold just inside the respective arcs. The remaining compact subarcs lie in open straight segments and have the corresponding sign $R_i>0$ on the interior side. Using a homeomorphism from the closed disk onto $T$, move the boundary slightly inward to obtain a simple closed curve in the interior on which all these sign conditions hold simultaneously.
+
+Define a comparison loop in $E$ along this curve. On the part corresponding to the side from $a_j$ to $a_k$, except for the two corner arcs, take the constant value $P_i$, including on all reflex vertex arcs. On the arc about $a_i$, connect the two neighboring values $P_j,P_k$ by two line segments through $-P_i$. At every point the comparison loop and $R$ have a common coordinate of the same strict sign. On straight segments use the positive $i$th coordinate, on reflex vertex arcs the negative coordinate selected above, and on the arc about $a_i$ the negative $i$th coordinate. Hence the straight-line homotopy between the loops avoids the origin. The comparison loop has winding number of absolute value one, since $-P_i=P_j+P_k$ lies in the positive cone spanned by the two neighboring rays. If $R$ had no interior zero, contraction across the enclosed disk would give winding number zero, a contradiction.
+
+We have constructed initial caps satisfying (6.1). Apply Section~6.2 until every piece has $k=1$. This proves the partition lemma, allowing the Neumann chains to retain their reflex vertices. Taking $d\nu=dx/|P|$, $h=2\pi-mb$ and $b$ as in Section~1.2 gives (G). Combining (G) with (L) and (S) gives (M).\hfill$\square$
+
+\Needspace{7\baselineskip}
+\section{Strictness and the equality cases}
+
+Inequality (M) now holds for every simple polygon under consideration.
+We first show that a reflex vertex precludes equality.
+
+\Needspace{5\baselineskip}
+\subsection{Filling a reflex corner}
+
+We use the local perturbation of \Wang{}, Lemma~18.1. Let $O$ be a
+reflex vertex of interior angle $\omega\in(\pi,2\pi)$ and put
+$\kappa=\pi/\omega<1$. Choose $R>0$ so small that $P$ agrees inside the
+disk of radius $R$ about $O$ with the sector $0<\theta<\omega$, and the
+endpoints of its outer arc lie on open edges. Let $u$ be the Dirichlet
+torsion function or the positive first Dirichlet eigenfunction normalized
+by $\int_P u^2=1$. For some $c>0$,
+\[
+               u(r,\theta)\ge c r^\kappa\sin(\kappa\theta)
+                                 \quad (0<r<R).
+\]
+Indeed, $u$ is positive in the interior of the outer arc. At either
+endpoint the Hopf lemma and regularity along the open edge give a
+positive one-sided limit for $u(R,\theta)/\sin(\kappa\theta)$. This
+proves the comparison on the arc. Both functions vanish on the rays.
+The right-hand side is harmonic with finite energy, and $u$ is
+superharmonic, so the weak comparison principle gives the bound
+throughout the sector. Normal difference quotients on either open ray
+now give $-\partial_\nu u\ge c\kappa r^{\kappa-1}$, with $\nu$ the
+outward unit normal.
+
+Join the points at distance $\ell$ from $O$ on the two rays and fill in
+the exterior triangle, obtaining a simple polygon $P_\ell$. The single
+reflex vertex is replaced by two reflex vertices, each with turn
+$(\pi-\omega)/2$. Thus $m$ is unchanged and $|P_\ell|=|P|+O(\ell^2)$.
+Extend $u$ by zero to $P_\ell$. Center a smooth nonnegative function
+$\eta_\ell$ at the midpoint of one of the replaced segments, with
+positive value there. Obtain it by scaling a fixed function by the length
+factor $\ell$, with support in a disk of radius $c_0\ell$. Choose $c_0>0$
+small enough that the disk lies in $P_\ell$ and misses all vertices and
+the opposite ray. The derivative bound and scale invariance of the
+planar Dirichlet energy give constants $c_1,c_2>0$, independent of $\ell$,
+such that
+\[
+  -\int_{\partial P}\partial_\nu u\,\eta_\ell\,ds\ge c_1\ell^\kappa,
+             \qquad \mathcal E_{P_\ell}(\eta_\ell)=c_2 .
+\]
+
+For $q=1$, integration by parts gives
+\[
+ \int_{P_\ell}\eta_\ell-\int_{P_\ell}\nabla u\cdot\nabla\eta_\ell
+ =\int_{P_\ell\setminus P}\eta_\ell
+      -\int_{\partial P}\partial_\nu u\,\eta_\ell\,ds
+ \ge c_1\ell^\kappa.
+\]
+Take $0<\delta<2c_1/c_2$. Substituting $v=u+\delta\ell^\kappa\eta_\ell$
+into (V) yields
+\[
+            T(P_\ell)\ge T(P)+(2\delta c_1-\delta^2c_2)\ell^{2\kappa}.
+\]
+For $q=2$ put $\lambda=\lambda_1(P)$. Integration by parts gives
+\[
+ \int_{P_\ell}(\nabla u\cdot\nabla\eta_\ell-\lambda u\eta_\ell)
+       =\int_{\partial P}\partial_\nu u\,\eta_\ell\,ds
+       \le -c_1\ell^\kappa .
+\]
+With the same choice of trial function,
+\[
+ \mathcal E_{P_\ell}(v)-\lambda\int_{P_\ell}v^2
+      \le(-2\delta c_1+\delta^2c_2)\ell^{2\kappa}.
+\]
+Since $\int_{P_\ell}v^2\to1$, it follows that
+$\lambda_1(P_\ell)\le\lambda_1(P)-c_3\ell^{2\kappa}$ for some $c_3>0$.
+
+In each case $2\kappa<2$, so the gain dominates the change of area and
+$J_q(P_\ell)<J_q(P)$ for all sufficiently small $\ell$. If $P$ attained
+equality in the theorem, $P_\ell$ would violate (M). Thus equality
+excludes reflex vertices.
+
+\Needspace{5\baselineskip}
+\subsection{Recovering the regular polygon}
+
+Suppose $J_q(P)=J_q(R_N)$. Inequality (M) and $sb>0$ imply $m=N$,
+and Section~7.1 shows that $P$ is a convex $N$-gon. In this case all
+the pieces in Section~6 can be taken convex. Geodesics are straight
+segments and the initial triangle has no common tails. The first cuts
+use either a diagonal or the segments joining an interior point of the
+triangle to its vertices. If the entire triangle is assigned to one wing,
+the other two sides of the triangle give the cuts. Every subsequent cut
+of a cap is a straight chord.
+
+Use normalized area as the measure in the partition. Equality in (S)
+forces equality in (L) and (G) on every cell, and the global positive
+solution restricts to the corresponding mixed solution there. By
+Section~5.3 each cell is an isosceles triangle of apex angle $a$. Hence
+\[
+                  \frac{|Q|}{|P|}=\frac{a-b}{2\pi-Nb}=\frac1N .
+\]
+There are exactly $N$ triangles, all congruent. No Neumann edge can
+overlap $\partial P$ in a segment of positive length. Otherwise the
+global zero trace would contradict strict positivity of the mixed
+solution after even reflection across that segment. Since the partition
+is finite, the $N$ bases cover $\partial P$. Each base lies in one
+original side, and the number of bases equals the number of sides. Thus
+each side is exactly one base.
+
+The two triangles on adjacent bases have disjoint interiors. Their
+base angles at the common vertex sum to $\pi-a$, so the interior angle
+of $P$ there is at least $\pi-a$. The sum of all the interior angles is
+$N(\pi-a)$, forcing every angle to equal $\pi-a$. All side lengths are
+equal as well, so $P$ is regular. The converse follows from invariance
+under similarities.\hfill$\square$
+
+\end{document}
